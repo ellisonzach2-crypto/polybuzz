@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolyBuzz | AI Character Chat</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PolyBuzz">
+<meta name="application-name" content="PolyBuzz">
+<meta name="msapplication-TileColor" content="#7c3aed">
+<meta name="description" content="Chat with AI characters. No filters, no limits. Free forever.">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold'>P</text></svg>">
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <span class="logo-text">PolyBuzz</span>
+    </div>
+    <div class="sidebar-links">
+      <a href="#" class="sidebar-link active" data-page="discover">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Discover</span>
+      </a>
+      <a href="#" class="sidebar-link" data-page="create">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        <span>Create Character</span>
+      </a>
+      <a href="#" class="sidebar-link" data-page="my-characters">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Your Characters</span>
+      </a>
+      <a href="#" class="sidebar-link" id="group-chat-link" data-page="group-create">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Group Chat</span>
+      </a>
+      <a href="#" class="sidebar-link" data-page="imagegen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Image Gen</span>
+      </a>
+      <a href="#" class="sidebar-link" data-page="messages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Messages</span>
+        <span class="sidebar-badge" id="msg-badge" style="display:none">0</span>
+      </a>
+      <a href="#" class="sidebar-link" data-page="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- DISCOVER PAGE -->
+    <div id="page-discover" class="page active">
+      <div class="discover-header">
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="search-input" placeholder="Search Characters" />
+        </div>
+      </div>
+      <div class="category-tabs" id="category-tabs">
+        <button class="cat-tab active" data-cat="all">For you</button>
+        <button class="cat-tab" data-cat="all-all">All</button>
+        <button class="cat-tab" data-cat="favorites">Favorites</button>
+        <button class="cat-tab" data-cat="Male">Male</button>
+        <button class="cat-tab" data-cat="Female">Female</button>
+        <button class="cat-tab" data-cat="Non-binary">Non-binary</button>
+      </div>
+      <div class="tag-tabs" id="tag-tabs">
+        <button class="tag-tab active" data-tag="all">Recommend</button>
+        <button class="tag-tab" data-tag="Anime">Anime</button>
+        <button class="tag-tab" data-tag="Dominant">Dominant</button>
+        <button class="tag-tab" data-tag="Mafia">Mafia</button>
+        <button class="tag-tab" data-tag="Yandere">Yandere</button>
+        <button class="tag-tab" data-tag="Fantasy">Fantasy</button>
+        <button class="tag-tab" data-tag="Horror">Horror</button>
+        <button class="tag-tab" data-tag="Romance">Romance</button>
+        <button class="tag-tab" data-tag="RPG">RPG</button>
+        <button class="tag-tab" data-tag="Adventure">Adventure</button>
+        <button class="tag-tab" data-tag="BL">BL</button>
+        <button class="tag-tab" data-tag="Flirtatious">Flirtatious</button>
+        <button class="tag-tab" data-tag="Caring">Caring</button>
+        <button class="tag-tab" data-tag="Cold">Cold</button>
+        <button class="tag-tab" data-tag="Shy">Shy</button>
+        <button class="tag-tab" data-tag="Naughty">Naughty</button>
+        <button class="tag-tab" data-tag="Mature">Mature</button>
+        <button class="tag-tab" data-tag="Sweet">Sweet</button>
+        <button class="tag-tab" data-tag="Slice of Life">Slice of Life</button>
+      </div>
+      <div class="character-grid" id="character-grid"></div>
+    </div>
+
+    <!-- CHAT PAGE -->
+    <div id="page-chat" class="page">
+      <div class="chat-bg" id="chat-bg"></div>
+      <div class="chat-header">
+        <button class="back-btn" id="chat-back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="chat-header-avatar" id="chat-header-avatar" title="View Profile"></div>
+        <div class="chat-header-info">
+          <div class="chat-header-name" id="chat-header-name"></div>
+          <div class="chat-header-status">
+            Online
+            <span class="memory-indicator" id="memory-indicator" style="display:none" title="">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 6v6l4 2"/></svg>
+              <span>0 memories</span>
+            </span>
+          </div>
+        </div>
+        <select class="chat-mode-select" id="chat-mode">
+          <option value="standard">Standard</option>
+          <option value="immersive">Immersive</option>
+          <option value="story">Story Mode</option>
+        </select>
+        <button class="chat-menu-btn" id="chat-new-btn" title="New Chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+        <button class="chat-menu-btn" id="delete-chat-btn" title="Delete Chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        </button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <button class="chat-img-btn" id="chat-img-btn" title="Generate image of this scene">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </button>
+          <textarea id="chat-input" placeholder="Type a message..." rows="1"></textarea>
+          <button class="send-btn" id="send-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE CHARACTER PAGE -->
+    <div id="page-create" class="page">
+      <div class="create-container">
+        <h2>Create Anyone</h2>
+        <p class="settings-desc" style="margin-top:-16px">Create any character you want. Give them a name, personality, and a scenario to start chatting.</p>
+        <div class="create-form">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="char-name" placeholder="Anyone — a name, a celebrity, a fictional character..." />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="char-gender">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Non-binary">Non-binary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Who are they? (Description)</label>
+            <textarea id="char-desc" placeholder="Describe who this person is — their personality, background, how they talk, what they're like..." rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Opening Scenario</label>
+            <textarea id="char-scenario" placeholder="Set the scene — where are you, what's happening? Use *asterisks* for actions. Example:&#10;&#10;*They walk into the room and notice you sitting alone...*&#10;&#10;Hey, is this seat taken?" rows="6"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Personality Tags (comma-separated)</label>
+            <input type="text" id="char-tags" placeholder="e.g. Flirtatious, Caring, Dominant, Shy, Funny, Cold, Protective" />
+            <div class="quick-tags" id="quick-tags">
+              <button type="button" class="qtag" data-tag="Caring">Caring</button>
+              <button type="button" class="qtag" data-tag="Dominant">Dominant</button>
+              <button type="button" class="qtag" data-tag="Shy">Shy</button>
+              <button type="button" class="qtag" data-tag="Flirtatious">Flirtatious</button>
+              <button type="button" class="qtag" data-tag="Cold">Cold</button>
+              <button type="button" class="qtag" data-tag="Funny">Funny</button>
+              <button type="button" class="qtag" data-tag="Protective">Protective</button>
+              <button type="button" class="qtag" data-tag="Possessive">Possessive</button>
+              <button type="button" class="qtag" data-tag="Naughty">Naughty</button>
+              <button type="button" class="qtag" data-tag="Sweet">Sweet</button>
+              <button type="button" class="qtag" data-tag="Clingy">Clingy</button>
+              <button type="button" class="qtag" data-tag="Mean">Mean</button>
+              <button type="button" class="qtag" data-tag="Yandere">Yandere</button>
+              <button type="button" class="qtag" data-tag="Loyal">Loyal</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Avatar Image</label>
+            <div class="avatar-upload-row">
+              <label class="upload-photo-btn" id="upload-photo-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload Photo
+                <input type="file" id="char-image-file" accept="image/*" style="display:none" />
+              </label>
+              <button type="button" class="gen-avatar-btn" id="gen-avatar-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Generate AI Avatar
+              </button>
+            </div>
+            <input type="text" id="char-image-url" placeholder="Or paste any image URL" />
+            <div class="image-preview" id="image-preview"><img id="image-preview-img" alt="Preview" /></div>
+          </div>
+          <div class="form-group">
+            <label>Avatar Color (if no image)</label>
+            <div class="color-picker">
+              <button class="color-opt" data-color="#7c3aed" style="background:#7c3aed"></button>
+              <button class="color-opt" data-color="#ec4899" style="background:#ec4899"></button>
+              <button class="color-opt" data-color="#3b82f6" style="background:#3b82f6"></button>
+              <button class="color-opt" data-color="#10b981" style="background:#10b981"></button>
+              <button class="color-opt" data-color="#f59e0b" style="background:#f59e0b"></button>
+              <button class="color-opt" data-color="#ef4444" style="background:#ef4444"></button>
+              <button class="color-opt" data-color="#6366f1" style="background:#6366f1"></button>
+              <button class="color-opt" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+            </div>
+          </div>
+          <button class="create-btn" id="create-char-btn">Create Character</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGES PAGE -->
+    <div id="page-messages" class="page">
+      <div class="messages-container">
+        <h2>Messages</h2>
+        <div class="messages-list" id="messages-list">
+          <div class="empty-state">No conversations yet. Start chatting with a character!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOUR CHARACTERS PAGE -->
+    <div id="page-my-characters" class="page">
+      <div class="mychar-container">
+        <h2>Your Characters</h2>
+        <p class="settings-desc">Characters you've created. Click to chat, or delete ones you don't want.</p>
+        <div class="character-grid" id="my-characters-grid">
+          <div class="empty-state" id="mychar-empty">
+            <div style="font-size:48px;margin-bottom:16px">✨</div>
+            <div style="font-size:16px;margin-bottom:8px">No custom characters yet</div>
+            <div style="color:var(--text-muted)">Go to Create Character to make your first one!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGE GENERATION PAGE -->
+    <div id="page-imagegen" class="page">
+      <div class="imagegen-container">
+        <h2>AI Image Generator</h2>
+        <p class="settings-desc">Generate free AI images of anything. Describe what you want to see — no filters, no restrictions.</p>
+        <div class="imagegen-form">
+          <div class="form-group">
+            <label>Describe the image</label>
+            <textarea id="imagegen-prompt" placeholder="Describe anything... a person, a scene, a character. Be as detailed as you want for better results.&#10;&#10;Example: realistic photo of a beautiful young woman with long dark hair, wearing a red dress, standing in the rain at night, city lights in background, cinematic lighting" rows="5"></textarea>
+          </div>
+          <div class="imagegen-options">
+            <div class="form-group" style="flex:1">
+              <label>Style</label>
+              <select id="imagegen-style">
+                <option value="">Realistic Photo</option>
+                <option value="anime style, ">Anime</option>
+                <option value="digital art, ">Digital Art</option>
+                <option value="oil painting, ">Oil Painting</option>
+                <option value="cinematic, dramatic lighting, ">Cinematic</option>
+                <option value="fantasy art, detailed, ">Fantasy</option>
+                <option value="portrait photography, ">Portrait</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1">
+              <label>Size</label>
+              <select id="imagegen-size">
+                <option value="512x768">Portrait (512x768)</option>
+                <option value="768x512">Landscape (768x512)</option>
+                <option value="512x512">Square (512x512)</option>
+                <option value="768x1024">Tall (768x1024)</option>
+                <option value="1024x768">Wide (1024x768)</option>
+              </select>
+            </div>
+          </div>
+          <button class="create-btn" id="imagegen-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Generate Image
+          </button>
+        </div>
+        <div class="imagegen-results" id="imagegen-results">
+          <div class="imagegen-loading" id="imagegen-loading" style="display:none">
+            <div class="typing-indicator"><span></span><span></span><span></span></div>
+            <div>Generating your image...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP CHAT CREATE PAGE -->
+    <div id="page-group-create" class="page">
+      <div class="create-container">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <button class="back-btn" id="gc-create-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h2 style="margin:0">Group Chat</h2>
+        </div>
+        <p class="settings-desc" style="margin-top:-8px">Pick 2-4 characters to chat together. They'll talk to you AND each other!</p>
+        <div class="group-char-grid" id="group-char-grid"></div>
+        <button class="create-btn" id="start-group-btn" style="margin-top:16px">Pick at least 2</button>
+      </div>
+    </div>
+
+    <!-- GROUP CHAT PAGE -->
+    <div id="page-group-chat" class="page">
+      <div class="chat-header">
+        <button class="back-btn" id="gc-back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div id="gc-header-avatars" style="display:flex;align-items:center;margin-left:8px"></div>
+        <div class="chat-header-info">
+          <div class="chat-header-name" id="gc-header-name">Group Chat</div>
+          <div class="chat-header-status">Online</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="gc-messages"></div>
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <textarea id="gc-input" placeholder="Type a message..." rows="1"></textarea>
+          <button class="send-btn" id="gc-send-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="page-settings" class="page">
+      <div class="settings-container">
+        <h2>Settings</h2>
+        <div class="settings-section">
+          <h3>AI Status</h3>
+          <div class="ai-status-card">
+            <div class="ai-status-dot"></div>
+            <div>
+              <div class="ai-status-title">Free AI Active</div>
+              <div class="ai-status-desc">No API key needed. Unlimited chat, zero filters.</div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Chat Mode</h3>
+          <p class="settings-desc">Choose how characters respond.</p>
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="standard">Standard</button>
+            <button class="mode-btn" data-mode="immersive">Immersive</button>
+            <button class="mode-btn" data-mode="story">Story</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Data</h3>
+          <p class="settings-desc">Your conversations are stored locally on your device.</p>
+          <button class="save-btn danger-btn" id="clear-all-chats">Clear All Chats</button>
+        </div>
+        <div class="settings-section">
+          <h3>About</h3>
+          <p class="settings-desc">PolyBuzz — AI character chat. Free forever, no API key, no filters, no restrictions. Every response is 100% AI-generated. No predefined text.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Profile Modal -->
+<div class="profile-overlay" id="profile-overlay">
+  <div class="profile-modal" id="profile-modal">
+    <div class="profile-banner" id="profile-banner">
+      <img id="profile-img" alt="" />
+      <button class="profile-close" id="profile-close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="profile-info">
+      <div class="profile-name" id="profile-name"></div>
+      <div class="profile-status">Online</div>
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profile-chats">0</div>
+          <div class="profile-stat-label">Chats</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profile-likes">0</div>
+          <div class="profile-stat-label">Likes</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-val" id="profile-gender">-</div>
+          <div class="profile-stat-label">Gender</div>
+        </div>
+      </div>
+      <div class="profile-desc" id="profile-desc"></div>
+      <div class="profile-tags" id="profile-tags"></div>
+      <div class="profile-scenario-label">Opening Scenario</div>
+      <div class="profile-scenario" id="profile-scenario"></div>
+      <button class="profile-chat-btn" id="profile-chat-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Start Chatting
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
+</body>
+</html>
