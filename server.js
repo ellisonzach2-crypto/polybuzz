@@ -15,6 +15,43 @@ app.use(express.static(path.join(__dirname, 'public')));
 const DATA_DIR = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
+const avatarCache = new Map();
+const avatarQueue = [];
+let avatarFetching = false;
+
+app.get('/api/avatar/:id', (req, res) => {
+  const id = req.params.id;
+  if (avatarCache.has(id)) {
+    res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' });
+    return res.send(avatarCache.get(id));
+  }
+  const url = req.query.url;
+  if (url && url.includes('pollinations.ai') && !avatarQueue.some(q => q.id === id)) {
+    avatarQueue.push({ id, url });
+    if (!avatarFetching) fetchAvatars();
+  }
+  const n = Math.abs([...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 0)) % 100;
+  res.set('Cache-Control', 'no-store');
+  res.redirect(302, `https://randomuser.me/api/portraits/women/${n}.jpg`);
+});
+
+async function fetchAvatars() {
+  avatarFetching = true;
+  while (avatarQueue.length) {
+    const { id, url } = avatarQueue.shift();
+    if (avatarCache.has(id)) continue;
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(60000) });
+      if (r.ok) {
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (buf.length > 20000) avatarCache.set(id, buf);
+      }
+    } catch {}
+    await new Promise(r => setTimeout(r, 12000));
+  }
+  avatarFetching = false;
+}
+
 function getChatsFile() { return path.join(DATA_DIR, 'chats.json'); }
 function getCustomCharsFile() { return path.join(DATA_DIR, 'custom-characters.json'); }
 function getMemoriesFile() { return path.join(DATA_DIR, 'memories.json'); }

@@ -8150,9 +8150,7 @@ function renderCharacterGrid() {
 function thumbUrl(c) {
   if (!c.image) return '';
   if (!c.image.includes('pollinations.ai')) return c.image;
-  const h = Array.from(c.id).reduce((a, ch) => ((a << 5) - a + ch.charCodeAt(0)) | 0, 0);
-  const n = Math.abs(h) % 100;
-  return `https://randomuser.me/api/portraits/women/${n}.jpg`;
+  return `/api/avatar/${encodeURIComponent(c.id)}?url=${encodeURIComponent(c.image)}`;
 }
 
 function charCardHtml(c, i) {
