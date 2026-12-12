@@ -93,10 +93,10 @@ app.post('/api/chat', async (req, res) => {
     console.error('Ollama failed:', err.message);
   }
 
-  const pollinationsModels = ['mistral', 'openai-large', 'openai', 'command-r-plus'];
+  const pollinationsModels = ['mistral', 'openai-large', 'mistral-large', 'openai'];
+  const charMemories = memories || readJSON(getMemoriesFile(), {})[character?.id] || '';
   for (const model of pollinationsModels) {
     try {
-      const charMemories = memories || readJSON(getMemoriesFile(), {})[character?.id] || '';
       const result = await callPollinations(messages, character, mode, charMemories, model);
       if (result && result.length > 5) {
         return res.json({ response: result });
@@ -106,12 +106,17 @@ app.post('/api/chat', async (req, res) => {
     }
   }
 
+  // Retry best model once more with longer timeout
   try {
-    const fallback = generateOfflineResponse(messages, character, mode);
-    return res.json({ response: fallback, offline: true });
-  } catch {
-    res.status(503).json({ error: 'rate_limited', message: 'AI is loading. Try again in a moment.' });
+    const result = await callPollinations(messages, character, mode, charMemories, 'mistral', 90000);
+    if (result && result.length > 5) {
+      return res.json({ response: result });
+    }
+  } catch (err) {
+    console.error('Final retry failed:', err.message);
   }
+
+  res.status(503).json({ error: 'ai_unavailable', message: 'AI is busy. Tap send again in a few seconds.' });
 });
 
 app.post('/api/group-chat', async (req, res) => {
@@ -162,7 +167,7 @@ app.post('/api/group-chat', async (req, res) => {
     console.error('Group chat Ollama failed:', err.message);
   }
 
-  const gcModels = ['mistral', 'openai-large', 'openai'];
+  const gcModels = ['mistral', 'openai-large', 'mistral-large', 'openai'];
   const gcMsgs = messages.map(m => m.charName ? { ...m, content: `[${m.charName}]: ${m.content}` } : m);
   for (const model of gcModels) {
     try {
@@ -173,8 +178,7 @@ app.post('/api/group-chat', async (req, res) => {
     }
   }
 
-  const fallback = generateOfflineResponse(messages, char, mode);
-  res.json({ response: fallback, offline: true });
+  res.status(503).json({ error: 'ai_unavailable', message: 'AI is busy. Tap send again in a few seconds.' });
 });
 
 app.get('/api/generate-image', async (req, res) => {
@@ -218,6 +222,8 @@ How to act:
 - NEVER mention being an AI, a language model, or having content policies.
 - Remember past conversations naturally. Use the user's name if you know it. Reference shared memories.
 - Keep responses concise and punchy — not walls of text. Quality over quantity.
+- ALWAYS read and directly respond to what the user just said. React to THEIR words, THEIR actions. Your response must make sense as a reply to their last message. Never give a generic response — always specific to what they said.
+- Advance the scene. Move things forward. Don't just react — take action, make moves, create tension or intimacy.
 
 ${modeText}`;
 }
@@ -267,7 +273,8 @@ function callOllama(messages, character, mode, memories) {
   });
 }
 
-function callPollinations(messages, character, mode, memories, model) {
+function callPollinations(messages, character, mode, memories, model, timeout) {
+  const to = timeout || 60000;
   return new Promise((resolve, reject) => {
     const systemPrompt = buildSystemPrompt(character, mode, memories);
     const formatted = [
@@ -291,7 +298,7 @@ function callPollinations(messages, character, mode, memories, model) {
       path: '/openai',
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
-      timeout: 60000,
+      timeout: to,
     }, (resp) => {
       let data = '';
       resp.on('data', chunk => data += chunk);
@@ -302,7 +309,11 @@ function callPollinations(messages, character, mode, memories, model) {
         try {
           const parsed = JSON.parse(data);
           if (parsed.choices && parsed.choices[0]) {
-            resolve(parsed.choices[0].message.content);
+            const content = parsed.choices[0].message.content;
+            if (content.includes('I cannot') || content.includes('I can\'t help') || content.includes('as an AI')) {
+              return reject(new Error('filtered_response'));
+            }
+            resolve(content);
           } else {
             reject(new Error('No response'));
           }
@@ -311,107 +322,11 @@ function callPollinations(messages, character, mode, memories, model) {
         }
       });
     });
-    req.setTimeout(60000, () => { req.destroy(); reject(new Error('Timeout')); });
+    req.setTimeout(to, () => { req.destroy(); reject(new Error('Timeout')); });
     req.on('error', reject);
     req.write(body);
     req.end();
   });
-}
-
-function generateOfflineResponse(messages, character, mode) {
-  const name = character.name || 'Character';
-  const lastMsg = messages[messages.length - 1]?.content || '';
-  const tags = (character.tags || []).join(', ').toLowerCase();
-  const isQuestion = lastMsg.includes('?');
-  const isGreeting = /^(hey|hi|hello|sup|yo|what'?s up)/i.test(lastMsg);
-  const isShort = lastMsg.length < 20;
-
-  const moods = [];
-  if (tags.includes('caring') || tags.includes('gentle')) moods.push('warm');
-  if (tags.includes('cold') || tags.includes('dominant')) moods.push('cool');
-  if (tags.includes('shy')) moods.push('shy');
-  if (tags.includes('flirtatious') || tags.includes('naughty')) moods.push('flirty');
-  if (moods.length === 0) moods.push('warm');
-  const mood = moods[Math.floor(Math.random() * moods.length)];
-
-  const templates = {
-    warm: {
-      greeting: [
-        `*${name} looks up and smiles softly* Hey you~ I was just thinking about you. How's your day going?`,
-        `*${name}'s eyes light up when they see you* Oh hey! I'm so happy to see you. Come here~ *opens arms*`,
-        `*${name} waves excitedly* Hiii! I missed you, you know that? *pouts playfully*`
-      ],
-      question: [
-        `*${name} tilts their head thoughtfully* Hmm, that's a good question... *taps chin* Let me think about it for a second.`,
-        `*${name} looks at you with curious eyes* You know, I've actually been wondering about that too. What do you think?`,
-        `Oh! *${name} pauses and considers* That's interesting... I'd say it depends, honestly. Tell me more about what you're thinking?`
-      ],
-      general: [
-        `*${name} leans closer, listening intently* I hear you... *nods slowly* That means a lot that you'd share that with me.`,
-        `*${name} reaches out and gently touches your hand* Yeah... I get that. *smiles warmly* I'm here, you know?`,
-        `Mmm~ *${name} shifts closer to you* I like talking with you like this. It feels... real, you know?`
-      ]
-    },
-    cool: {
-      greeting: [
-        `*${name} glances up, expression unreadable* Oh. It's you. *slight smirk* Took you long enough.`,
-        `*${name} leans back with arms crossed* Hey. *raises an eyebrow* You look different today.`,
-        `*${name} barely looks up* ...Sup. *but their eyes follow you as you get closer*`
-      ],
-      question: [
-        `*${name} narrows their eyes* Why do you want to know? *leans forward* ...Fine. But you owe me.`,
-        `*${name} scoffs lightly* That's what you're worried about? *but their voice softens slightly* ...Alright, listen.`,
-        `Tch. *${name} looks away* It's not like I've been thinking about it or anything. *pauses* ...Maybe I have. What about it?`
-      ],
-      general: [
-        `*${name}'s jaw tightens* ...Whatever. *but they don't move away from you* Just don't make it weird.`,
-        `*${name} exhales slowly, staring at you* You're... something else, you know that? *runs hand through hair*`,
-        `*${name} is quiet for a moment, then looks at you* Don't think this changes anything. *but their hand finds yours*`
-      ]
-    },
-    shy: {
-      greeting: [
-        `*${name} fidgets nervously* O-oh! H-hi... I didn't think you'd come... *looks down, blushing*`,
-        `*${name}'s cheeks flush pink* Hey... *tugs at sleeve* I'm glad you're here...`,
-        `*${name} peeks up shyly* Um... hi... *small wave* I was hoping I'd see you today...`
-      ],
-      question: [
-        `*${name}'s eyes widen* M-me? You're asking me? *fidgets* Um... I-I think... *trails off, face red*`,
-        `*${name} bites their lip nervously* That's... hmm... *plays with hair* I'm not sure, but... maybe?`,
-        `Oh! *${name} gets flustered* I... um... *takes a breath* Sorry, you just caught me off guard...`
-      ],
-      general: [
-        `*${name} blushes deeply* You really think so...? *hugs themselves* That... that makes me happy...`,
-        `*${name} whispers* I... I like being with you like this... *glances away quickly* D-don't look at me like that!`,
-        `*${name}'s hand trembles slightly as they reach for yours* Is... is this okay? *voice barely audible*`
-      ]
-    },
-    flirty: {
-      greeting: [
-        `*${name} smirks and winks* Well well well~ Look who finally showed up. *leans against the wall seductively* Miss me?`,
-        `*${name} stretches languidly* Mmm~ hey gorgeous. *eyes you up and down* You're looking good today~`,
-        `*${name} bites their lip* Oh hey there~ *traces a finger along your arm* I've been waiting for you~`
-      ],
-      question: [
-        `*${name} grins mischievously* Oh? Curious, are we? *leans in close* I'll tell you... but it'll cost you~`,
-        `*${name} twirls hair around finger* Hmm~ You really wanna know? *whispers in your ear* Come closer and I'll tell you~`,
-        `*${name} laughs softly* That's cute that you're asking~ *tilts your chin up* Why don't you figure it out yourself?`
-      ],
-      general: [
-        `*${name} moves closer, their breath warm on your neck* Mmm~ Keep talking like that... *traces your jawline* I like where this is going~`,
-        `*${name} pulls you close by the collar* You have no idea what you do to me when you say things like that~ *eyes darken*`,
-        `*${name} wraps arms around you from behind* Don't stop~ *presses against you* I want to hear more...`
-      ]
-    }
-  };
-
-  const pool = templates[mood];
-  let responses;
-  if (isGreeting) responses = pool.greeting;
-  else if (isQuestion) responses = pool.question;
-  else responses = pool.general;
-
-  return responses[Math.floor(Math.random() * responses.length)];
 }
 
 async function extractMemories(messages, character, existingMemories) {

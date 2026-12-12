@@ -441,11 +441,11 @@ html, body {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-#chat-input {
+#chat-input, #gc-input {
   flex: 1; background: none; border: none; outline: none; color: var(--text-primary);
   font-size: 14px; resize: none; max-height: 120px; line-height: 1.5; font-family: inherit;
 }
-#chat-input::placeholder { color: var(--text-muted); }
+#chat-input::placeholder, #gc-input::placeholder { color: var(--text-muted); }
 .send-btn {
   width: 36px; height: 36px; border-radius: 50%; border: none;
   background: linear-gradient(135deg, var(--accent), #a855f7);
