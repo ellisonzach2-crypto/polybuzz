@@ -8152,8 +8152,7 @@ function thumbUrl(c) {
   if (!c.image.includes('pollinations.ai')) return c.image;
   const h = Array.from(c.id).reduce((a, ch) => ((a << 5) - a + ch.charCodeAt(0)) | 0, 0);
   const n = Math.abs(h) % 100;
-  const g = c.gender === 'Female' ? 'women' : 'men';
-  return `https://randomuser.me/api/portraits/${g}/${n}.jpg`;
+  return `https://randomuser.me/api/portraits/women/${n}.jpg`;
 }
 
 function charCardHtml(c, i) {
