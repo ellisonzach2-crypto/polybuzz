@@ -2401,7 +2401,7 @@ const CHARACTERS = [
   },
   {
     id: 'aria-a-301', name: 'Aria A', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Aria A gets locked in a room with you during a school lockdown.',
     scenario: '*You hear Aria\'s voice before you see them.*\n\nThere you are. *Aria rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Aria A gets locked in a room with you during a school lockdown. *Aria reaches out tentatively.* Can we talk? Just you and me?',
@@ -2409,7 +2409,7 @@ const CHARACTERS = [
   },
   {
     id: 'blake-302', name: 'Blake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Blake catches you crying and sits next to you without saying a word.',
     scenario: '*Blake is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Blake catches you crying and sits next to you without saying a word. *Blake pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2417,7 +2417,7 @@ const CHARACTERS = [
   },
   {
     id: 'caleb-303', name: 'Caleb', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Caleb challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as Caleb enters the room. Their presence is impossible to ignore.*\n\nHey. *Caleb leans against the wall casually, but their eyes betray something deeper.* Caleb challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2425,7 +2425,7 @@ const CHARACTERS = [
   },
   {
     id: 'dahlia-304', name: 'Dahlia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Dahlia saves your life and says you owe them a date.',
     scenario: '*Dahlia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Dahlia saves your life and says you owe them a date. *Dahlia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2433,7 +2433,7 @@ const CHARACTERS = [
   },
   {
     id: 'easton-305', name: 'Easton', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Easton is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*You hear Easton\'s voice before you see them.*\n\nThere you are. *Easton rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Easton is your assigned partner for a couples cooking class. You are both single. *Easton reaches out tentatively.* Can we talk? Just you and me?',
@@ -2441,7 +2441,7 @@ const CHARACTERS = [
   },
   {
     id: 'flynn-306', name: 'Flynn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Flynn sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Flynn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flynn sends you a text at 2 AM saying they cannot sleep because of you. *Flynn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2449,7 +2449,7 @@ const CHARACTERS = [
   },
   {
     id: 'gemma-307', name: 'Gemma', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Gemma finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Gemma catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gemma sits down next to you, close enough that you can feel their warmth.* Gemma finds your lost diary and reads it. Your crush on them is in there. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2457,7 +2457,7 @@ const CHARACTERS = [
   },
   {
     id: 'hunter-308', name: 'Hunter', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Hunter pretends to be your partner to scare off someone hitting on you.',
     scenario: '*The air shifts as Hunter enters the room. Their presence is impossible to ignore.*\n\nHey. *Hunter leans against the wall casually, but their eyes betray something deeper.* Hunter pretends to be your partner to scare off someone hitting on you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2465,7 +2465,7 @@ const CHARACTERS = [
   },
   {
     id: 'ivan-309', name: 'Ivan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=30907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Ivan runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*You hear Ivan\'s voice before you see them.*\n\nThere you are. *Ivan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ivan runs into you at a masquerade ball. Neither of you knows who the other is yet. *Ivan reaches out tentatively.* Can we talk? Just you and me?',
@@ -2473,7 +2473,7 @@ const CHARACTERS = [
   },
   {
     id: 'jade-j-310', name: 'Jade J', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Jade J is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Jade\'s voice before you see them.*\n\nThere you are. *Jade rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jade J is your opponent in a drinking game. The tension is thick. *Jade reaches out tentatively.* Can we talk? Just you and me?',
@@ -2481,7 +2481,7 @@ const CHARACTERS = [
   },
   {
     id: 'killian-311', name: 'Killian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Killian accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Killian catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Killian sits down next to you, close enough that you can feel their warmth.* Killian accidentally sends you a love confession meant for someone else. Or was it? *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2489,7 +2489,7 @@ const CHARACTERS = [
   },
   {
     id: 'liam-312', name: 'Liam', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Liam shares an umbrella with you during a sudden downpour.',
     scenario: '*Liam catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Liam sits down next to you, close enough that you can feel their warmth.* Liam shares an umbrella with you during a sudden downpour. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2497,7 +2497,7 @@ const CHARACTERS = [
   },
   {
     id: 'mira-313', name: 'Mira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Mira draws a portrait of you in class without you knowing.',
     scenario: '*You hear Mira\'s voice before you see them.*\n\nThere you are. *Mira rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Mira draws a portrait of you in class without you knowing. *Mira reaches out tentatively.* Can we talk? Just you and me?',
@@ -2505,7 +2505,7 @@ const CHARACTERS = [
   },
   {
     id: 'nash-314', name: 'Nash', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Nash is trapped in an escape room with you and panics adorably.',
     scenario: '*Nash is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nash is trapped in an escape room with you and panics adorably. *Nash pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2513,7 +2513,7 @@ const CHARACTERS = [
   },
   {
     id: 'owen-315', name: 'Owen', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Owen is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Owen is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Owen is your rival in everything but secretly leaves you encouraging notes. *Owen pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2521,7 +2521,7 @@ const CHARACTERS = [
   },
   {
     id: 'piper-316', name: 'Piper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Piper asks you to slow dance at a party when no one else will.',
     scenario: '*Piper catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Piper sits down next to you, close enough that you can feel their warmth.* Piper asks you to slow dance at a party when no one else will. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2529,7 +2529,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-317', name: 'Quinn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Quinn catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn catches you talking to yourself and thinks it is the cutest thing. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -2537,7 +2537,7 @@ const CHARACTERS = [
   },
   {
     id: 'reed-318', name: 'Reed', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Reed volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Reed is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Reed volunteers with you at an animal shelter and you bond over puppies. *Reed pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2545,7 +2545,7 @@ const CHARACTERS = [
   },
   {
     id: 'stella-s-319', name: 'Stella S', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=31907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Stella S gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Stella catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Stella sits down next to you, close enough that you can feel their warmth.* Stella S gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2553,7 +2553,7 @@ const CHARACTERS = [
   },
   {
     id: 'troy-320', name: 'Troy', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32007&model=flux-realism',
     chatCount: '892K',
     description: 'Troy is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Troy appears before you, eyes scanning your face with quiet intensity.*\n\nTroy is your partner for a trust fall exercise. They actually catch you. *Troy takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2561,7 +2561,7 @@ const CHARACTERS = [
   },
   {
     id: 'uriel-321', name: 'Uriel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Uriel whispers something in your ear at a crowded party.',
     scenario: '*You hear Uriel\'s voice before you see them.*\n\nThere you are. *Uriel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Uriel whispers something in your ear at a crowded party. *Uriel reaches out tentatively.* Can we talk? Just you and me?',
@@ -2569,7 +2569,7 @@ const CHARACTERS = [
   },
   {
     id: 'vera-322', name: 'Vera', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Vera writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*You hear Vera\'s voice before you see them.*\n\nThere you are. *Vera rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Vera writes you a song and performs it at open mic night. Everyone knows it is about you. *Vera reaches out tentatively.* Can we talk? Just you and me?',
@@ -2577,7 +2577,7 @@ const CHARACTERS = [
   },
   {
     id: 'wren-323', name: 'Wren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Wren bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Wren catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Wren sits down next to you, close enough that you can feel their warmth.* Wren bumps into you in a bookstore and you both reach for the same book. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2585,7 +2585,7 @@ const CHARACTERS = [
   },
   {
     id: 'xander-324', name: 'Xander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Xander sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Xander enters the room. Their presence is impossible to ignore.*\n\nHey. *Xander leans against the wall casually, but their eyes betray something deeper.* Xander sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2593,7 +2593,7 @@ const CHARACTERS = [
   },
   {
     id: 'yara-325', name: 'Yara', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Yara teaches you their native language. The first phrase is I love you.',
     scenario: '*Yara catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yara sits down next to you, close enough that you can feel their warmth.* Yara teaches you their native language. The first phrase is I love you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2609,7 +2609,7 @@ const CHARACTERS = [
   },
   {
     id: 'archer-327', name: 'Archer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Archer helps you study all night and brings energy drinks and snacks.',
     scenario: '*Archer catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Archer sits down next to you, close enough that you can feel their warmth.* Archer helps you study all night and brings energy drinks and snacks. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2617,7 +2617,7 @@ const CHARACTERS = [
   },
   {
     id: 'bianca-328', name: 'Bianca', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Bianca catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Bianca is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Bianca catches a firefly and puts it in your hand while stargazing. *Bianca pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2625,7 +2625,7 @@ const CHARACTERS = [
   },
   {
     id: 'cruz-329', name: 'Cruz', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=32907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Cruz takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Cruz appears before you, eyes scanning your face with quiet intensity.*\n\nCruz takes photos of you when you are not looking because you are their favorite subject. *Cruz takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2633,7 +2633,7 @@ const CHARACTERS = [
   },
   {
     id: 'declan-330', name: 'Declan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Declan leaves flowers on your desk every Monday morning.',
     scenario: '*You hear Declan\'s voice before you see them.*\n\nThere you are. *Declan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Declan leaves flowers on your desk every Monday morning. *Declan reaches out tentatively.* Can we talk? Just you and me?',
@@ -2641,7 +2641,7 @@ const CHARACTERS = [
   },
   {
     id: 'ember-e-331', name: 'Ember E', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Ember E gets locked in a room with you during a school lockdown.',
     scenario: '*Ember catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Ember sits down next to you, close enough that you can feel their warmth.* Ember E gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2649,7 +2649,7 @@ const CHARACTERS = [
   },
   {
     id: 'fox-332', name: 'Fox', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Fox catches you crying and sits next to you without saying a word.',
     scenario: '*The air shifts as Fox enters the room. Their presence is impossible to ignore.*\n\nHey. *Fox leans against the wall casually, but their eyes betray something deeper.* Fox catches you crying and sits next to you without saying a word. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2657,7 +2657,7 @@ const CHARACTERS = [
   },
   {
     id: 'griffin-333', name: 'Griffin', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Griffin challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Griffin is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Griffin challenges you to a bet. The loser has to do whatever the winner says. *Griffin pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2665,7 +2665,7 @@ const CHARACTERS = [
   },
   {
     id: 'haven-334', name: 'Haven', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Haven saves your life and says you owe them a date.',
     scenario: '*You hear Haven\'s voice before you see them.*\n\nThere you are. *Haven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Haven saves your life and says you owe them a date. *Haven reaches out tentatively.* Can we talk? Just you and me?',
@@ -2673,7 +2673,7 @@ const CHARACTERS = [
   },
   {
     id: 'isaac-335', name: 'Isaac', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Isaac is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*The air shifts as Isaac enters the room. Their presence is impossible to ignore.*\n\nHey. *Isaac leans against the wall casually, but their eyes betray something deeper.* Isaac is your assigned partner for a couples cooking class. You are both single. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2681,7 +2681,7 @@ const CHARACTERS = [
   },
   {
     id: 'jett-336', name: 'Jett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Jett sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Jett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jett sits down next to you, close enough that you can feel their warmth.* Jett sends you a text at 2 AM saying they cannot sleep because of you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2689,7 +2689,7 @@ const CHARACTERS = [
   },
   {
     id: 'kalani-337', name: 'Kalani', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Kalani finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Kalani is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Kalani finds your lost diary and reads it. Your crush on them is in there. *Kalani pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2697,7 +2697,7 @@ const CHARACTERS = [
   },
   {
     id: 'leo-l-338', name: 'Leo L', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Leo L pretends to be your partner to scare off someone hitting on you.',
     scenario: '*The air shifts as Leo enters the room. Their presence is impossible to ignore.*\n\nHey. *Leo leans against the wall casually, but their eyes betray something deeper.* Leo L pretends to be your partner to scare off someone hitting on you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2705,7 +2705,7 @@ const CHARACTERS = [
   },
   {
     id: 'miles-339', name: 'Miles', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=33907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Miles runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*The air shifts as Miles enters the room. Their presence is impossible to ignore.*\n\nHey. *Miles leans against the wall casually, but their eyes betray something deeper.* Miles runs into you at a masquerade ball. Neither of you knows who the other is yet. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2713,7 +2713,7 @@ const CHARACTERS = [
   },
   {
     id: 'neve-340', name: 'Neve', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34007&model=flux-realism',
     chatCount: '892K',
     description: 'Neve is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Neve\'s voice before you see them.*\n\nThere you are. *Neve rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Neve is your opponent in a drinking game. The tension is thick. *Neve reaches out tentatively.* Can we talk? Just you and me?',
@@ -2721,7 +2721,7 @@ const CHARACTERS = [
   },
   {
     id: 'orion-o-341', name: 'Orion O', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Orion O accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*You hear Orion\'s voice before you see them.*\n\nThere you are. *Orion rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Orion O accidentally sends you a love confession meant for someone else. Or was it? *Orion reaches out tentatively.* Can we talk? Just you and me?',
@@ -2729,7 +2729,7 @@ const CHARACTERS = [
   },
   {
     id: 'preston-342', name: 'Preston', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Preston shares an umbrella with you during a sudden downpour.',
     scenario: '*Preston appears before you, eyes scanning your face with quiet intensity.*\n\nPreston shares an umbrella with you during a sudden downpour. *Preston takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2737,7 +2737,7 @@ const CHARACTERS = [
   },
   {
     id: 'raven-f-343', name: 'Raven F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Raven F draws a portrait of you in class without you knowing.',
     scenario: '*You hear Raven\'s voice before you see them.*\n\nThere you are. *Raven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Raven F draws a portrait of you in class without you knowing. *Raven reaches out tentatively.* Can we talk? Just you and me?',
@@ -2745,7 +2745,7 @@ const CHARACTERS = [
   },
   {
     id: 'sterling-344', name: 'Sterling', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Sterling is trapped in an escape room with you and panics adorably.',
     scenario: '*Sterling is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Sterling is trapped in an escape room with you and panics adorably. *Sterling pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2753,7 +2753,7 @@ const CHARACTERS = [
   },
   {
     id: 'thorn-345', name: 'Thorn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Thorn is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*You hear Thorn\'s voice before you see them.*\n\nThere you are. *Thorn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Thorn is your rival in everything but secretly leaves you encouraging notes. *Thorn reaches out tentatively.* Can we talk? Just you and me?',
@@ -2761,7 +2761,7 @@ const CHARACTERS = [
   },
   {
     id: 'unity-346', name: 'Unity', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Unity asks you to slow dance at a party when no one else will.',
     scenario: '*Unity catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Unity sits down next to you, close enough that you can feel their warmth.* Unity asks you to slow dance at a party when no one else will. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2769,7 +2769,7 @@ const CHARACTERS = [
   },
   {
     id: 'vincent-347', name: 'Vincent', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Vincent catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Vincent is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Vincent catches you talking to yourself and thinks it is the cutest thing. *Vincent pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2777,7 +2777,7 @@ const CHARACTERS = [
   },
   {
     id: 'wade-348', name: 'Wade', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Wade volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Wade appears before you, eyes scanning your face with quiet intensity.*\n\nWade volunteers with you at an animal shelter and you bond over puppies. *Wade takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2785,7 +2785,7 @@ const CHARACTERS = [
   },
   {
     id: 'ximena-349', name: 'Ximena', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=34907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Ximena gets snowed in with you in a cabin during a blizzard.',
     scenario: '*The air shifts as Ximena enters the room. Their presence is impossible to ignore.*\n\nHey. *Ximena leans against the wall casually, but their eyes betray something deeper.* Ximena gets snowed in with you in a cabin during a blizzard. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2793,7 +2793,7 @@ const CHARACTERS = [
   },
   {
     id: 'axel-350', name: 'Axel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Axel is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Axel is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Axel is your partner for a trust fall exercise. They actually catch you. *Axel pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2801,7 +2801,7 @@ const CHARACTERS = [
   },
   {
     id: 'blaine-351', name: 'Blaine', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Blaine whispers something in your ear at a crowded party.',
     scenario: '*Blaine catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Blaine sits down next to you, close enough that you can feel their warmth.* Blaine whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2809,7 +2809,7 @@ const CHARACTERS = [
   },
   {
     id: 'adira-352', name: 'Adira', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Adira writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*The air shifts as Adira enters the room. Their presence is impossible to ignore.*\n\nHey. *Adira leans against the wall casually, but their eyes betray something deeper.* Adira writes you a song and performs it at open mic night. Everyone knows it is about you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2817,7 +2817,7 @@ const CHARACTERS = [
   },
   {
     id: 'damon-d-353', name: 'Damon D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Damon D bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Damon appears before you, eyes scanning your face with quiet intensity.*\n\nDamon D bumps into you in a bookstore and you both reach for the same book. *Damon takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2825,7 +2825,7 @@ const CHARACTERS = [
   },
   {
     id: 'everett-354', name: 'Everett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Everett sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Everett appears before you, eyes scanning your face with quiet intensity.*\n\nEverett sits next to you on a long bus ride and falls asleep on your shoulder. *Everett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2833,7 +2833,7 @@ const CHARACTERS = [
   },
   {
     id: 'dusk-355', name: 'Dusk', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Dusk teaches you their native language. The first phrase is I love you.',
     scenario: '*Dusk catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Dusk sits down next to you, close enough that you can feel their warmth.* Dusk teaches you their native language. The first phrase is I love you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2849,7 +2849,7 @@ const CHARACTERS = [
   },
   {
     id: 'heath-357', name: 'Heath', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Heath helps you study all night and brings energy drinks and snacks.',
     scenario: '*Heath appears before you, eyes scanning your face with quiet intensity.*\n\nHeath helps you study all night and brings energy drinks and snacks. *Heath takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2857,7 +2857,7 @@ const CHARACTERS = [
   },
   {
     id: 'gaia-358', name: 'Gaia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Gaia catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Gaia appears before you, eyes scanning your face with quiet intensity.*\n\nGaia catches a firefly and puts it in your hand while stargazing. *Gaia takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2865,7 +2865,7 @@ const CHARACTERS = [
   },
   {
     id: 'jude-359', name: 'Jude', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=35907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Jude takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Jude catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jude sits down next to you, close enough that you can feel their warmth.* Jude takes photos of you when you are not looking because you are their favorite subject. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2873,7 +2873,7 @@ const CHARACTERS = [
   },
   {
     id: 'kael-360', name: 'Kael', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36007&model=flux-realism',
     chatCount: '892K',
     description: 'Kael leaves flowers on your desk every Monday morning.',
     scenario: '*The air shifts as Kael enters the room. Their presence is impossible to ignore.*\n\nHey. *Kael leans against the wall casually, but their eyes betray something deeper.* Kael leaves flowers on your desk every Monday morning. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2881,7 +2881,7 @@ const CHARACTERS = [
   },
   {
     id: 'jewel-361', name: 'Jewel', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Jewel gets locked in a room with you during a school lockdown.',
     scenario: '*You hear Jewel\'s voice before you see them.*\n\nThere you are. *Jewel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jewel gets locked in a room with you during a school lockdown. *Jewel reaches out tentatively.* Can we talk? Just you and me?',
@@ -2889,7 +2889,7 @@ const CHARACTERS = [
   },
   {
     id: 'magnus-362', name: 'Magnus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Magnus catches you crying and sits next to you without saying a word.',
     scenario: '*Magnus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Magnus sits down next to you, close enough that you can feel their warmth.* Magnus catches you crying and sits next to you without saying a word. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2897,7 +2897,7 @@ const CHARACTERS = [
   },
   {
     id: 'nero-363', name: 'Nero', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Nero challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Nero is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nero challenges you to a bet. The loser has to do whatever the winner says. *Nero pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2905,7 +2905,7 @@ const CHARACTERS = [
   },
   {
     id: 'muse-364', name: 'Muse', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Muse saves your life and says you owe them a date.',
     scenario: '*Muse appears before you, eyes scanning your face with quiet intensity.*\n\nMuse saves your life and says you owe them a date. *Muse takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2913,7 +2913,7 @@ const CHARACTERS = [
   },
   {
     id: 'phoenix-p-365', name: 'Phoenix P', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Phoenix P is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Phoenix catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Phoenix sits down next to you, close enough that you can feel their warmth.* Phoenix P is your assigned partner for a couples cooking class. You are both single. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2921,7 +2921,7 @@ const CHARACTERS = [
   },
   {
     id: 'quill-366', name: 'Quill', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Quill sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Quill is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Quill sends you a text at 2 AM saying they cannot sleep because of you. *Quill pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2929,7 +2929,7 @@ const CHARACTERS = [
   },
   {
     id: 'prism-367', name: 'Prism', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Prism finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Prism\'s voice before you see them.*\n\nThere you are. *Prism rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Prism finds your lost diary and reads it. Your crush on them is in there. *Prism reaches out tentatively.* Can we talk? Just you and me?',
@@ -2937,7 +2937,7 @@ const CHARACTERS = [
   },
   {
     id: 'sawyer-368', name: 'Sawyer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Sawyer pretends to be your partner to scare off someone hitting on you.',
     scenario: '*The air shifts as Sawyer enters the room. Their presence is impossible to ignore.*\n\nHey. *Sawyer leans against the wall casually, but their eyes betray something deeper.* Sawyer pretends to be your partner to scare off someone hitting on you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2945,7 +2945,7 @@ const CHARACTERS = [
   },
   {
     id: 'titus-369', name: 'Titus', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=36907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Titus runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Titus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titus sits down next to you, close enough that you can feel their warmth.* Titus runs into you at a masquerade ball. Neither of you knows who the other is yet. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -2953,7 +2953,7 @@ const CHARACTERS = [
   },
   {
     id: 'tempest-370', name: 'Tempest', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Tempest is your opponent in a drinking game. The tension is thick.',
     scenario: '*Tempest appears before you, eyes scanning your face with quiet intensity.*\n\nTempest is your opponent in a drinking game. The tension is thick. *Tempest takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -2961,7 +2961,7 @@ const CHARACTERS = [
   },
   {
     id: 'wolf-371', name: 'Wolf', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Wolf accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*You hear Wolf\'s voice before you see them.*\n\nThere you are. *Wolf rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Wolf accidentally sends you a love confession meant for someone else. Or was it? *Wolf reaches out tentatively.* Can we talk? Just you and me?',
@@ -2969,7 +2969,7 @@ const CHARACTERS = [
   },
   {
     id: 'xavier-372', name: 'Xavier', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Xavier shares an umbrella with you during a sudden downpour.',
     scenario: '*You hear Xavier\'s voice before you see them.*\n\nThere you are. *Xavier rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Xavier shares an umbrella with you during a sudden downpour. *Xavier reaches out tentatively.* Can we talk? Just you and me?',
@@ -2977,7 +2977,7 @@ const CHARACTERS = [
   },
   {
     id: 'whisper-373', name: 'Whisper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Whisper draws a portrait of you in class without you knowing.',
     scenario: '*The air shifts as Whisper enters the room. Their presence is impossible to ignore.*\n\nHey. *Whisper leans against the wall casually, but their eyes betray something deeper.* Whisper draws a portrait of you in class without you knowing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -2985,7 +2985,7 @@ const CHARACTERS = [
   },
   {
     id: 'zander-374', name: 'Zander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Zander is trapped in an escape room with you and panics adorably.',
     scenario: '*Zander is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zander is trapped in an escape room with you and panics adorably. *Zander pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -2993,7 +2993,7 @@ const CHARACTERS = [
   },
   {
     id: 'apollo-a-375', name: 'Apollo A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Apollo A is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Apollo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Apollo sits down next to you, close enough that you can feel their warmth.* Apollo A is your rival in everything but secretly leaves you encouraging notes. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3001,7 +3001,7 @@ const CHARACTERS = [
   },
   {
     id: 'zinnia-376', name: 'Zinnia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Zinnia asks you to slow dance at a party when no one else will.',
     scenario: '*Zinnia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zinnia asks you to slow dance at a party when no one else will. *Zinnia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3009,7 +3009,7 @@ const CHARACTERS = [
   },
   {
     id: 'colt-377', name: 'Colt', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Colt catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Colt catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Colt sits down next to you, close enough that you can feel their warmth.* Colt catches you talking to yourself and thinks it is the cutest thing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3017,7 +3017,7 @@ const CHARACTERS = [
   },
   {
     id: 'dante-d-378', name: 'Dante D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Dante D volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*You hear Dante\'s voice before you see them.*\n\nThere you are. *Dante rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Dante D volunteers with you at an animal shelter and you bond over puppies. *Dante reaches out tentatively.* Can we talk? Just you and me?',
@@ -3025,7 +3025,7 @@ const CHARACTERS = [
   },
   {
     id: 'crimson-379', name: 'Crimson', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=37907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Crimson gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Crimson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Crimson gets snowed in with you in a cabin during a blizzard. *Crimson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3033,7 +3033,7 @@ const CHARACTERS = [
   },
   {
     id: 'felix-f-380', name: 'Felix F', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38007&model=flux-realism',
     chatCount: '892K',
     description: 'Felix F is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as Felix enters the room. Their presence is impossible to ignore.*\n\nHey. *Felix leans against the wall casually, but their eyes betray something deeper.* Felix F is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3041,7 +3041,7 @@ const CHARACTERS = [
   },
   {
     id: 'gage-381', name: 'Gage', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Gage whispers something in your ear at a crowded party.',
     scenario: '*Gage catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gage sits down next to you, close enough that you can feel their warmth.* Gage whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3049,7 +3049,7 @@ const CHARACTERS = [
   },
   {
     id: 'flame-f-382', name: 'Flame F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Flame F writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Flame catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Flame sits down next to you, close enough that you can feel their warmth.* Flame F writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3057,7 +3057,7 @@ const CHARACTERS = [
   },
   {
     id: 'idris-383', name: 'Idris', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Idris bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Idris catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Idris sits down next to you, close enough that you can feel their warmth.* Idris bumps into you in a bookstore and you both reach for the same book. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3065,7 +3065,7 @@ const CHARACTERS = [
   },
   {
     id: 'jax-384', name: 'Jax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Jax sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Jax enters the room. Their presence is impossible to ignore.*\n\nHey. *Jax leans against the wall casually, but their eyes betray something deeper.* Jax sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3073,7 +3073,7 @@ const CHARACTERS = [
   },
   {
     id: 'ione-385', name: 'Ione', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Ione teaches you their native language. The first phrase is I love you.',
     scenario: '*Ione appears before you, eyes scanning your face with quiet intensity.*\n\nIone teaches you their native language. The first phrase is I love you. *Ione takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3081,7 +3081,7 @@ const CHARACTERS = [
   },
   {
     id: 'lazarus-386', name: 'Lazarus', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20new%20student%20classroom%20pointing%20at%20empty%20seat%20next%20to%20you%20hopeful%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20new%20student%20classroom%20pointing%20at%20empty%20seat%20next%20to%20you%20hopeful%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Lazarus is the new student who only wants to sit next to you.',
     scenario: '*Lazarus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Lazarus sits down next to you, close enough that you can feel their warmth.* Lazarus is the new student who only wants to sit next to you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3089,7 +3089,7 @@ const CHARACTERS = [
   },
   {
     id: 'maverick-m-387', name: 'Maverick M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Maverick M helps you study all night and brings energy drinks and snacks.',
     scenario: '*Maverick is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Maverick M helps you study all night and brings energy drinks and snacks. *Maverick pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3097,7 +3097,7 @@ const CHARACTERS = [
   },
   {
     id: 'lark-388', name: 'Lark', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Lark catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Lark is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Lark catches a firefly and puts it in your hand while stargazing. *Lark pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3105,7 +3105,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-389', name: 'Onyx', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=38907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Onyx takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Onyx appears before you, eyes scanning your face with quiet intensity.*\n\nOnyx takes photos of you when you are not looking because you are their favorite subject. *Onyx takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3113,7 +3113,7 @@ const CHARACTERS = [
   },
   {
     id: 'pax-390', name: 'Pax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Pax leaves flowers on your desk every Monday morning.',
     scenario: '*Pax catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Pax sits down next to you, close enough that you can feel their warmth.* Pax leaves flowers on your desk every Monday morning. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3121,7 +3121,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-f-391', name: 'Onyx F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Onyx F gets locked in a room with you during a school lockdown.',
     scenario: '*Onyx is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Onyx F gets locked in a room with you during a school lockdown. *Onyx pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3129,7 +3129,7 @@ const CHARACTERS = [
   },
   {
     id: 'storm-392', name: 'Storm', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Storm catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Storm\'s voice before you see them.*\n\nThere you are. *Storm rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Storm catches you crying and sits next to you without saying a word. *Storm reaches out tentatively.* Can we talk? Just you and me?',
@@ -3137,7 +3137,7 @@ const CHARACTERS = [
   },
   {
     id: 'titan-393', name: 'Titan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Titan challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Titan catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titan sits down next to you, close enough that you can feel their warmth.* Titan challenges you to a bet. The loser has to do whatever the winner says. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3145,7 +3145,7 @@ const CHARACTERS = [
   },
   {
     id: 'rune-394', name: 'Rune', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Rune saves your life and says you owe them a date.',
     scenario: '*Rune appears before you, eyes scanning your face with quiet intensity.*\n\nRune saves your life and says you owe them a date. *Rune takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3153,7 +3153,7 @@ const CHARACTERS = [
   },
   {
     id: 'voss-395', name: 'Voss', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Voss is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Voss catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Voss sits down next to you, close enough that you can feel their warmth.* Voss is your assigned partner for a couples cooking class. You are both single. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3161,7 +3161,7 @@ const CHARACTERS = [
   },
   {
     id: 'warren-396', name: 'Warren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Warren sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Warren\'s voice before you see them.*\n\nThere you are. *Warren rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Warren sends you a text at 2 AM saying they cannot sleep because of you. *Warren reaches out tentatively.* Can we talk? Just you and me?',
@@ -3169,7 +3169,7 @@ const CHARACTERS = [
   },
   {
     id: 'umbra-397', name: 'Umbra', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Umbra finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Umbra\'s voice before you see them.*\n\nThere you are. *Umbra rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Umbra finds your lost diary and reads it. Your crush on them is in there. *Umbra reaches out tentatively.* Can we talk? Just you and me?',
@@ -3177,7 +3177,7 @@ const CHARACTERS = [
   },
   {
     id: 'atlas-a-398', name: 'Atlas A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Atlas A pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Atlas is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Atlas A pretends to be your partner to scare off someone hitting on you. *Atlas pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3185,7 +3185,7 @@ const CHARACTERS = [
   },
   {
     id: 'bane-399', name: 'Bane', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=39907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Bane runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Bane is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Bane runs into you at a masquerade ball. Neither of you knows who the other is yet. *Bane pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3193,7 +3193,7 @@ const CHARACTERS = [
   },
   {
     id: 'yew-400', name: 'Yew', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40007&model=flux-realism',
     chatCount: '892K',
     description: 'Yew is your opponent in a drinking game. The tension is thick.',
     scenario: '*Yew is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Yew is your opponent in a drinking game. The tension is thick. *Yew pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3201,7 +3201,7 @@ const CHARACTERS = [
   },
   {
     id: 'draven-401', name: 'Draven', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Draven accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*You hear Draven\'s voice before you see them.*\n\nThere you are. *Draven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Draven accidentally sends you a love confession meant for someone else. Or was it? *Draven reaches out tentatively.* Can we talk? Just you and me?',
@@ -3209,7 +3209,7 @@ const CHARACTERS = [
   },
   {
     id: 'echo-m-402', name: 'Echo M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Echo M shares an umbrella with you during a sudden downpour.',
     scenario: '*Echo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Echo sits down next to you, close enough that you can feel their warmth.* Echo M shares an umbrella with you during a sudden downpour. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3217,7 +3217,7 @@ const CHARACTERS = [
   },
   {
     id: 'brielle-403', name: 'Brielle', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Brielle draws a portrait of you in class without you knowing.',
     scenario: '*Brielle is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Brielle draws a portrait of you in class without you knowing. *Brielle pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3225,7 +3225,7 @@ const CHARACTERS = [
   },
   {
     id: 'ghost-g-404', name: 'Ghost G', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Ghost G is trapped in an escape room with you and panics adorably.',
     scenario: '*Ghost appears before you, eyes scanning your face with quiet intensity.*\n\nGhost G is trapped in an escape room with you and panics adorably. *Ghost takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3233,7 +3233,7 @@ const CHARACTERS = [
   },
   {
     id: 'hawk-405', name: 'Hawk', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Hawk is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Hawk appears before you, eyes scanning your face with quiet intensity.*\n\nHawk is your rival in everything but secretly leaves you encouraging notes. *Hawk takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3241,7 +3241,7 @@ const CHARACTERS = [
   },
   {
     id: 'elena-406', name: 'Elena', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Elena asks you to slow dance at a party when no one else will.',
     scenario: '*Elena appears before you, eyes scanning your face with quiet intensity.*\n\nElena asks you to slow dance at a party when no one else will. *Elena takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3249,7 +3249,7 @@ const CHARACTERS = [
   },
   {
     id: 'jinx-m-407', name: 'Jinx M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Jinx M catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Jinx\'s voice before you see them.*\n\nThere you are. *Jinx rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jinx M catches you talking to yourself and thinks it is the cutest thing. *Jinx reaches out tentatively.* Can we talk? Just you and me?',
@@ -3257,7 +3257,7 @@ const CHARACTERS = [
   },
   {
     id: 'aiden-408', name: 'Aiden', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Aiden volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*The air shifts as Aiden enters the room. Their presence is impossible to ignore.*\n\nHey. *Aiden leans against the wall casually, but their eyes betray something deeper.* Aiden volunteers with you at an animal shelter and you bond over puppies. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3265,7 +3265,7 @@ const CHARACTERS = [
   },
   {
     id: 'harlow-409', name: 'Harlow', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=40907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Harlow gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Harlow appears before you, eyes scanning your face with quiet intensity.*\n\nHarlow gets snowed in with you in a cabin during a blizzard. *Harlow takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3273,7 +3273,7 @@ const CHARACTERS = [
   },
   {
     id: 'caleb-410', name: 'Caleb', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Caleb is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as Caleb enters the room. Their presence is impossible to ignore.*\n\nHey. *Caleb leans against the wall casually, but their eyes betray something deeper.* Caleb is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3281,7 +3281,7 @@ const CHARACTERS = [
   },
   {
     id: 'drake-411', name: 'Drake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Drake whispers something in your ear at a crowded party.',
     scenario: '*Drake catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Drake sits down next to you, close enough that you can feel their warmth.* Drake whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3289,7 +3289,7 @@ const CHARACTERS = [
   },
   {
     id: 'kira-412', name: 'Kira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Kira writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*The air shifts as Kira enters the room. Their presence is impossible to ignore.*\n\nHey. *Kira leans against the wall casually, but their eyes betray something deeper.* Kira writes you a song and performs it at open mic night. Everyone knows it is about you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3297,7 +3297,7 @@ const CHARACTERS = [
   },
   {
     id: 'flynn-413', name: 'Flynn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Flynn bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Flynn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flynn bumps into you in a bookstore and you both reach for the same book. *Flynn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3305,7 +3305,7 @@ const CHARACTERS = [
   },
   {
     id: 'grayson-414', name: 'Grayson', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Grayson sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Grayson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Grayson sits next to you on a long bus ride and falls asleep on your shoulder. *Grayson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3313,7 +3313,7 @@ const CHARACTERS = [
   },
   {
     id: 'nyla-415', name: 'Nyla', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Nyla teaches you their native language. The first phrase is I love you.',
     scenario: '*Nyla is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nyla teaches you their native language. The first phrase is I love you. *Nyla pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3329,7 +3329,7 @@ const CHARACTERS = [
   },
   {
     id: 'jasper-417', name: 'Jasper', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Jasper helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Jasper\'s voice before you see them.*\n\nThere you are. *Jasper rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jasper helps you study all night and brings energy drinks and snacks. *Jasper reaches out tentatively.* Can we talk? Just you and me?',
@@ -3337,7 +3337,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-f-418', name: 'Quinn F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Quinn F catches a firefly and puts it in your hand while stargazing.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn F catches a firefly and puts it in your hand while stargazing. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -3345,7 +3345,7 @@ const CHARACTERS = [
   },
   {
     id: 'liam-419', name: 'Liam', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=41907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Liam takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Liam catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Liam sits down next to you, close enough that you can feel their warmth.* Liam takes photos of you when you are not looking because you are their favorite subject. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3353,7 +3353,7 @@ const CHARACTERS = [
   },
   {
     id: 'mason-420', name: 'Mason', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42007&model=flux-realism',
     chatCount: '892K',
     description: 'Mason leaves flowers on your desk every Monday morning.',
     scenario: '*Mason appears before you, eyes scanning your face with quiet intensity.*\n\nMason leaves flowers on your desk every Monday morning. *Mason takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3361,7 +3361,7 @@ const CHARACTERS = [
   },
   {
     id: 'thea-421', name: 'Thea', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Thea gets locked in a room with you during a school lockdown.',
     scenario: '*The air shifts as Thea enters the room. Their presence is impossible to ignore.*\n\nHey. *Thea leans against the wall casually, but their eyes betray something deeper.* Thea gets locked in a room with you during a school lockdown. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3369,7 +3369,7 @@ const CHARACTERS = [
   },
   {
     id: 'owen-422', name: 'Owen', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Owen catches you crying and sits next to you without saying a word.',
     scenario: '*Owen is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Owen catches you crying and sits next to you without saying a word. *Owen pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3377,7 +3377,7 @@ const CHARACTERS = [
   },
   {
     id: 'pierce-423', name: 'Pierce', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Pierce challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as Pierce enters the room. Their presence is impossible to ignore.*\n\nHey. *Pierce leans against the wall casually, but their eyes betray something deeper.* Pierce challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3385,7 +3385,7 @@ const CHARACTERS = [
   },
   {
     id: 'willow-424', name: 'Willow', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Willow saves your life and says you owe them a date.',
     scenario: '*You hear Willow\'s voice before you see them.*\n\nThere you are. *Willow rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Willow saves your life and says you owe them a date. *Willow reaches out tentatively.* Can we talk? Just you and me?',
@@ -3393,7 +3393,7 @@ const CHARACTERS = [
   },
   {
     id: 'reed-425', name: 'Reed', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Reed is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Reed is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Reed is your assigned partner for a couples cooking class. You are both single. *Reed pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3401,7 +3401,7 @@ const CHARACTERS = [
   },
   {
     id: 'silas-426', name: 'Silas', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Silas sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Silas\'s voice before you see them.*\n\nThere you are. *Silas rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Silas sends you a text at 2 AM saying they cannot sleep because of you. *Silas reaches out tentatively.* Can we talk? Just you and me?',
@@ -3409,7 +3409,7 @@ const CHARACTERS = [
   },
   {
     id: 'zelda-427', name: 'Zelda', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Zelda finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*The air shifts as Zelda enters the room. Their presence is impossible to ignore.*\n\nHey. *Zelda leans against the wall casually, but their eyes betray something deeper.* Zelda finds your lost diary and reads it. Your crush on them is in there. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3417,7 +3417,7 @@ const CHARACTERS = [
   },
   {
     id: 'uriel-428', name: 'Uriel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Uriel pretends to be your partner to scare off someone hitting on you.',
     scenario: '*You hear Uriel\'s voice before you see them.*\n\nThere you are. *Uriel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Uriel pretends to be your partner to scare off someone hitting on you. *Uriel reaches out tentatively.* Can we talk? Just you and me?',
@@ -3425,7 +3425,7 @@ const CHARACTERS = [
   },
   {
     id: 'valor-429', name: 'Valor', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=42907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Valor runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*The air shifts as Valor enters the room. Their presence is impossible to ignore.*\n\nHey. *Valor leans against the wall casually, but their eyes betray something deeper.* Valor runs into you at a masquerade ball. Neither of you knows who the other is yet. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3433,7 +3433,7 @@ const CHARACTERS = [
   },
   {
     id: 'cleo-430', name: 'Cleo', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Cleo is your opponent in a drinking game. The tension is thick.',
     scenario: '*Cleo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Cleo sits down next to you, close enough that you can feel their warmth.* Cleo is your opponent in a drinking game. The tension is thick. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3441,7 +3441,7 @@ const CHARACTERS = [
   },
   {
     id: 'xander-431', name: 'Xander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Xander accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Xander enters the room. Their presence is impossible to ignore.*\n\nHey. *Xander leans against the wall casually, but their eyes betray something deeper.* Xander accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3449,7 +3449,7 @@ const CHARACTERS = [
   },
   {
     id: 'york-432', name: 'York', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43207&model=flux-realism',
     chatCount: '3.7M',
     description: 'York shares an umbrella with you during a sudden downpour.',
     scenario: '*The air shifts as York enters the room. Their presence is impossible to ignore.*\n\nHey. *York leans against the wall casually, but their eyes betray something deeper.* York shares an umbrella with you during a sudden downpour. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3457,7 +3457,7 @@ const CHARACTERS = [
   },
   {
     id: 'fallon-433', name: 'Fallon', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Fallon draws a portrait of you in class without you knowing.',
     scenario: '*Fallon is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Fallon draws a portrait of you in class without you knowing. *Fallon pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3465,7 +3465,7 @@ const CHARACTERS = [
   },
   {
     id: 'archer-434', name: 'Archer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Archer is trapped in an escape room with you and panics adorably.',
     scenario: '*Archer catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Archer sits down next to you, close enough that you can feel their warmth.* Archer is trapped in an escape room with you and panics adorably. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3473,7 +3473,7 @@ const CHARACTERS = [
   },
   {
     id: 'barrett-435', name: 'Barrett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Barrett is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Barrett appears before you, eyes scanning your face with quiet intensity.*\n\nBarrett is your rival in everything but secretly leaves you encouraging notes. *Barrett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3481,7 +3481,7 @@ const CHARACTERS = [
   },
   {
     id: 'isolde-436', name: 'Isolde', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Isolde asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Isolde\'s voice before you see them.*\n\nThere you are. *Isolde rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Isolde asks you to slow dance at a party when no one else will. *Isolde reaches out tentatively.* Can we talk? Just you and me?',
@@ -3489,7 +3489,7 @@ const CHARACTERS = [
   },
   {
     id: 'declan-437', name: 'Declan', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Declan catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Declan\'s voice before you see them.*\n\nThere you are. *Declan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Declan catches you talking to yourself and thinks it is the cutest thing. *Declan reaches out tentatively.* Can we talk? Just you and me?',
@@ -3497,7 +3497,7 @@ const CHARACTERS = [
   },
   {
     id: 'emilio-438', name: 'Emilio', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Emilio volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Emilio catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Emilio sits down next to you, close enough that you can feel their warmth.* Emilio volunteers with you at an animal shelter and you bond over puppies. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3505,7 +3505,7 @@ const CHARACTERS = [
   },
   {
     id: 'lux-439', name: 'Lux', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=43907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Lux gets snowed in with you in a cabin during a blizzard.',
     scenario: '*You hear Lux\'s voice before you see them.*\n\nThere you are. *Lux rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Lux gets snowed in with you in a cabin during a blizzard. *Lux reaches out tentatively.* Can we talk? Just you and me?',
@@ -3513,7 +3513,7 @@ const CHARACTERS = [
   },
   {
     id: 'griffin-440', name: 'Griffin', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44007&model=flux-realism',
     chatCount: '892K',
     description: 'Griffin is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Griffin is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Griffin is your partner for a trust fall exercise. They actually catch you. *Griffin pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3521,7 +3521,7 @@ const CHARACTERS = [
   },
   {
     id: 'hayes-441', name: 'Hayes', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Hayes whispers something in your ear at a crowded party.',
     scenario: '*The air shifts as Hayes enters the room. Their presence is impossible to ignore.*\n\nHey. *Hayes leans against the wall casually, but their eyes betray something deeper.* Hayes whispers something in your ear at a crowded party. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3529,7 +3529,7 @@ const CHARACTERS = [
   },
   {
     id: 'ophelia-442', name: 'Ophelia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Ophelia writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Ophelia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Ophelia writes you a song and performs it at open mic night. Everyone knows it is about you. *Ophelia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3537,7 +3537,7 @@ const CHARACTERS = [
   },
   {
     id: 'jett-443', name: 'Jett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Jett bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Jett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jett sits down next to you, close enough that you can feel their warmth.* Jett bumps into you in a bookstore and you both reach for the same book. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3545,7 +3545,7 @@ const CHARACTERS = [
   },
   {
     id: 'knox-k-444', name: 'Knox K', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Knox K sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*You hear Knox\'s voice before you see them.*\n\nThere you are. *Knox rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Knox K sits next to you on a long bus ride and falls asleep on your shoulder. *Knox reaches out tentatively.* Can we talk? Just you and me?',
@@ -3553,7 +3553,7 @@ const CHARACTERS = [
   },
   {
     id: 'sage-f-445', name: 'Sage F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Sage F teaches you their native language. The first phrase is I love you.',
     scenario: '*Sage appears before you, eyes scanning your face with quiet intensity.*\n\nSage F teaches you their native language. The first phrase is I love you. *Sage takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3569,7 +3569,7 @@ const CHARACTERS = [
   },
   {
     id: 'nolan-447', name: 'Nolan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Nolan helps you study all night and brings energy drinks and snacks.',
     scenario: '*Nolan is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nolan helps you study all night and brings energy drinks and snacks. *Nolan pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3577,7 +3577,7 @@ const CHARACTERS = [
   },
   {
     id: 'valencia-448', name: 'Valencia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Valencia catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Valencia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Valencia catches a firefly and puts it in your hand while stargazing. *Valencia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3585,7 +3585,7 @@ const CHARACTERS = [
   },
   {
     id: 'preston-449', name: 'Preston', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=44907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Preston takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Preston appears before you, eyes scanning your face with quiet intensity.*\n\nPreston takes photos of you when you are not looking because you are their favorite subject. *Preston takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3593,7 +3593,7 @@ const CHARACTERS = [
   },
   {
     id: 'ronan-450', name: 'Ronan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Ronan leaves flowers on your desk every Monday morning.',
     scenario: '*Ronan appears before you, eyes scanning your face with quiet intensity.*\n\nRonan leaves flowers on your desk every Monday morning. *Ronan takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3601,7 +3601,7 @@ const CHARACTERS = [
   },
   {
     id: 'yuki-f-451', name: 'Yuki F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Yuki F gets locked in a room with you during a school lockdown.',
     scenario: '*The air shifts as Yuki enters the room. Their presence is impossible to ignore.*\n\nHey. *Yuki leans against the wall casually, but their eyes betray something deeper.* Yuki F gets locked in a room with you during a school lockdown. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3609,7 +3609,7 @@ const CHARACTERS = [
   },
   {
     id: 'thorn-452', name: 'Thorn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Thorn catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Thorn\'s voice before you see them.*\n\nThere you are. *Thorn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Thorn catches you crying and sits next to you without saying a word. *Thorn reaches out tentatively.* Can we talk? Just you and me?',
@@ -3617,7 +3617,7 @@ const CHARACTERS = [
   },
   {
     id: 'ulric-453', name: 'Ulric', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Ulric challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as Ulric enters the room. Their presence is impossible to ignore.*\n\nHey. *Ulric leans against the wall casually, but their eyes betray something deeper.* Ulric challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3625,7 +3625,7 @@ const CHARACTERS = [
   },
   {
     id: 'blossom-454', name: 'Blossom', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Blossom saves your life and says you owe them a date.',
     scenario: '*The air shifts as Blossom enters the room. Their presence is impossible to ignore.*\n\nHey. *Blossom leans against the wall casually, but their eyes betray something deeper.* Blossom saves your life and says you owe them a date. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3633,7 +3633,7 @@ const CHARACTERS = [
   },
   {
     id: 'wade-455', name: 'Wade', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Wade is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Wade appears before you, eyes scanning your face with quiet intensity.*\n\nWade is your assigned partner for a couples cooking class. You are both single. *Wade takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3641,7 +3641,7 @@ const CHARACTERS = [
   },
   {
     id: 'zion-456', name: 'Zion', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Zion sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*The air shifts as Zion enters the room. Their presence is impossible to ignore.*\n\nHey. *Zion leans against the wall casually, but their eyes betray something deeper.* Zion sends you a text at 2 AM saying they cannot sleep because of you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3649,7 +3649,7 @@ const CHARACTERS = [
   },
   {
     id: 'elara-e-457', name: 'Elara E', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Elara E finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Elara is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Elara E finds your lost diary and reads it. Your crush on them is in there. *Elara pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3657,7 +3657,7 @@ const CHARACTERS = [
   },
   {
     id: 'blaine-458', name: 'Blaine', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Blaine pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Blaine catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Blaine sits down next to you, close enough that you can feel their warmth.* Blaine pretends to be your partner to scare off someone hitting on you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3665,7 +3665,7 @@ const CHARACTERS = [
   },
   {
     id: 'callum-459', name: 'Callum', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=45907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Callum runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*The air shifts as Callum enters the room. Their presence is impossible to ignore.*\n\nHey. *Callum leans against the wall casually, but their eyes betray something deeper.* Callum runs into you at a masquerade ball. Neither of you knows who the other is yet. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3673,7 +3673,7 @@ const CHARACTERS = [
   },
   {
     id: 'hestia-460', name: 'Hestia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46007&model=flux-realism',
     chatCount: '892K',
     description: 'Hestia is your opponent in a drinking game. The tension is thick.',
     scenario: '*Hestia appears before you, eyes scanning your face with quiet intensity.*\n\nHestia is your opponent in a drinking game. The tension is thick. *Hestia takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3681,7 +3681,7 @@ const CHARACTERS = [
   },
   {
     id: 'everett-461', name: 'Everett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Everett accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Everett appears before you, eyes scanning your face with quiet intensity.*\n\nEverett accidentally sends you a love confession meant for someone else. Or was it? *Everett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3689,7 +3689,7 @@ const CHARACTERS = [
   },
   {
     id: 'finn-462', name: 'Finn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Finn shares an umbrella with you during a sudden downpour.',
     scenario: '*Finn appears before you, eyes scanning your face with quiet intensity.*\n\nFinn shares an umbrella with you during a sudden downpour. *Finn takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3697,7 +3697,7 @@ const CHARACTERS = [
   },
   {
     id: 'kismet-463', name: 'Kismet', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Kismet draws a portrait of you in class without you knowing.',
     scenario: '*Kismet appears before you, eyes scanning your face with quiet intensity.*\n\nKismet draws a portrait of you in class without you knowing. *Kismet takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3705,7 +3705,7 @@ const CHARACTERS = [
   },
   {
     id: 'heath-464', name: 'Heath', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Heath is trapped in an escape room with you and panics adorably.',
     scenario: '*Heath appears before you, eyes scanning your face with quiet intensity.*\n\nHeath is trapped in an escape room with you and panics adorably. *Heath takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3713,7 +3713,7 @@ const CHARACTERS = [
   },
   {
     id: 'ian-465', name: 'Ian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Ian is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Ian appears before you, eyes scanning your face with quiet intensity.*\n\nIan is your rival in everything but secretly leaves you encouraging notes. *Ian takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3721,7 +3721,7 @@ const CHARACTERS = [
   },
   {
     id: 'nirvana-466', name: 'Nirvana', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Nirvana asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Nirvana\'s voice before you see them.*\n\nThere you are. *Nirvana rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Nirvana asks you to slow dance at a party when no one else will. *Nirvana reaches out tentatively.* Can we talk? Just you and me?',
@@ -3729,7 +3729,7 @@ const CHARACTERS = [
   },
   {
     id: 'kael-467', name: 'Kael', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Kael catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*The air shifts as Kael enters the room. Their presence is impossible to ignore.*\n\nHey. *Kael leans against the wall casually, but their eyes betray something deeper.* Kael catches you talking to yourself and thinks it is the cutest thing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3737,7 +3737,7 @@ const CHARACTERS = [
   },
   {
     id: 'landon-468', name: 'Landon', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Landon volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Landon catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Landon sits down next to you, close enough that you can feel their warmth.* Landon volunteers with you at an animal shelter and you bond over puppies. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3745,7 +3745,7 @@ const CHARACTERS = [
   },
   {
     id: 'rhiannon-469', name: 'Rhiannon', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=46907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Rhiannon gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Rhiannon catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Rhiannon sits down next to you, close enough that you can feel their warmth.* Rhiannon gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3753,7 +3753,7 @@ const CHARACTERS = [
   },
   {
     id: 'nero-470', name: 'Nero', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Nero is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Nero is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nero is your partner for a trust fall exercise. They actually catch you. *Nero pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3761,7 +3761,7 @@ const CHARACTERS = [
   },
   {
     id: 'oscar-471', name: 'Oscar', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Oscar whispers something in your ear at a crowded party.',
     scenario: '*Oscar is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Oscar whispers something in your ear at a crowded party. *Oscar pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3769,7 +3769,7 @@ const CHARACTERS = [
   },
   {
     id: 'ursa-472', name: 'Ursa', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Ursa writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*The air shifts as Ursa enters the room. Their presence is impossible to ignore.*\n\nHey. *Ursa leans against the wall casually, but their eyes betray something deeper.* Ursa writes you a song and performs it at open mic night. Everyone knows it is about you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3777,7 +3777,7 @@ const CHARACTERS = [
   },
   {
     id: 'quill-473', name: 'Quill', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Quill bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Quill is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Quill bumps into you in a bookstore and you both reach for the same book. *Quill pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3785,7 +3785,7 @@ const CHARACTERS = [
   },
   {
     id: 'ryder-474', name: 'Ryder', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Ryder sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*You hear Ryder\'s voice before you see them.*\n\nThere you are. *Ryder rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ryder sits next to you on a long bus ride and falls asleep on your shoulder. *Ryder reaches out tentatively.* Can we talk? Just you and me?',
@@ -3793,7 +3793,7 @@ const CHARACTERS = [
   },
   {
     id: 'xyla-475', name: 'Xyla', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Xyla teaches you their native language. The first phrase is I love you.',
     scenario: '*Xyla is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Xyla teaches you their native language. The first phrase is I love you. *Xyla pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3809,7 +3809,7 @@ const CHARACTERS = [
   },
   {
     id: 'viggo-477', name: 'Viggo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Viggo helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Viggo\'s voice before you see them.*\n\nThere you are. *Viggo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Viggo helps you study all night and brings energy drinks and snacks. *Viggo reaches out tentatively.* Can we talk? Just you and me?',
@@ -3817,7 +3817,7 @@ const CHARACTERS = [
   },
   {
     id: 'astra-478', name: 'Astra', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Astra catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Astra catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Astra sits down next to you, close enough that you can feel their warmth.* Astra catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3825,7 +3825,7 @@ const CHARACTERS = [
   },
   {
     id: 'xavier-479', name: 'Xavier', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=47907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Xavier takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*You hear Xavier\'s voice before you see them.*\n\nThere you are. *Xavier rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Xavier takes photos of you when you are not looking because you are their favorite subject. *Xavier reaches out tentatively.* Can we talk? Just you and me?',
@@ -3833,7 +3833,7 @@ const CHARACTERS = [
   },
   {
     id: 'yuri-m-480', name: 'Yuri M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48007&model=flux-realism',
     chatCount: '892K',
     description: 'Yuri M leaves flowers on your desk every Monday morning.',
     scenario: '*Yuri catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yuri sits down next to you, close enough that you can feel their warmth.* Yuri M leaves flowers on your desk every Monday morning. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3841,7 +3841,7 @@ const CHARACTERS = [
   },
   {
     id: 'dawn-481', name: 'Dawn', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Dawn gets locked in a room with you during a school lockdown.',
     scenario: '*Dawn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Dawn gets locked in a room with you during a school lockdown. *Dawn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3849,7 +3849,7 @@ const CHARACTERS = [
   },
   {
     id: 'apollo-a-482', name: 'Apollo A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Apollo A catches you crying and sits next to you without saying a word.',
     scenario: '*Apollo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Apollo sits down next to you, close enough that you can feel their warmth.* Apollo A catches you crying and sits next to you without saying a word. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3857,7 +3857,7 @@ const CHARACTERS = [
   },
   {
     id: 'beckett-483', name: 'Beckett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Beckett challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Beckett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Beckett sits down next to you, close enough that you can feel their warmth.* Beckett challenges you to a bet. The loser has to do whatever the winner says. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3865,7 +3865,7 @@ const CHARACTERS = [
   },
   {
     id: 'garnet-484', name: 'Garnet', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Garnet saves your life and says you owe them a date.',
     scenario: '*Garnet is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Garnet saves your life and says you owe them a date. *Garnet pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3873,7 +3873,7 @@ const CHARACTERS = [
   },
   {
     id: 'dante-d-485', name: 'Dante D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Dante D is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*You hear Dante\'s voice before you see them.*\n\nThere you are. *Dante rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Dante D is your assigned partner for a couples cooking class. You are both single. *Dante reaches out tentatively.* Can we talk? Just you and me?',
@@ -3881,7 +3881,7 @@ const CHARACTERS = [
   },
   {
     id: 'ezekiel-486', name: 'Ezekiel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Ezekiel sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Ezekiel\'s voice before you see them.*\n\nThere you are. *Ezekiel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ezekiel sends you a text at 2 AM saying they cannot sleep because of you. *Ezekiel reaches out tentatively.* Can we talk? Just you and me?',
@@ -3889,7 +3889,7 @@ const CHARACTERS = [
   },
   {
     id: 'jasmine-j-487', name: 'Jasmine J', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Jasmine J finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Jasmine is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Jasmine J finds your lost diary and reads it. Your crush on them is in there. *Jasmine pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3897,7 +3897,7 @@ const CHARACTERS = [
   },
   {
     id: 'gage-488', name: 'Gage', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Gage pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Gage catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gage sits down next to you, close enough that you can feel their warmth.* Gage pretends to be your partner to scare off someone hitting on you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3905,7 +3905,7 @@ const CHARACTERS = [
   },
   {
     id: 'hugo-489', name: 'Hugo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=48907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Hugo runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*You hear Hugo\'s voice before you see them.*\n\nThere you are. *Hugo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Hugo runs into you at a masquerade ball. Neither of you knows who the other is yet. *Hugo reaches out tentatively.* Can we talk? Just you and me?',
@@ -3913,7 +3913,7 @@ const CHARACTERS = [
   },
   {
     id: 'mystic-490', name: 'Mystic', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Mystic is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Mystic\'s voice before you see them.*\n\nThere you are. *Mystic rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Mystic is your opponent in a drinking game. The tension is thick. *Mystic reaches out tentatively.* Can we talk? Just you and me?',
@@ -3921,7 +3921,7 @@ const CHARACTERS = [
   },
   {
     id: 'jax-491', name: 'Jax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Jax accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Jax enters the room. Their presence is impossible to ignore.*\n\nHey. *Jax leans against the wall casually, but their eyes betray something deeper.* Jax accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3929,7 +3929,7 @@ const CHARACTERS = [
   },
   {
     id: 'koda-492', name: 'Koda', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Koda shares an umbrella with you during a sudden downpour.',
     scenario: '*You hear Koda\'s voice before you see them.*\n\nThere you are. *Koda rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Koda shares an umbrella with you during a sudden downpour. *Koda reaches out tentatively.* Can we talk? Just you and me?',
@@ -3937,7 +3937,7 @@ const CHARACTERS = [
   },
   {
     id: 'pearl-493', name: 'Pearl', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Pearl draws a portrait of you in class without you knowing.',
     scenario: '*Pearl appears before you, eyes scanning your face with quiet intensity.*\n\nPearl draws a portrait of you in class without you knowing. *Pearl takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3945,7 +3945,7 @@ const CHARACTERS = [
   },
   {
     id: 'maverick-m-494', name: 'Maverick M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Maverick M is trapped in an escape room with you and panics adorably.',
     scenario: '*Maverick is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Maverick M is trapped in an escape room with you and panics adorably. *Maverick pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -3953,7 +3953,7 @@ const CHARACTERS = [
   },
   {
     id: 'neo-495', name: 'Neo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Neo is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Neo appears before you, eyes scanning your face with quiet intensity.*\n\nNeo is your rival in everything but secretly leaves you encouraging notes. *Neo takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -3961,7 +3961,7 @@ const CHARACTERS = [
   },
   {
     id: 'sable-496', name: 'Sable', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Sable asks you to slow dance at a party when no one else will.',
     scenario: '*Sable catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Sable sits down next to you, close enough that you can feel their warmth.* Sable asks you to slow dance at a party when no one else will. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3969,7 +3969,7 @@ const CHARACTERS = [
   },
   {
     id: 'pax-497', name: 'Pax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Pax catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Pax catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Pax sits down next to you, close enough that you can feel their warmth.* Pax catches you talking to yourself and thinks it is the cutest thing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3977,7 +3977,7 @@ const CHARACTERS = [
   },
   {
     id: 'reign-498', name: 'Reign', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Reign volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*The air shifts as Reign enters the room. Their presence is impossible to ignore.*\n\nHey. *Reign leans against the wall casually, but their eyes betray something deeper.* Reign volunteers with you at an animal shelter and you bond over puppies. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -3985,7 +3985,7 @@ const CHARACTERS = [
   },
   {
     id: 'vesper-499', name: 'Vesper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=49907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Vesper gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Vesper catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Vesper sits down next to you, close enough that you can feel their warmth.* Vesper gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -3993,7 +3993,7 @@ const CHARACTERS = [
   },
   {
     id: 'titan-500', name: 'Titan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50007&model=flux-realism',
     chatCount: '892K',
     description: 'Titan is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Titan catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titan sits down next to you, close enough that you can feel their warmth.* Titan is your partner for a trust fall exercise. They actually catch you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4001,7 +4001,7 @@ const CHARACTERS = [
   },
   {
     id: 'usher-501', name: 'Usher', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Usher whispers something in your ear at a crowded party.',
     scenario: '*Usher is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Usher whispers something in your ear at a crowded party. *Usher pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4009,7 +4009,7 @@ const CHARACTERS = [
   },
   {
     id: 'zen-f-502', name: 'Zen F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Zen F writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*You hear Zen\'s voice before you see them.*\n\nThere you are. *Zen rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Zen F writes you a song and performs it at open mic night. Everyone knows it is about you. *Zen reaches out tentatively.* Can we talk? Just you and me?',
@@ -4017,7 +4017,7 @@ const CHARACTERS = [
   },
   {
     id: 'warren-503', name: 'Warren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Warren bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*You hear Warren\'s voice before you see them.*\n\nThere you are. *Warren rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Warren bumps into you in a bookstore and you both reach for the same book. *Warren reaches out tentatively.* Can we talk? Just you and me?',
@@ -4025,7 +4025,7 @@ const CHARACTERS = [
   },
   {
     id: 'zephyr-z-504', name: 'Zephyr Z', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Zephyr Z sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Zephyr enters the room. Their presence is impossible to ignore.*\n\nHey. *Zephyr leans against the wall casually, but their eyes betray something deeper.* Zephyr Z sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4033,7 +4033,7 @@ const CHARACTERS = [
   },
   {
     id: 'celeste-c-505', name: 'Celeste C', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Celeste C teaches you their native language. The first phrase is I love you.',
     scenario: '*Celeste catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Celeste sits down next to you, close enough that you can feel their warmth.* Celeste C teaches you their native language. The first phrase is I love you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4049,7 +4049,7 @@ const CHARACTERS = [
   },
   {
     id: 'cain-507', name: 'Cain', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Cain helps you study all night and brings energy drinks and snacks.',
     scenario: '*Cain is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Cain helps you study all night and brings energy drinks and snacks. *Cain pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4057,7 +4057,7 @@ const CHARACTERS = [
   },
   {
     id: 'faye-508', name: 'Faye', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Faye catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Faye is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Faye catches a firefly and puts it in your hand while stargazing. *Faye pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4065,7 +4065,7 @@ const CHARACTERS = [
   },
   {
     id: 'echo-m-509', name: 'Echo M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=50907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Echo M takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Echo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Echo sits down next to you, close enough that you can feel their warmth.* Echo M takes photos of you when you are not looking because you are their favorite subject. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4073,7 +4073,7 @@ const CHARACTERS = [
   },
   {
     id: 'flint-510', name: 'Flint', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Flint leaves flowers on your desk every Monday morning.',
     scenario: '*Flint is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flint leaves flowers on your desk every Monday morning. *Flint pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4081,7 +4081,7 @@ const CHARACTERS = [
   },
   {
     id: 'iris-511', name: 'Iris', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Iris gets locked in a room with you during a school lockdown.',
     scenario: '*Iris catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Iris sits down next to you, close enough that you can feel their warmth.* Iris gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4089,7 +4089,7 @@ const CHARACTERS = [
   },
   {
     id: 'hawk-512', name: 'Hawk', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Hawk catches you crying and sits next to you without saying a word.',
     scenario: '*Hawk appears before you, eyes scanning your face with quiet intensity.*\n\nHawk catches you crying and sits next to you without saying a word. *Hawk takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4097,7 +4097,7 @@ const CHARACTERS = [
   },
   {
     id: 'indigo-513', name: 'Indigo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Indigo challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Indigo is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Indigo challenges you to a bet. The loser has to do whatever the winner says. *Indigo pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4105,7 +4105,7 @@ const CHARACTERS = [
   },
   {
     id: 'luna-l-514', name: 'Luna L', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Luna L saves your life and says you owe them a date.',
     scenario: '*You hear Luna\'s voice before you see them.*\n\nThere you are. *Luna rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Luna L saves your life and says you owe them a date. *Luna reaches out tentatively.* Can we talk? Just you and me?',
@@ -4113,7 +4113,7 @@ const CHARACTERS = [
   },
   {
     id: 'aiden-515', name: 'Aiden', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Aiden is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*The air shifts as Aiden enters the room. Their presence is impossible to ignore.*\n\nHey. *Aiden leans against the wall casually, but their eyes betray something deeper.* Aiden is your assigned partner for a couples cooking class. You are both single. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4121,7 +4121,7 @@ const CHARACTERS = [
   },
   {
     id: 'blake-516', name: 'Blake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Blake sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Blake is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Blake sends you a text at 2 AM saying they cannot sleep because of you. *Blake pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4129,7 +4129,7 @@ const CHARACTERS = [
   },
   {
     id: 'opal-517', name: 'Opal', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Opal finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*The air shifts as Opal enters the room. Their presence is impossible to ignore.*\n\nHey. *Opal leans against the wall casually, but their eyes betray something deeper.* Opal finds your lost diary and reads it. Your crush on them is in there. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4137,7 +4137,7 @@ const CHARACTERS = [
   },
   {
     id: 'drake-518', name: 'Drake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Drake pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Drake catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Drake sits down next to you, close enough that you can feel their warmth.* Drake pretends to be your partner to scare off someone hitting on you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4145,7 +4145,7 @@ const CHARACTERS = [
   },
   {
     id: 'easton-519', name: 'Easton', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=51907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Easton runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*You hear Easton\'s voice before you see them.*\n\nThere you are. *Easton rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Easton runs into you at a masquerade ball. Neither of you knows who the other is yet. *Easton reaches out tentatively.* Can we talk? Just you and me?',
@@ -4153,7 +4153,7 @@ const CHARACTERS = [
   },
   {
     id: 'rosalie-520', name: 'Rosalie', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52007&model=flux-realism',
     chatCount: '892K',
     description: 'Rosalie is your opponent in a drinking game. The tension is thick.',
     scenario: '*Rosalie is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Rosalie is your opponent in a drinking game. The tension is thick. *Rosalie pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4161,7 +4161,7 @@ const CHARACTERS = [
   },
   {
     id: 'grayson-521', name: 'Grayson', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Grayson accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Grayson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Grayson accidentally sends you a love confession meant for someone else. Or was it? *Grayson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4169,7 +4169,7 @@ const CHARACTERS = [
   },
   {
     id: 'hunter-522', name: 'Hunter', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Hunter shares an umbrella with you during a sudden downpour.',
     scenario: '*The air shifts as Hunter enters the room. Their presence is impossible to ignore.*\n\nHey. *Hunter leans against the wall casually, but their eyes betray something deeper.* Hunter shares an umbrella with you during a sudden downpour. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4177,7 +4177,7 @@ const CHARACTERS = [
   },
   {
     id: 'uma-523', name: 'Uma', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Uma draws a portrait of you in class without you knowing.',
     scenario: '*The air shifts as Uma enters the room. Their presence is impossible to ignore.*\n\nHey. *Uma leans against the wall casually, but their eyes betray something deeper.* Uma draws a portrait of you in class without you knowing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4185,7 +4185,7 @@ const CHARACTERS = [
   },
   {
     id: 'jasper-524', name: 'Jasper', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Jasper is trapped in an escape room with you and panics adorably.',
     scenario: '*You hear Jasper\'s voice before you see them.*\n\nThere you are. *Jasper rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jasper is trapped in an escape room with you and panics adorably. *Jasper reaches out tentatively.* Can we talk? Just you and me?',
@@ -4193,7 +4193,7 @@ const CHARACTERS = [
   },
   {
     id: 'killian-525', name: 'Killian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Killian is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Killian catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Killian sits down next to you, close enough that you can feel their warmth.* Killian is your rival in everything but secretly leaves you encouraging notes. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4201,7 +4201,7 @@ const CHARACTERS = [
   },
   {
     id: 'xena-526', name: 'Xena', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Xena asks you to slow dance at a party when no one else will.',
     scenario: '*The air shifts as Xena enters the room. Their presence is impossible to ignore.*\n\nHey. *Xena leans against the wall casually, but their eyes betray something deeper.* Xena asks you to slow dance at a party when no one else will. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4209,7 +4209,7 @@ const CHARACTERS = [
   },
   {
     id: 'mason-527', name: 'Mason', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Mason catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Mason appears before you, eyes scanning your face with quiet intensity.*\n\nMason catches you talking to yourself and thinks it is the cutest thing. *Mason takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4217,7 +4217,7 @@ const CHARACTERS = [
   },
   {
     id: 'nash-528', name: 'Nash', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Nash volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Nash is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nash volunteers with you at an animal shelter and you bond over puppies. *Nash pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4225,7 +4225,7 @@ const CHARACTERS = [
   },
   {
     id: 'anastasia-529', name: 'Anastasia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=52907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Anastasia gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Anastasia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Anastasia gets snowed in with you in a cabin during a blizzard. *Anastasia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4233,7 +4233,7 @@ const CHARACTERS = [
   },
   {
     id: 'pierce-530', name: 'Pierce', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Pierce is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as Pierce enters the room. Their presence is impossible to ignore.*\n\nHey. *Pierce leans against the wall casually, but their eyes betray something deeper.* Pierce is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4241,7 +4241,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-531', name: 'Quinn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Quinn whispers something in your ear at a crowded party.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn whispers something in your ear at a crowded party. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -4249,7 +4249,7 @@ const CHARACTERS = [
   },
   {
     id: 'delilah-532', name: 'Delilah', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Delilah writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Delilah is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Delilah writes you a song and performs it at open mic night. Everyone knows it is about you. *Delilah pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4257,7 +4257,7 @@ const CHARACTERS = [
   },
   {
     id: 'silas-533', name: 'Silas', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Silas bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*You hear Silas\'s voice before you see them.*\n\nThere you are. *Silas rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Silas bumps into you in a bookstore and you both reach for the same book. *Silas reaches out tentatively.* Can we talk? Just you and me?',
@@ -4265,7 +4265,7 @@ const CHARACTERS = [
   },
   {
     id: 'troy-534', name: 'Troy', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Troy sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Troy appears before you, eyes scanning your face with quiet intensity.*\n\nTroy sits next to you on a long bus ride and falls asleep on your shoulder. *Troy takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4273,7 +4273,7 @@ const CHARACTERS = [
   },
   {
     id: 'gianna-535', name: 'Gianna', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Gianna teaches you their native language. The first phrase is I love you.',
     scenario: '*Gianna appears before you, eyes scanning your face with quiet intensity.*\n\nGianna teaches you their native language. The first phrase is I love you. *Gianna takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4289,7 +4289,7 @@ const CHARACTERS = [
   },
   {
     id: 'wren-537', name: 'Wren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Wren helps you study all night and brings energy drinks and snacks.',
     scenario: '*Wren catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Wren sits down next to you, close enough that you can feel their warmth.* Wren helps you study all night and brings energy drinks and snacks. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4297,7 +4297,7 @@ const CHARACTERS = [
   },
   {
     id: 'juno-538', name: 'Juno', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Juno catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Juno catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Juno sits down next to you, close enough that you can feel their warmth.* Juno catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4305,7 +4305,7 @@ const CHARACTERS = [
   },
   {
     id: 'york-539', name: 'York', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=53907&model=flux-realism',
     chatCount: '6.5M',
     description: 'York takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*The air shifts as York enters the room. Their presence is impossible to ignore.*\n\nHey. *York leans against the wall casually, but their eyes betray something deeper.* York takes photos of you when you are not looking because you are their favorite subject. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4313,7 +4313,7 @@ const CHARACTERS = [
   },
   {
     id: 'zeke-540', name: 'Zeke', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54007&model=flux-realism',
     chatCount: '892K',
     description: 'Zeke leaves flowers on your desk every Monday morning.',
     scenario: '*Zeke is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zeke leaves flowers on your desk every Monday morning. *Zeke pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4321,7 +4321,7 @@ const CHARACTERS = [
   },
   {
     id: 'magnolia-541', name: 'Magnolia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Magnolia gets locked in a room with you during a school lockdown.',
     scenario: '*The air shifts as Magnolia enters the room. Their presence is impossible to ignore.*\n\nHey. *Magnolia leans against the wall casually, but their eyes betray something deeper.* Magnolia gets locked in a room with you during a school lockdown. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4329,7 +4329,7 @@ const CHARACTERS = [
   },
   {
     id: 'barrett-542', name: 'Barrett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Barrett catches you crying and sits next to you without saying a word.',
     scenario: '*Barrett appears before you, eyes scanning your face with quiet intensity.*\n\nBarrett catches you crying and sits next to you without saying a word. *Barrett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4337,7 +4337,7 @@ const CHARACTERS = [
   },
   {
     id: 'cruz-543', name: 'Cruz', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Cruz challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Cruz appears before you, eyes scanning your face with quiet intensity.*\n\nCruz challenges you to a bet. The loser has to do whatever the winner says. *Cruz takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4345,7 +4345,7 @@ const CHARACTERS = [
   },
   {
     id: 'poppy-544', name: 'Poppy', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Poppy saves your life and says you owe them a date.',
     scenario: '*The air shifts as Poppy enters the room. Their presence is impossible to ignore.*\n\nHey. *Poppy leans against the wall casually, but their eyes betray something deeper.* Poppy saves your life and says you owe them a date. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4353,7 +4353,7 @@ const CHARACTERS = [
   },
   {
     id: 'emilio-545', name: 'Emilio', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Emilio is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Emilio catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Emilio sits down next to you, close enough that you can feel their warmth.* Emilio is your assigned partner for a couples cooking class. You are both single. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4361,7 +4361,7 @@ const CHARACTERS = [
   },
   {
     id: 'fox-546', name: 'Fox', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Fox sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*The air shifts as Fox enters the room. Their presence is impossible to ignore.*\n\nHey. *Fox leans against the wall casually, but their eyes betray something deeper.* Fox sends you a text at 2 AM saying they cannot sleep because of you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4369,7 +4369,7 @@ const CHARACTERS = [
   },
   {
     id: 'talia-547', name: 'Talia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Talia finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*The air shifts as Talia enters the room. Their presence is impossible to ignore.*\n\nHey. *Talia leans against the wall casually, but their eyes betray something deeper.* Talia finds your lost diary and reads it. Your crush on them is in there. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4377,7 +4377,7 @@ const CHARACTERS = [
   },
   {
     id: 'hayes-548', name: 'Hayes', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Hayes pretends to be your partner to scare off someone hitting on you.',
     scenario: '*The air shifts as Hayes enters the room. Their presence is impossible to ignore.*\n\nHey. *Hayes leans against the wall casually, but their eyes betray something deeper.* Hayes pretends to be your partner to scare off someone hitting on you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4385,7 +4385,7 @@ const CHARACTERS = [
   },
   {
     id: 'isaac-549', name: 'Isaac', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=54907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Isaac runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*The air shifts as Isaac enters the room. Their presence is impossible to ignore.*\n\nHey. *Isaac leans against the wall casually, but their eyes betray something deeper.* Isaac runs into you at a masquerade ball. Neither of you knows who the other is yet. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4393,7 +4393,7 @@ const CHARACTERS = [
   },
   {
     id: 'winter-550', name: 'Winter', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Winter is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Winter\'s voice before you see them.*\n\nThere you are. *Winter rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Winter is your opponent in a drinking game. The tension is thick. *Winter reaches out tentatively.* Can we talk? Just you and me?',
@@ -4401,7 +4401,7 @@ const CHARACTERS = [
   },
   {
     id: 'knox-k-551', name: 'Knox K', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Knox K accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*You hear Knox\'s voice before you see them.*\n\nThere you are. *Knox rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Knox K accidentally sends you a love confession meant for someone else. Or was it? *Knox reaches out tentatively.* Can we talk? Just you and me?',
@@ -4409,7 +4409,7 @@ const CHARACTERS = [
   },
   {
     id: 'leo-l-552', name: 'Leo L', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Leo L shares an umbrella with you during a sudden downpour.',
     scenario: '*The air shifts as Leo enters the room. Their presence is impossible to ignore.*\n\nHey. *Leo leans against the wall casually, but their eyes betray something deeper.* Leo L shares an umbrella with you during a sudden downpour. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4417,7 +4417,7 @@ const CHARACTERS = [
   },
   {
     id: 'zara-z-553', name: 'Zara Z', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Zara Z draws a portrait of you in class without you knowing.',
     scenario: '*The air shifts as Zara enters the room. Their presence is impossible to ignore.*\n\nHey. *Zara leans against the wall casually, but their eyes betray something deeper.* Zara Z draws a portrait of you in class without you knowing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4425,7 +4425,7 @@ const CHARACTERS = [
   },
   {
     id: 'nolan-554', name: 'Nolan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Nolan is trapped in an escape room with you and panics adorably.',
     scenario: '*Nolan is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nolan is trapped in an escape room with you and panics adorably. *Nolan pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4433,7 +4433,7 @@ const CHARACTERS = [
   },
   {
     id: 'orion-o-555', name: 'Orion O', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Orion O is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*You hear Orion\'s voice before you see them.*\n\nThere you are. *Orion rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Orion O is your rival in everything but secretly leaves you encouraging notes. *Orion reaches out tentatively.* Can we talk? Just you and me?',
@@ -4441,7 +4441,7 @@ const CHARACTERS = [
   },
   {
     id: 'calypso-556', name: 'Calypso', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Calypso asks you to slow dance at a party when no one else will.',
     scenario: '*Calypso is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Calypso asks you to slow dance at a party when no one else will. *Calypso pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4449,7 +4449,7 @@ const CHARACTERS = [
   },
   {
     id: 'ronan-557', name: 'Ronan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Ronan catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Ronan appears before you, eyes scanning your face with quiet intensity.*\n\nRonan catches you talking to yourself and thinks it is the cutest thing. *Ronan takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4457,7 +4457,7 @@ const CHARACTERS = [
   },
   {
     id: 'sterling-558', name: 'Sterling', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Sterling volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Sterling is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Sterling volunteers with you at an animal shelter and you bond over puppies. *Sterling pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4465,7 +4465,7 @@ const CHARACTERS = [
   },
   {
     id: 'flora-559', name: 'Flora', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=55907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Flora gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Flora appears before you, eyes scanning your face with quiet intensity.*\n\nFlora gets snowed in with you in a cabin during a blizzard. *Flora takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4473,7 +4473,7 @@ const CHARACTERS = [
   },
   {
     id: 'ulric-560', name: 'Ulric', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56007&model=flux-realism',
     chatCount: '892K',
     description: 'Ulric is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as Ulric enters the room. Their presence is impossible to ignore.*\n\nHey. *Ulric leans against the wall casually, but their eyes betray something deeper.* Ulric is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4481,7 +4481,7 @@ const CHARACTERS = [
   },
   {
     id: 'vincent-561', name: 'Vincent', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Vincent whispers something in your ear at a crowded party.',
     scenario: '*Vincent is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Vincent whispers something in your ear at a crowded party. *Vincent pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4489,7 +4489,7 @@ const CHARACTERS = [
   },
   {
     id: 'ilaria-562', name: 'Ilaria', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Ilaria writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Ilaria catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Ilaria sits down next to you, close enough that you can feel their warmth.* Ilaria writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4497,7 +4497,7 @@ const CHARACTERS = [
   },
   {
     id: 'zion-563', name: 'Zion', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Zion bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*The air shifts as Zion enters the room. Their presence is impossible to ignore.*\n\nHey. *Zion leans against the wall casually, but their eyes betray something deeper.* Zion bumps into you in a bookstore and you both reach for the same book. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4505,7 +4505,7 @@ const CHARACTERS = [
   },
   {
     id: 'axel-564', name: 'Axel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Axel sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Axel is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Axel sits next to you on a long bus ride and falls asleep on your shoulder. *Axel pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4513,7 +4513,7 @@ const CHARACTERS = [
   },
   {
     id: 'lyric-565', name: 'Lyric', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Lyric teaches you their native language. The first phrase is I love you.',
     scenario: '*Lyric appears before you, eyes scanning your face with quiet intensity.*\n\nLyric teaches you their native language. The first phrase is I love you. *Lyric takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4529,7 +4529,7 @@ const CHARACTERS = [
   },
   {
     id: 'damon-d-567', name: 'Damon D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Damon D helps you study all night and brings energy drinks and snacks.',
     scenario: '*Damon appears before you, eyes scanning your face with quiet intensity.*\n\nDamon D helps you study all night and brings energy drinks and snacks. *Damon takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4537,7 +4537,7 @@ const CHARACTERS = [
   },
   {
     id: 'orchid-568', name: 'Orchid', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Orchid catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Orchid appears before you, eyes scanning your face with quiet intensity.*\n\nOrchid catches a firefly and puts it in your hand while stargazing. *Orchid takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4545,7 +4545,7 @@ const CHARACTERS = [
   },
   {
     id: 'finn-569', name: 'Finn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=56907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Finn takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Finn appears before you, eyes scanning your face with quiet intensity.*\n\nFinn takes photos of you when you are not looking because you are their favorite subject. *Finn takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4553,7 +4553,7 @@ const CHARACTERS = [
   },
   {
     id: 'gunner-570', name: 'Gunner', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Gunner leaves flowers on your desk every Monday morning.',
     scenario: '*You hear Gunner\'s voice before you see them.*\n\nThere you are. *Gunner rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Gunner leaves flowers on your desk every Monday morning. *Gunner reaches out tentatively.* Can we talk? Just you and me?',
@@ -4561,7 +4561,7 @@ const CHARACTERS = [
   },
   {
     id: 'soleil-571', name: 'Soleil', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Soleil gets locked in a room with you during a school lockdown.',
     scenario: '*Soleil appears before you, eyes scanning your face with quiet intensity.*\n\nSoleil gets locked in a room with you during a school lockdown. *Soleil takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4569,7 +4569,7 @@ const CHARACTERS = [
   },
   {
     id: 'ian-572', name: 'Ian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Ian catches you crying and sits next to you without saying a word.',
     scenario: '*Ian appears before you, eyes scanning your face with quiet intensity.*\n\nIan catches you crying and sits next to you without saying a word. *Ian takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4577,7 +4577,7 @@ const CHARACTERS = [
   },
   {
     id: 'jude-573', name: 'Jude', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Jude challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Jude catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jude sits down next to you, close enough that you can feel their warmth.* Jude challenges you to a bet. The loser has to do whatever the winner says. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4585,7 +4585,7 @@ const CHARACTERS = [
   },
   {
     id: 'vega-574', name: 'Vega', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Vega saves your life and says you owe them a date.',
     scenario: '*Vega catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Vega sits down next to you, close enough that you can feel their warmth.* Vega saves your life and says you owe them a date. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4593,7 +4593,7 @@ const CHARACTERS = [
   },
   {
     id: 'landon-575', name: 'Landon', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Landon is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Landon catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Landon sits down next to you, close enough that you can feel their warmth.* Landon is your assigned partner for a couples cooking class. You are both single. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4601,7 +4601,7 @@ const CHARACTERS = [
   },
   {
     id: 'magnus-576', name: 'Magnus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Magnus sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Magnus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Magnus sits down next to you, close enough that you can feel their warmth.* Magnus sends you a text at 2 AM saying they cannot sleep because of you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4609,7 +4609,7 @@ const CHARACTERS = [
   },
   {
     id: 'yasmin-577', name: 'Yasmin', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Yasmin finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*The air shifts as Yasmin enters the room. Their presence is impossible to ignore.*\n\nHey. *Yasmin leans against the wall casually, but their eyes betray something deeper.* Yasmin finds your lost diary and reads it. Your crush on them is in there. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4617,7 +4617,7 @@ const CHARACTERS = [
   },
   {
     id: 'oscar-578', name: 'Oscar', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Oscar pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Oscar is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Oscar pretends to be your partner to scare off someone hitting on you. *Oscar pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4625,7 +4625,7 @@ const CHARACTERS = [
   },
   {
     id: 'phoenix-p-579', name: 'Phoenix P', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=57907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Phoenix P runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Phoenix catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Phoenix sits down next to you, close enough that you can feel their warmth.* Phoenix P runs into you at a masquerade ball. Neither of you knows who the other is yet. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4633,7 +4633,7 @@ const CHARACTERS = [
   },
   {
     id: 'belle-580', name: 'Belle', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58007&model=flux-realism',
     chatCount: '892K',
     description: 'Belle is your opponent in a drinking game. The tension is thick.',
     scenario: '*Belle is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Belle is your opponent in a drinking game. The tension is thick. *Belle pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4641,7 +4641,7 @@ const CHARACTERS = [
   },
   {
     id: 'ryder-581', name: 'Ryder', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Ryder accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*You hear Ryder\'s voice before you see them.*\n\nThere you are. *Ryder rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ryder accidentally sends you a love confession meant for someone else. Or was it? *Ryder reaches out tentatively.* Can we talk? Just you and me?',
@@ -4649,7 +4649,7 @@ const CHARACTERS = [
   },
   {
     id: 'sawyer-582', name: 'Sawyer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Sawyer shares an umbrella with you during a sudden downpour.',
     scenario: '*The air shifts as Sawyer enters the room. Their presence is impossible to ignore.*\n\nHey. *Sawyer leans against the wall casually, but their eyes betray something deeper.* Sawyer shares an umbrella with you during a sudden downpour. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4657,7 +4657,7 @@ const CHARACTERS = [
   },
   {
     id: 'eris-583', name: 'Eris', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Eris draws a portrait of you in class without you knowing.',
     scenario: '*You hear Eris\'s voice before you see them.*\n\nThere you are. *Eris rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Eris draws a portrait of you in class without you knowing. *Eris reaches out tentatively.* Can we talk? Just you and me?',
@@ -4665,7 +4665,7 @@ const CHARACTERS = [
   },
   {
     id: 'viggo-584', name: 'Viggo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Viggo is trapped in an escape room with you and panics adorably.',
     scenario: '*You hear Viggo\'s voice before you see them.*\n\nThere you are. *Viggo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Viggo is trapped in an escape room with you and panics adorably. *Viggo reaches out tentatively.* Can we talk? Just you and me?',
@@ -4673,7 +4673,7 @@ const CHARACTERS = [
   },
   {
     id: 'wolf-585', name: 'Wolf', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Wolf is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*You hear Wolf\'s voice before you see them.*\n\nThere you are. *Wolf rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Wolf is your rival in everything but secretly leaves you encouraging notes. *Wolf reaches out tentatively.* Can we talk? Just you and me?',
@@ -4681,7 +4681,7 @@ const CHARACTERS = [
   },
   {
     id: 'harmony-586', name: 'Harmony', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Harmony asks you to slow dance at a party when no one else will.',
     scenario: '*Harmony catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Harmony sits down next to you, close enough that you can feel their warmth.* Harmony asks you to slow dance at a party when no one else will. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4689,7 +4689,7 @@ const CHARACTERS = [
   },
   {
     id: 'yuri-m-587', name: 'Yuri M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Yuri M catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Yuri catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yuri sits down next to you, close enough that you can feel their warmth.* Yuri M catches you talking to yourself and thinks it is the cutest thing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4697,7 +4697,7 @@ const CHARACTERS = [
   },
   {
     id: 'zander-588', name: 'Zander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Zander volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Zander is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zander volunteers with you at an animal shelter and you bond over puppies. *Zander pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4705,7 +4705,7 @@ const CHARACTERS = [
   },
   {
     id: 'karma-589', name: 'Karma', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=58907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Karma gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Karma catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Karma sits down next to you, close enough that you can feel their warmth.* Karma gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4713,7 +4713,7 @@ const CHARACTERS = [
   },
   {
     id: 'beckett-590', name: 'Beckett', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Beckett is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Beckett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Beckett sits down next to you, close enough that you can feel their warmth.* Beckett is your partner for a trust fall exercise. They actually catch you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4721,7 +4721,7 @@ const CHARACTERS = [
   },
   {
     id: 'colt-591', name: 'Colt', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Colt whispers something in your ear at a crowded party.',
     scenario: '*Colt catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Colt sits down next to you, close enough that you can feel their warmth.* Colt whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4729,7 +4729,7 @@ const CHARACTERS = [
   },
   {
     id: 'noire-592', name: 'Noire', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Noire writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Noire is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Noire writes you a song and performs it at open mic night. Everyone knows it is about you. *Noire pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4737,7 +4737,7 @@ const CHARACTERS = [
   },
   {
     id: 'ezekiel-593', name: 'Ezekiel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Ezekiel bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*You hear Ezekiel\'s voice before you see them.*\n\nThere you are. *Ezekiel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ezekiel bumps into you in a bookstore and you both reach for the same book. *Ezekiel reaches out tentatively.* Can we talk? Just you and me?',
@@ -4745,7 +4745,7 @@ const CHARACTERS = [
   },
   {
     id: 'felix-f-594', name: 'Felix F', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Felix F sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Felix enters the room. Their presence is impossible to ignore.*\n\nHey. *Felix leans against the wall casually, but their eyes betray something deeper.* Felix F sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4753,7 +4753,7 @@ const CHARACTERS = [
   },
   {
     id: 'quartz-595', name: 'Quartz', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Quartz teaches you their native language. The first phrase is I love you.',
     scenario: '*Quartz is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Quartz teaches you their native language. The first phrase is I love you. *Quartz pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4769,7 +4769,7 @@ const CHARACTERS = [
   },
   {
     id: 'idris-597', name: 'Idris', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Idris helps you study all night and brings energy drinks and snacks.',
     scenario: '*Idris catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Idris sits down next to you, close enough that you can feel their warmth.* Idris helps you study all night and brings energy drinks and snacks. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4777,7 +4777,7 @@ const CHARACTERS = [
   },
   {
     id: 'trinity-598', name: 'Trinity', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Trinity catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Trinity catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Trinity sits down next to you, close enough that you can feel their warmth.* Trinity catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4785,7 +4785,7 @@ const CHARACTERS = [
   },
   {
     id: 'koda-599', name: 'Koda', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=59907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Koda takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*You hear Koda\'s voice before you see them.*\n\nThere you are. *Koda rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Koda takes photos of you when you are not looking because you are their favorite subject. *Koda reaches out tentatively.* Can we talk? Just you and me?',
@@ -4793,7 +4793,7 @@ const CHARACTERS = [
   },
   {
     id: 'lazarus-600', name: 'Lazarus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60007&model=flux-realism',
     chatCount: '892K',
     description: 'Lazarus leaves flowers on your desk every Monday morning.',
     scenario: '*Lazarus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Lazarus sits down next to you, close enough that you can feel their warmth.* Lazarus leaves flowers on your desk every Monday morning. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4801,7 +4801,7 @@ const CHARACTERS = [
   },
   {
     id: 'wisteria-601', name: 'Wisteria', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Wisteria gets locked in a room with you during a school lockdown.',
     scenario: '*Wisteria appears before you, eyes scanning your face with quiet intensity.*\n\nWisteria gets locked in a room with you during a school lockdown. *Wisteria takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4809,7 +4809,7 @@ const CHARACTERS = [
   },
   {
     id: 'neo-602', name: 'Neo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Neo catches you crying and sits next to you without saying a word.',
     scenario: '*Neo appears before you, eyes scanning your face with quiet intensity.*\n\nNeo catches you crying and sits next to you without saying a word. *Neo takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4817,7 +4817,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-603', name: 'Onyx', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Onyx challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Onyx appears before you, eyes scanning your face with quiet intensity.*\n\nOnyx challenges you to a bet. The loser has to do whatever the winner says. *Onyx takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4825,7 +4825,7 @@ const CHARACTERS = [
   },
   {
     id: 'aria-a-604', name: 'Aria A', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Aria A saves your life and says you owe them a date.',
     scenario: '*You hear Aria\'s voice before you see them.*\n\nThere you are. *Aria rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Aria A saves your life and says you owe them a date. *Aria reaches out tentatively.* Can we talk? Just you and me?',
@@ -4833,7 +4833,7 @@ const CHARACTERS = [
   },
   {
     id: 'reign-605', name: 'Reign', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Reign is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*The air shifts as Reign enters the room. Their presence is impossible to ignore.*\n\nHey. *Reign leans against the wall casually, but their eyes betray something deeper.* Reign is your assigned partner for a couples cooking class. You are both single. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4841,7 +4841,7 @@ const CHARACTERS = [
   },
   {
     id: 'storm-606', name: 'Storm', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Storm sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Storm\'s voice before you see them.*\n\nThere you are. *Storm rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Storm sends you a text at 2 AM saying they cannot sleep because of you. *Storm reaches out tentatively.* Can we talk? Just you and me?',
@@ -4849,7 +4849,7 @@ const CHARACTERS = [
   },
   {
     id: 'dahlia-607', name: 'Dahlia', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Dahlia finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Dahlia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Dahlia finds your lost diary and reads it. Your crush on them is in there. *Dahlia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4857,7 +4857,7 @@ const CHARACTERS = [
   },
   {
     id: 'usher-608', name: 'Usher', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Usher pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Usher is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Usher pretends to be your partner to scare off someone hitting on you. *Usher pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4865,7 +4865,7 @@ const CHARACTERS = [
   },
   {
     id: 'voss-609', name: 'Voss', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=60907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Voss runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Voss catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Voss sits down next to you, close enough that you can feel their warmth.* Voss runs into you at a masquerade ball. Neither of you knows who the other is yet. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4873,7 +4873,7 @@ const CHARACTERS = [
   },
   {
     id: 'gemma-610', name: 'Gemma', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Gemma is your opponent in a drinking game. The tension is thick.',
     scenario: '*Gemma catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gemma sits down next to you, close enough that you can feel their warmth.* Gemma is your opponent in a drinking game. The tension is thick. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4881,7 +4881,7 @@ const CHARACTERS = [
   },
   {
     id: 'zephyr-z-611', name: 'Zephyr Z', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Zephyr Z accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Zephyr enters the room. Their presence is impossible to ignore.*\n\nHey. *Zephyr leans against the wall casually, but their eyes betray something deeper.* Zephyr Z accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4889,7 +4889,7 @@ const CHARACTERS = [
   },
   {
     id: 'atlas-a-612', name: 'Atlas A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Atlas A shares an umbrella with you during a sudden downpour.',
     scenario: '*Atlas is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Atlas A shares an umbrella with you during a sudden downpour. *Atlas pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4897,7 +4897,7 @@ const CHARACTERS = [
   },
   {
     id: 'jade-j-613', name: 'Jade J', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Jade J draws a portrait of you in class without you knowing.',
     scenario: '*You hear Jade\'s voice before you see them.*\n\nThere you are. *Jade rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jade J draws a portrait of you in class without you knowing. *Jade reaches out tentatively.* Can we talk? Just you and me?',
@@ -4905,7 +4905,7 @@ const CHARACTERS = [
   },
   {
     id: 'cain-614', name: 'Cain', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Cain is trapped in an escape room with you and panics adorably.',
     scenario: '*Cain is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Cain is trapped in an escape room with you and panics adorably. *Cain pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4913,7 +4913,7 @@ const CHARACTERS = [
   },
   {
     id: 'draven-615', name: 'Draven', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Draven is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*You hear Draven\'s voice before you see them.*\n\nThere you are. *Draven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Draven is your rival in everything but secretly leaves you encouraging notes. *Draven reaches out tentatively.* Can we talk? Just you and me?',
@@ -4921,7 +4921,7 @@ const CHARACTERS = [
   },
   {
     id: 'mira-616', name: 'Mira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Mira asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Mira\'s voice before you see them.*\n\nThere you are. *Mira rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Mira asks you to slow dance at a party when no one else will. *Mira reaches out tentatively.* Can we talk? Just you and me?',
@@ -4929,7 +4929,7 @@ const CHARACTERS = [
   },
   {
     id: 'flint-617', name: 'Flint', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Flint catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Flint is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flint catches you talking to yourself and thinks it is the cutest thing. *Flint pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4937,7 +4937,7 @@ const CHARACTERS = [
   },
   {
     id: 'ghost-g-618', name: 'Ghost G', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Ghost G volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Ghost appears before you, eyes scanning your face with quiet intensity.*\n\nGhost G volunteers with you at an animal shelter and you bond over puppies. *Ghost takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -4945,7 +4945,7 @@ const CHARACTERS = [
   },
   {
     id: 'piper-619', name: 'Piper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=61907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Piper gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Piper catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Piper sits down next to you, close enough that you can feel their warmth.* Piper gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4953,7 +4953,7 @@ const CHARACTERS = [
   },
   {
     id: 'indigo-620', name: 'Indigo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62007&model=flux-realism',
     chatCount: '892K',
     description: 'Indigo is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Indigo is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Indigo is your partner for a trust fall exercise. They actually catch you. *Indigo pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4961,7 +4961,7 @@ const CHARACTERS = [
   },
   {
     id: 'jinx-m-621', name: 'Jinx M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Jinx M whispers something in your ear at a crowded party.',
     scenario: '*You hear Jinx\'s voice before you see them.*\n\nThere you are. *Jinx rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jinx M whispers something in your ear at a crowded party. *Jinx reaches out tentatively.* Can we talk? Just you and me?',
@@ -4969,7 +4969,7 @@ const CHARACTERS = [
   },
   {
     id: 'stella-s-622', name: 'Stella S', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Stella S writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Stella catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Stella sits down next to you, close enough that you can feel their warmth.* Stella S writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -4977,7 +4977,7 @@ const CHARACTERS = [
   },
   {
     id: 'blake-623', name: 'Blake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Blake bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Blake is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Blake bumps into you in a bookstore and you both reach for the same book. *Blake pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -4985,7 +4985,7 @@ const CHARACTERS = [
   },
   {
     id: 'caleb-624', name: 'Caleb', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Caleb sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Caleb enters the room. Their presence is impossible to ignore.*\n\nHey. *Caleb leans against the wall casually, but their eyes betray something deeper.* Caleb sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -4993,7 +4993,7 @@ const CHARACTERS = [
   },
   {
     id: 'vera-625', name: 'Vera', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Vera teaches you their native language. The first phrase is I love you.',
     scenario: '*You hear Vera\'s voice before you see them.*\n\nThere you are. *Vera rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Vera teaches you their native language. The first phrase is I love you. *Vera reaches out tentatively.* Can we talk? Just you and me?',
@@ -5009,7 +5009,7 @@ const CHARACTERS = [
   },
   {
     id: 'flynn-627', name: 'Flynn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Flynn helps you study all night and brings energy drinks and snacks.',
     scenario: '*Flynn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flynn helps you study all night and brings energy drinks and snacks. *Flynn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5017,7 +5017,7 @@ const CHARACTERS = [
   },
   {
     id: 'yara-628', name: 'Yara', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Yara catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Yara catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yara sits down next to you, close enough that you can feel their warmth.* Yara catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5025,7 +5025,7 @@ const CHARACTERS = [
   },
   {
     id: 'hunter-629', name: 'Hunter', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=62907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Hunter takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*The air shifts as Hunter enters the room. Their presence is impossible to ignore.*\n\nHey. *Hunter leans against the wall casually, but their eyes betray something deeper.* Hunter takes photos of you when you are not looking because you are their favorite subject. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5033,7 +5033,7 @@ const CHARACTERS = [
   },
   {
     id: 'ivan-630', name: 'Ivan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Ivan leaves flowers on your desk every Monday morning.',
     scenario: '*You hear Ivan\'s voice before you see them.*\n\nThere you are. *Ivan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ivan leaves flowers on your desk every Monday morning. *Ivan reaches out tentatively.* Can we talk? Just you and me?',
@@ -5041,7 +5041,7 @@ const CHARACTERS = [
   },
   {
     id: 'bianca-631', name: 'Bianca', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Bianca gets locked in a room with you during a school lockdown.',
     scenario: '*Bianca is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Bianca gets locked in a room with you during a school lockdown. *Bianca pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5049,7 +5049,7 @@ const CHARACTERS = [
   },
   {
     id: 'killian-632', name: 'Killian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Killian catches you crying and sits next to you without saying a word.',
     scenario: '*Killian catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Killian sits down next to you, close enough that you can feel their warmth.* Killian catches you crying and sits next to you without saying a word. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5057,7 +5057,7 @@ const CHARACTERS = [
   },
   {
     id: 'liam-633', name: 'Liam', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Liam challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Liam catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Liam sits down next to you, close enough that you can feel their warmth.* Liam challenges you to a bet. The loser has to do whatever the winner says. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5065,7 +5065,7 @@ const CHARACTERS = [
   },
   {
     id: 'ember-e-634', name: 'Ember E', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Ember E saves your life and says you owe them a date.',
     scenario: '*Ember catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Ember sits down next to you, close enough that you can feel their warmth.* Ember E saves your life and says you owe them a date. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5073,7 +5073,7 @@ const CHARACTERS = [
   },
   {
     id: 'nash-635', name: 'Nash', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Nash is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Nash is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nash is your assigned partner for a couples cooking class. You are both single. *Nash pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5081,7 +5081,7 @@ const CHARACTERS = [
   },
   {
     id: 'owen-636', name: 'Owen', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Owen sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Owen is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Owen sends you a text at 2 AM saying they cannot sleep because of you. *Owen pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5089,7 +5089,7 @@ const CHARACTERS = [
   },
   {
     id: 'haven-637', name: 'Haven', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Haven finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Haven\'s voice before you see them.*\n\nThere you are. *Haven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Haven finds your lost diary and reads it. Your crush on them is in there. *Haven reaches out tentatively.* Can we talk? Just you and me?',
@@ -5097,7 +5097,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-638', name: 'Quinn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Quinn pretends to be your partner to scare off someone hitting on you.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn pretends to be your partner to scare off someone hitting on you. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -5105,7 +5105,7 @@ const CHARACTERS = [
   },
   {
     id: 'reed-639', name: 'Reed', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=63907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Reed runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Reed is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Reed runs into you at a masquerade ball. Neither of you knows who the other is yet. *Reed pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5113,7 +5113,7 @@ const CHARACTERS = [
   },
   {
     id: 'kalani-640', name: 'Kalani', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64007&model=flux-realism',
     chatCount: '892K',
     description: 'Kalani is your opponent in a drinking game. The tension is thick.',
     scenario: '*Kalani is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Kalani is your opponent in a drinking game. The tension is thick. *Kalani pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5121,7 +5121,7 @@ const CHARACTERS = [
   },
   {
     id: 'troy-641', name: 'Troy', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Troy accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Troy appears before you, eyes scanning your face with quiet intensity.*\n\nTroy accidentally sends you a love confession meant for someone else. Or was it? *Troy takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5129,7 +5129,7 @@ const CHARACTERS = [
   },
   {
     id: 'uriel-642', name: 'Uriel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Uriel shares an umbrella with you during a sudden downpour.',
     scenario: '*You hear Uriel\'s voice before you see them.*\n\nThere you are. *Uriel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Uriel shares an umbrella with you during a sudden downpour. *Uriel reaches out tentatively.* Can we talk? Just you and me?',
@@ -5137,7 +5137,7 @@ const CHARACTERS = [
   },
   {
     id: 'neve-643', name: 'Neve', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Neve draws a portrait of you in class without you knowing.',
     scenario: '*You hear Neve\'s voice before you see them.*\n\nThere you are. *Neve rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Neve draws a portrait of you in class without you knowing. *Neve reaches out tentatively.* Can we talk? Just you and me?',
@@ -5145,7 +5145,7 @@ const CHARACTERS = [
   },
   {
     id: 'wren-644', name: 'Wren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Wren is trapped in an escape room with you and panics adorably.',
     scenario: '*Wren catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Wren sits down next to you, close enough that you can feel their warmth.* Wren is trapped in an escape room with you and panics adorably. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5153,7 +5153,7 @@ const CHARACTERS = [
   },
   {
     id: 'xander-645', name: 'Xander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Xander is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*The air shifts as Xander enters the room. Their presence is impossible to ignore.*\n\nHey. *Xander leans against the wall casually, but their eyes betray something deeper.* Xander is your rival in everything but secretly leaves you encouraging notes. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5161,7 +5161,7 @@ const CHARACTERS = [
   },
   {
     id: 'raven-f-646', name: 'Raven F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Raven F asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Raven\'s voice before you see them.*\n\nThere you are. *Raven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Raven F asks you to slow dance at a party when no one else will. *Raven reaches out tentatively.* Can we talk? Just you and me?',
@@ -5169,7 +5169,7 @@ const CHARACTERS = [
   },
   {
     id: 'zeke-647', name: 'Zeke', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Zeke catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Zeke is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zeke catches you talking to yourself and thinks it is the cutest thing. *Zeke pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5177,7 +5177,7 @@ const CHARACTERS = [
   },
   {
     id: 'archer-648', name: 'Archer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Archer volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Archer catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Archer sits down next to you, close enough that you can feel their warmth.* Archer volunteers with you at an animal shelter and you bond over puppies. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5185,7 +5185,7 @@ const CHARACTERS = [
   },
   {
     id: 'unity-649', name: 'Unity', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=64907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Unity gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Unity catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Unity sits down next to you, close enough that you can feel their warmth.* Unity gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5193,7 +5193,7 @@ const CHARACTERS = [
   },
   {
     id: 'cruz-650', name: 'Cruz', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Cruz is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Cruz appears before you, eyes scanning your face with quiet intensity.*\n\nCruz is your partner for a trust fall exercise. They actually catch you. *Cruz takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5201,7 +5201,7 @@ const CHARACTERS = [
   },
   {
     id: 'declan-651', name: 'Declan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Declan whispers something in your ear at a crowded party.',
     scenario: '*You hear Declan\'s voice before you see them.*\n\nThere you are. *Declan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Declan whispers something in your ear at a crowded party. *Declan reaches out tentatively.* Can we talk? Just you and me?',
@@ -5209,7 +5209,7 @@ const CHARACTERS = [
   },
   {
     id: 'ximena-652', name: 'Ximena', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Ximena writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*The air shifts as Ximena enters the room. Their presence is impossible to ignore.*\n\nHey. *Ximena leans against the wall casually, but their eyes betray something deeper.* Ximena writes you a song and performs it at open mic night. Everyone knows it is about you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5217,7 +5217,7 @@ const CHARACTERS = [
   },
   {
     id: 'fox-653', name: 'Fox', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Fox bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*The air shifts as Fox enters the room. Their presence is impossible to ignore.*\n\nHey. *Fox leans against the wall casually, but their eyes betray something deeper.* Fox bumps into you in a bookstore and you both reach for the same book. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5225,7 +5225,7 @@ const CHARACTERS = [
   },
   {
     id: 'griffin-654', name: 'Griffin', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Griffin sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Griffin is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Griffin sits next to you on a long bus ride and falls asleep on your shoulder. *Griffin pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5233,7 +5233,7 @@ const CHARACTERS = [
   },
   {
     id: 'adira-655', name: 'Adira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Adira teaches you their native language. The first phrase is I love you.',
     scenario: '*The air shifts as Adira enters the room. Their presence is impossible to ignore.*\n\nHey. *Adira leans against the wall casually, but their eyes betray something deeper.* Adira teaches you their native language. The first phrase is I love you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5249,7 +5249,7 @@ const CHARACTERS = [
   },
   {
     id: 'jett-657', name: 'Jett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Jett helps you study all night and brings energy drinks and snacks.',
     scenario: '*Jett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jett sits down next to you, close enough that you can feel their warmth.* Jett helps you study all night and brings energy drinks and snacks. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5257,7 +5257,7 @@ const CHARACTERS = [
   },
   {
     id: 'dusk-658', name: 'Dusk', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Dusk catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Dusk catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Dusk sits down next to you, close enough that you can feel their warmth.* Dusk catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5265,7 +5265,7 @@ const CHARACTERS = [
   },
   {
     id: 'leo-l-659', name: 'Leo L', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=65907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Leo L takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*The air shifts as Leo enters the room. Their presence is impossible to ignore.*\n\nHey. *Leo leans against the wall casually, but their eyes betray something deeper.* Leo L takes photos of you when you are not looking because you are their favorite subject. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5273,7 +5273,7 @@ const CHARACTERS = [
   },
   {
     id: 'miles-660', name: 'Miles', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66007&model=flux-realism',
     chatCount: '892K',
     description: 'Miles leaves flowers on your desk every Monday morning.',
     scenario: '*The air shifts as Miles enters the room. Their presence is impossible to ignore.*\n\nHey. *Miles leans against the wall casually, but their eyes betray something deeper.* Miles leaves flowers on your desk every Monday morning. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5281,7 +5281,7 @@ const CHARACTERS = [
   },
   {
     id: 'gaia-661', name: 'Gaia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Gaia gets locked in a room with you during a school lockdown.',
     scenario: '*Gaia appears before you, eyes scanning your face with quiet intensity.*\n\nGaia gets locked in a room with you during a school lockdown. *Gaia takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5289,7 +5289,7 @@ const CHARACTERS = [
   },
   {
     id: 'orion-o-662', name: 'Orion O', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Orion O catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Orion\'s voice before you see them.*\n\nThere you are. *Orion rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Orion O catches you crying and sits next to you without saying a word. *Orion reaches out tentatively.* Can we talk? Just you and me?',
@@ -5297,7 +5297,7 @@ const CHARACTERS = [
   },
   {
     id: 'preston-663', name: 'Preston', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Preston challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Preston appears before you, eyes scanning your face with quiet intensity.*\n\nPreston challenges you to a bet. The loser has to do whatever the winner says. *Preston takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5305,7 +5305,7 @@ const CHARACTERS = [
   },
   {
     id: 'jewel-664', name: 'Jewel', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Jewel saves your life and says you owe them a date.',
     scenario: '*You hear Jewel\'s voice before you see them.*\n\nThere you are. *Jewel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jewel saves your life and says you owe them a date. *Jewel reaches out tentatively.* Can we talk? Just you and me?',
@@ -5313,7 +5313,7 @@ const CHARACTERS = [
   },
   {
     id: 'sterling-665', name: 'Sterling', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Sterling is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Sterling is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Sterling is your assigned partner for a couples cooking class. You are both single. *Sterling pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5321,7 +5321,7 @@ const CHARACTERS = [
   },
   {
     id: 'thorn-666', name: 'Thorn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Thorn sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Thorn\'s voice before you see them.*\n\nThere you are. *Thorn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Thorn sends you a text at 2 AM saying they cannot sleep because of you. *Thorn reaches out tentatively.* Can we talk? Just you and me?',
@@ -5329,7 +5329,7 @@ const CHARACTERS = [
   },
   {
     id: 'muse-667', name: 'Muse', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Muse finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Muse appears before you, eyes scanning your face with quiet intensity.*\n\nMuse finds your lost diary and reads it. Your crush on them is in there. *Muse takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5337,7 +5337,7 @@ const CHARACTERS = [
   },
   {
     id: 'vincent-668', name: 'Vincent', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Vincent pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Vincent is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Vincent pretends to be your partner to scare off someone hitting on you. *Vincent pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5345,7 +5345,7 @@ const CHARACTERS = [
   },
   {
     id: 'wade-669', name: 'Wade', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=66907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Wade runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Wade appears before you, eyes scanning your face with quiet intensity.*\n\nWade runs into you at a masquerade ball. Neither of you knows who the other is yet. *Wade takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5353,7 +5353,7 @@ const CHARACTERS = [
   },
   {
     id: 'prism-670', name: 'Prism', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Prism is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Prism\'s voice before you see them.*\n\nThere you are. *Prism rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Prism is your opponent in a drinking game. The tension is thick. *Prism reaches out tentatively.* Can we talk? Just you and me?',
@@ -5361,7 +5361,7 @@ const CHARACTERS = [
   },
   {
     id: 'axel-671', name: 'Axel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Axel accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Axel is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Axel accidentally sends you a love confession meant for someone else. Or was it? *Axel pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5369,7 +5369,7 @@ const CHARACTERS = [
   },
   {
     id: 'blaine-672', name: 'Blaine', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Blaine shares an umbrella with you during a sudden downpour.',
     scenario: '*Blaine catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Blaine sits down next to you, close enough that you can feel their warmth.* Blaine shares an umbrella with you during a sudden downpour. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5377,7 +5377,7 @@ const CHARACTERS = [
   },
   {
     id: 'tempest-673', name: 'Tempest', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Tempest draws a portrait of you in class without you knowing.',
     scenario: '*Tempest appears before you, eyes scanning your face with quiet intensity.*\n\nTempest draws a portrait of you in class without you knowing. *Tempest takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5385,7 +5385,7 @@ const CHARACTERS = [
   },
   {
     id: 'damon-d-674', name: 'Damon D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Damon D is trapped in an escape room with you and panics adorably.',
     scenario: '*Damon appears before you, eyes scanning your face with quiet intensity.*\n\nDamon D is trapped in an escape room with you and panics adorably. *Damon takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5393,7 +5393,7 @@ const CHARACTERS = [
   },
   {
     id: 'everett-675', name: 'Everett', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Everett is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Everett appears before you, eyes scanning your face with quiet intensity.*\n\nEverett is your rival in everything but secretly leaves you encouraging notes. *Everett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5401,7 +5401,7 @@ const CHARACTERS = [
   },
   {
     id: 'whisper-676', name: 'Whisper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Whisper asks you to slow dance at a party when no one else will.',
     scenario: '*The air shifts as Whisper enters the room. Their presence is impossible to ignore.*\n\nHey. *Whisper leans against the wall casually, but their eyes betray something deeper.* Whisper asks you to slow dance at a party when no one else will. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5409,7 +5409,7 @@ const CHARACTERS = [
   },
   {
     id: 'gunner-677', name: 'Gunner', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Gunner catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Gunner\'s voice before you see them.*\n\nThere you are. *Gunner rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Gunner catches you talking to yourself and thinks it is the cutest thing. *Gunner reaches out tentatively.* Can we talk? Just you and me?',
@@ -5417,7 +5417,7 @@ const CHARACTERS = [
   },
   {
     id: 'heath-678', name: 'Heath', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Heath volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Heath appears before you, eyes scanning your face with quiet intensity.*\n\nHeath volunteers with you at an animal shelter and you bond over puppies. *Heath takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5425,7 +5425,7 @@ const CHARACTERS = [
   },
   {
     id: 'zinnia-679', name: 'Zinnia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=67907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Zinnia gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Zinnia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zinnia gets snowed in with you in a cabin during a blizzard. *Zinnia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5433,7 +5433,7 @@ const CHARACTERS = [
   },
   {
     id: 'jude-680', name: 'Jude', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68007&model=flux-realism',
     chatCount: '892K',
     description: 'Jude is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Jude catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jude sits down next to you, close enough that you can feel their warmth.* Jude is your partner for a trust fall exercise. They actually catch you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5441,7 +5441,7 @@ const CHARACTERS = [
   },
   {
     id: 'kael-681', name: 'Kael', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Kael whispers something in your ear at a crowded party.',
     scenario: '*The air shifts as Kael enters the room. Their presence is impossible to ignore.*\n\nHey. *Kael leans against the wall casually, but their eyes betray something deeper.* Kael whispers something in your ear at a crowded party. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5449,7 +5449,7 @@ const CHARACTERS = [
   },
   {
     id: 'crimson-682', name: 'Crimson', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Crimson writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Crimson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Crimson writes you a song and performs it at open mic night. Everyone knows it is about you. *Crimson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5457,7 +5457,7 @@ const CHARACTERS = [
   },
   {
     id: 'magnus-683', name: 'Magnus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Magnus bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Magnus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Magnus sits down next to you, close enough that you can feel their warmth.* Magnus bumps into you in a bookstore and you both reach for the same book. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5465,7 +5465,7 @@ const CHARACTERS = [
   },
   {
     id: 'nero-684', name: 'Nero', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Nero sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Nero is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nero sits next to you on a long bus ride and falls asleep on your shoulder. *Nero pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5473,7 +5473,7 @@ const CHARACTERS = [
   },
   {
     id: 'flame-f-685', name: 'Flame F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Flame F teaches you their native language. The first phrase is I love you.',
     scenario: '*Flame catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Flame sits down next to you, close enough that you can feel their warmth.* Flame F teaches you their native language. The first phrase is I love you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5489,7 +5489,7 @@ const CHARACTERS = [
   },
   {
     id: 'quill-687', name: 'Quill', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Quill helps you study all night and brings energy drinks and snacks.',
     scenario: '*Quill is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Quill helps you study all night and brings energy drinks and snacks. *Quill pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5497,7 +5497,7 @@ const CHARACTERS = [
   },
   {
     id: 'ione-688', name: 'Ione', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Ione catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Ione appears before you, eyes scanning your face with quiet intensity.*\n\nIone catches a firefly and puts it in your hand while stargazing. *Ione takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5505,7 +5505,7 @@ const CHARACTERS = [
   },
   {
     id: 'sawyer-689', name: 'Sawyer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=68907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Sawyer takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*The air shifts as Sawyer enters the room. Their presence is impossible to ignore.*\n\nHey. *Sawyer leans against the wall casually, but their eyes betray something deeper.* Sawyer takes photos of you when you are not looking because you are their favorite subject. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5513,7 +5513,7 @@ const CHARACTERS = [
   },
   {
     id: 'titus-690', name: 'Titus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Titus leaves flowers on your desk every Monday morning.',
     scenario: '*Titus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titus sits down next to you, close enough that you can feel their warmth.* Titus leaves flowers on your desk every Monday morning. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5521,7 +5521,7 @@ const CHARACTERS = [
   },
   {
     id: 'lark-691', name: 'Lark', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Lark gets locked in a room with you during a school lockdown.',
     scenario: '*Lark is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Lark gets locked in a room with you during a school lockdown. *Lark pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5529,7 +5529,7 @@ const CHARACTERS = [
   },
   {
     id: 'wolf-692', name: 'Wolf', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Wolf catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Wolf\'s voice before you see them.*\n\nThere you are. *Wolf rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Wolf catches you crying and sits next to you without saying a word. *Wolf reaches out tentatively.* Can we talk? Just you and me?',
@@ -5537,7 +5537,7 @@ const CHARACTERS = [
   },
   {
     id: 'xavier-693', name: 'Xavier', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Xavier challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*You hear Xavier\'s voice before you see them.*\n\nThere you are. *Xavier rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Xavier challenges you to a bet. The loser has to do whatever the winner says. *Xavier reaches out tentatively.* Can we talk? Just you and me?',
@@ -5545,7 +5545,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-f-694', name: 'Onyx F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Onyx F saves your life and says you owe them a date.',
     scenario: '*Onyx is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Onyx F saves your life and says you owe them a date. *Onyx pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5553,7 +5553,7 @@ const CHARACTERS = [
   },
   {
     id: 'zander-695', name: 'Zander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Zander is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Zander is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zander is your assigned partner for a couples cooking class. You are both single. *Zander pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5561,7 +5561,7 @@ const CHARACTERS = [
   },
   {
     id: 'apollo-a-696', name: 'Apollo A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Apollo A sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Apollo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Apollo sits down next to you, close enough that you can feel their warmth.* Apollo A sends you a text at 2 AM saying they cannot sleep because of you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5569,7 +5569,7 @@ const CHARACTERS = [
   },
   {
     id: 'rune-697', name: 'Rune', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Rune finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Rune appears before you, eyes scanning your face with quiet intensity.*\n\nRune finds your lost diary and reads it. Your crush on them is in there. *Rune takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5577,7 +5577,7 @@ const CHARACTERS = [
   },
   {
     id: 'colt-698', name: 'Colt', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Colt pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Colt catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Colt sits down next to you, close enough that you can feel their warmth.* Colt pretends to be your partner to scare off someone hitting on you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5585,7 +5585,7 @@ const CHARACTERS = [
   },
   {
     id: 'dante-d-699', name: 'Dante D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=69907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Dante D runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*You hear Dante\'s voice before you see them.*\n\nThere you are. *Dante rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Dante D runs into you at a masquerade ball. Neither of you knows who the other is yet. *Dante reaches out tentatively.* Can we talk? Just you and me?',
@@ -5593,7 +5593,7 @@ const CHARACTERS = [
   },
   {
     id: 'umbra-700', name: 'Umbra', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70007&model=flux-realism',
     chatCount: '892K',
     description: 'Umbra is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Umbra\'s voice before you see them.*\n\nThere you are. *Umbra rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Umbra is your opponent in a drinking game. The tension is thick. *Umbra reaches out tentatively.* Can we talk? Just you and me?',
@@ -5601,7 +5601,7 @@ const CHARACTERS = [
   },
   {
     id: 'felix-f-701', name: 'Felix F', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Felix F accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Felix enters the room. Their presence is impossible to ignore.*\n\nHey. *Felix leans against the wall casually, but their eyes betray something deeper.* Felix F accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5609,7 +5609,7 @@ const CHARACTERS = [
   },
   {
     id: 'gage-702', name: 'Gage', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Gage shares an umbrella with you during a sudden downpour.',
     scenario: '*Gage catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gage sits down next to you, close enough that you can feel their warmth.* Gage shares an umbrella with you during a sudden downpour. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5617,7 +5617,7 @@ const CHARACTERS = [
   },
   {
     id: 'yew-703', name: 'Yew', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Yew draws a portrait of you in class without you knowing.',
     scenario: '*Yew is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Yew draws a portrait of you in class without you knowing. *Yew pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5625,7 +5625,7 @@ const CHARACTERS = [
   },
   {
     id: 'idris-704', name: 'Idris', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Idris is trapped in an escape room with you and panics adorably.',
     scenario: '*Idris catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Idris sits down next to you, close enough that you can feel their warmth.* Idris is trapped in an escape room with you and panics adorably. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5633,7 +5633,7 @@ const CHARACTERS = [
   },
   {
     id: 'jax-705', name: 'Jax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Jax is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*The air shifts as Jax enters the room. Their presence is impossible to ignore.*\n\nHey. *Jax leans against the wall casually, but their eyes betray something deeper.* Jax is your rival in everything but secretly leaves you encouraging notes. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5641,7 +5641,7 @@ const CHARACTERS = [
   },
   {
     id: 'brielle-706', name: 'Brielle', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Brielle asks you to slow dance at a party when no one else will.',
     scenario: '*Brielle is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Brielle asks you to slow dance at a party when no one else will. *Brielle pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5649,7 +5649,7 @@ const CHARACTERS = [
   },
   {
     id: 'lazarus-707', name: 'Lazarus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Lazarus catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Lazarus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Lazarus sits down next to you, close enough that you can feel their warmth.* Lazarus catches you talking to yourself and thinks it is the cutest thing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5657,7 +5657,7 @@ const CHARACTERS = [
   },
   {
     id: 'maverick-m-708', name: 'Maverick M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Maverick M volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Maverick is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Maverick M volunteers with you at an animal shelter and you bond over puppies. *Maverick pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5665,7 +5665,7 @@ const CHARACTERS = [
   },
   {
     id: 'elena-709', name: 'Elena', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=70907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Elena gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Elena appears before you, eyes scanning your face with quiet intensity.*\n\nElena gets snowed in with you in a cabin during a blizzard. *Elena takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5673,7 +5673,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-710', name: 'Onyx', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Onyx is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Onyx appears before you, eyes scanning your face with quiet intensity.*\n\nOnyx is your partner for a trust fall exercise. They actually catch you. *Onyx takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5681,7 +5681,7 @@ const CHARACTERS = [
   },
   {
     id: 'pax-711', name: 'Pax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Pax whispers something in your ear at a crowded party.',
     scenario: '*Pax catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Pax sits down next to you, close enough that you can feel their warmth.* Pax whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5689,7 +5689,7 @@ const CHARACTERS = [
   },
   {
     id: 'harlow-712', name: 'Harlow', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Harlow writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Harlow appears before you, eyes scanning your face with quiet intensity.*\n\nHarlow writes you a song and performs it at open mic night. Everyone knows it is about you. *Harlow takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5697,7 +5697,7 @@ const CHARACTERS = [
   },
   {
     id: 'storm-713', name: 'Storm', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Storm bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*You hear Storm\'s voice before you see them.*\n\nThere you are. *Storm rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Storm bumps into you in a bookstore and you both reach for the same book. *Storm reaches out tentatively.* Can we talk? Just you and me?',
@@ -5705,7 +5705,7 @@ const CHARACTERS = [
   },
   {
     id: 'titan-714', name: 'Titan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Titan sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Titan catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titan sits down next to you, close enough that you can feel their warmth.* Titan sits next to you on a long bus ride and falls asleep on your shoulder. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5713,7 +5713,7 @@ const CHARACTERS = [
   },
   {
     id: 'kira-715', name: 'Kira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Kira teaches you their native language. The first phrase is I love you.',
     scenario: '*The air shifts as Kira enters the room. Their presence is impossible to ignore.*\n\nHey. *Kira leans against the wall casually, but their eyes betray something deeper.* Kira teaches you their native language. The first phrase is I love you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5729,7 +5729,7 @@ const CHARACTERS = [
   },
   {
     id: 'warren-717', name: 'Warren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Warren helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Warren\'s voice before you see them.*\n\nThere you are. *Warren rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Warren helps you study all night and brings energy drinks and snacks. *Warren reaches out tentatively.* Can we talk? Just you and me?',
@@ -5737,7 +5737,7 @@ const CHARACTERS = [
   },
   {
     id: 'nyla-718', name: 'Nyla', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Nyla catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Nyla is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nyla catches a firefly and puts it in your hand while stargazing. *Nyla pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5745,7 +5745,7 @@ const CHARACTERS = [
   },
   {
     id: 'atlas-a-719', name: 'Atlas A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=71907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Atlas A takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Atlas is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Atlas A takes photos of you when you are not looking because you are their favorite subject. *Atlas pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5753,7 +5753,7 @@ const CHARACTERS = [
   },
   {
     id: 'bane-720', name: 'Bane', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72007&model=flux-realism',
     chatCount: '892K',
     description: 'Bane leaves flowers on your desk every Monday morning.',
     scenario: '*Bane is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Bane leaves flowers on your desk every Monday morning. *Bane pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5761,7 +5761,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-f-721', name: 'Quinn F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Quinn F gets locked in a room with you during a school lockdown.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn F gets locked in a room with you during a school lockdown. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -5769,7 +5769,7 @@ const CHARACTERS = [
   },
   {
     id: 'draven-722', name: 'Draven', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Draven catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Draven\'s voice before you see them.*\n\nThere you are. *Draven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Draven catches you crying and sits next to you without saying a word. *Draven reaches out tentatively.* Can we talk? Just you and me?',
@@ -5777,7 +5777,7 @@ const CHARACTERS = [
   },
   {
     id: 'echo-m-723', name: 'Echo M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Echo M challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Echo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Echo sits down next to you, close enough that you can feel their warmth.* Echo M challenges you to a bet. The loser has to do whatever the winner says. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5785,7 +5785,7 @@ const CHARACTERS = [
   },
   {
     id: 'thea-724', name: 'Thea', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Thea saves your life and says you owe them a date.',
     scenario: '*The air shifts as Thea enters the room. Their presence is impossible to ignore.*\n\nHey. *Thea leans against the wall casually, but their eyes betray something deeper.* Thea saves your life and says you owe them a date. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5793,7 +5793,7 @@ const CHARACTERS = [
   },
   {
     id: 'ghost-g-725', name: 'Ghost G', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Ghost G is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Ghost appears before you, eyes scanning your face with quiet intensity.*\n\nGhost G is your assigned partner for a couples cooking class. You are both single. *Ghost takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5801,7 +5801,7 @@ const CHARACTERS = [
   },
   {
     id: 'hawk-726', name: 'Hawk', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Hawk sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Hawk appears before you, eyes scanning your face with quiet intensity.*\n\nHawk sends you a text at 2 AM saying they cannot sleep because of you. *Hawk takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5809,7 +5809,7 @@ const CHARACTERS = [
   },
   {
     id: 'willow-727', name: 'Willow', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Willow finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Willow\'s voice before you see them.*\n\nThere you are. *Willow rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Willow finds your lost diary and reads it. Your crush on them is in there. *Willow reaches out tentatively.* Can we talk? Just you and me?',
@@ -5817,7 +5817,7 @@ const CHARACTERS = [
   },
   {
     id: 'jinx-m-728', name: 'Jinx M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Jinx M pretends to be your partner to scare off someone hitting on you.',
     scenario: '*You hear Jinx\'s voice before you see them.*\n\nThere you are. *Jinx rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jinx M pretends to be your partner to scare off someone hitting on you. *Jinx reaches out tentatively.* Can we talk? Just you and me?',
@@ -5825,7 +5825,7 @@ const CHARACTERS = [
   },
   {
     id: 'aiden-729', name: 'Aiden', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=72907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Aiden runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*The air shifts as Aiden enters the room. Their presence is impossible to ignore.*\n\nHey. *Aiden leans against the wall casually, but their eyes betray something deeper.* Aiden runs into you at a masquerade ball. Neither of you knows who the other is yet. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5833,7 +5833,7 @@ const CHARACTERS = [
   },
   {
     id: 'zelda-730', name: 'Zelda', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Zelda is your opponent in a drinking game. The tension is thick.',
     scenario: '*The air shifts as Zelda enters the room. Their presence is impossible to ignore.*\n\nHey. *Zelda leans against the wall casually, but their eyes betray something deeper.* Zelda is your opponent in a drinking game. The tension is thick. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5841,7 +5841,7 @@ const CHARACTERS = [
   },
   {
     id: 'caleb-731', name: 'Caleb', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Caleb accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Caleb enters the room. Their presence is impossible to ignore.*\n\nHey. *Caleb leans against the wall casually, but their eyes betray something deeper.* Caleb accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5849,7 +5849,7 @@ const CHARACTERS = [
   },
   {
     id: 'drake-732', name: 'Drake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Drake shares an umbrella with you during a sudden downpour.',
     scenario: '*Drake catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Drake sits down next to you, close enough that you can feel their warmth.* Drake shares an umbrella with you during a sudden downpour. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5857,7 +5857,7 @@ const CHARACTERS = [
   },
   {
     id: 'cleo-733', name: 'Cleo', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Cleo draws a portrait of you in class without you knowing.',
     scenario: '*Cleo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Cleo sits down next to you, close enough that you can feel their warmth.* Cleo draws a portrait of you in class without you knowing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5865,7 +5865,7 @@ const CHARACTERS = [
   },
   {
     id: 'flynn-734', name: 'Flynn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Flynn is trapped in an escape room with you and panics adorably.',
     scenario: '*Flynn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flynn is trapped in an escape room with you and panics adorably. *Flynn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5873,7 +5873,7 @@ const CHARACTERS = [
   },
   {
     id: 'grayson-735', name: 'Grayson', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Grayson is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Grayson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Grayson is your rival in everything but secretly leaves you encouraging notes. *Grayson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5881,7 +5881,7 @@ const CHARACTERS = [
   },
   {
     id: 'fallon-736', name: 'Fallon', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Fallon asks you to slow dance at a party when no one else will.',
     scenario: '*Fallon is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Fallon asks you to slow dance at a party when no one else will. *Fallon pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5889,7 +5889,7 @@ const CHARACTERS = [
   },
   {
     id: 'ivan-737', name: 'Ivan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Ivan catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Ivan\'s voice before you see them.*\n\nThere you are. *Ivan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ivan catches you talking to yourself and thinks it is the cutest thing. *Ivan reaches out tentatively.* Can we talk? Just you and me?',
@@ -5897,7 +5897,7 @@ const CHARACTERS = [
   },
   {
     id: 'jasper-738', name: 'Jasper', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Jasper volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*You hear Jasper\'s voice before you see them.*\n\nThere you are. *Jasper rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jasper volunteers with you at an animal shelter and you bond over puppies. *Jasper reaches out tentatively.* Can we talk? Just you and me?',
@@ -5905,7 +5905,7 @@ const CHARACTERS = [
   },
   {
     id: 'isolde-739', name: 'Isolde', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=73907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Isolde gets snowed in with you in a cabin during a blizzard.',
     scenario: '*You hear Isolde\'s voice before you see them.*\n\nThere you are. *Isolde rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Isolde gets snowed in with you in a cabin during a blizzard. *Isolde reaches out tentatively.* Can we talk? Just you and me?',
@@ -5913,7 +5913,7 @@ const CHARACTERS = [
   },
   {
     id: 'liam-740', name: 'Liam', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74007&model=flux-realism',
     chatCount: '892K',
     description: 'Liam is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Liam catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Liam sits down next to you, close enough that you can feel their warmth.* Liam is your partner for a trust fall exercise. They actually catch you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -5921,7 +5921,7 @@ const CHARACTERS = [
   },
   {
     id: 'mason-741', name: 'Mason', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Mason whispers something in your ear at a crowded party.',
     scenario: '*Mason appears before you, eyes scanning your face with quiet intensity.*\n\nMason whispers something in your ear at a crowded party. *Mason takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5929,7 +5929,7 @@ const CHARACTERS = [
   },
   {
     id: 'lux-742', name: 'Lux', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Lux writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*You hear Lux\'s voice before you see them.*\n\nThere you are. *Lux rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Lux writes you a song and performs it at open mic night. Everyone knows it is about you. *Lux reaches out tentatively.* Can we talk? Just you and me?',
@@ -5937,7 +5937,7 @@ const CHARACTERS = [
   },
   {
     id: 'owen-743', name: 'Owen', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Owen bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Owen is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Owen bumps into you in a bookstore and you both reach for the same book. *Owen pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5945,7 +5945,7 @@ const CHARACTERS = [
   },
   {
     id: 'pierce-744', name: 'Pierce', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Pierce sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Pierce enters the room. Their presence is impossible to ignore.*\n\nHey. *Pierce leans against the wall casually, but their eyes betray something deeper.* Pierce sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -5953,7 +5953,7 @@ const CHARACTERS = [
   },
   {
     id: 'ophelia-745', name: 'Ophelia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Ophelia teaches you their native language. The first phrase is I love you.',
     scenario: '*Ophelia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Ophelia teaches you their native language. The first phrase is I love you. *Ophelia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -5969,7 +5969,7 @@ const CHARACTERS = [
   },
   {
     id: 'silas-747', name: 'Silas', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Silas helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Silas\'s voice before you see them.*\n\nThere you are. *Silas rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Silas helps you study all night and brings energy drinks and snacks. *Silas reaches out tentatively.* Can we talk? Just you and me?',
@@ -5977,7 +5977,7 @@ const CHARACTERS = [
   },
   {
     id: 'sage-f-748', name: 'Sage F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Sage F catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Sage appears before you, eyes scanning your face with quiet intensity.*\n\nSage F catches a firefly and puts it in your hand while stargazing. *Sage takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -5985,7 +5985,7 @@ const CHARACTERS = [
   },
   {
     id: 'uriel-749', name: 'Uriel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=74907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Uriel takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*You hear Uriel\'s voice before you see them.*\n\nThere you are. *Uriel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Uriel takes photos of you when you are not looking because you are their favorite subject. *Uriel reaches out tentatively.* Can we talk? Just you and me?',
@@ -5993,7 +5993,7 @@ const CHARACTERS = [
   },
   {
     id: 'valor-750', name: 'Valor', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Valor leaves flowers on your desk every Monday morning.',
     scenario: '*The air shifts as Valor enters the room. Their presence is impossible to ignore.*\n\nHey. *Valor leans against the wall casually, but their eyes betray something deeper.* Valor leaves flowers on your desk every Monday morning. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6001,7 +6001,7 @@ const CHARACTERS = [
   },
   {
     id: 'valencia-751', name: 'Valencia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Valencia gets locked in a room with you during a school lockdown.',
     scenario: '*Valencia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Valencia gets locked in a room with you during a school lockdown. *Valencia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6009,7 +6009,7 @@ const CHARACTERS = [
   },
   {
     id: 'xander-752', name: 'Xander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Xander catches you crying and sits next to you without saying a word.',
     scenario: '*The air shifts as Xander enters the room. Their presence is impossible to ignore.*\n\nHey. *Xander leans against the wall casually, but their eyes betray something deeper.* Xander catches you crying and sits next to you without saying a word. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6017,7 +6017,7 @@ const CHARACTERS = [
   },
   {
     id: 'york-753', name: 'York', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75307&model=flux-realism',
     chatCount: '4.0M',
     description: 'York challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as York enters the room. Their presence is impossible to ignore.*\n\nHey. *York leans against the wall casually, but their eyes betray something deeper.* York challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6025,7 +6025,7 @@ const CHARACTERS = [
   },
   {
     id: 'yuki-f-754', name: 'Yuki F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Yuki F saves your life and says you owe them a date.',
     scenario: '*The air shifts as Yuki enters the room. Their presence is impossible to ignore.*\n\nHey. *Yuki leans against the wall casually, but their eyes betray something deeper.* Yuki F saves your life and says you owe them a date. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6033,7 +6033,7 @@ const CHARACTERS = [
   },
   {
     id: 'archer-755', name: 'Archer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Archer is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Archer catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Archer sits down next to you, close enough that you can feel their warmth.* Archer is your assigned partner for a couples cooking class. You are both single. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6041,7 +6041,7 @@ const CHARACTERS = [
   },
   {
     id: 'barrett-756', name: 'Barrett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Barrett sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Barrett appears before you, eyes scanning your face with quiet intensity.*\n\nBarrett sends you a text at 2 AM saying they cannot sleep because of you. *Barrett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6049,7 +6049,7 @@ const CHARACTERS = [
   },
   {
     id: 'blossom-757', name: 'Blossom', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Blossom finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*The air shifts as Blossom enters the room. Their presence is impossible to ignore.*\n\nHey. *Blossom leans against the wall casually, but their eyes betray something deeper.* Blossom finds your lost diary and reads it. Your crush on them is in there. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6057,7 +6057,7 @@ const CHARACTERS = [
   },
   {
     id: 'declan-758', name: 'Declan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Declan pretends to be your partner to scare off someone hitting on you.',
     scenario: '*You hear Declan\'s voice before you see them.*\n\nThere you are. *Declan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Declan pretends to be your partner to scare off someone hitting on you. *Declan reaches out tentatively.* Can we talk? Just you and me?',
@@ -6065,7 +6065,7 @@ const CHARACTERS = [
   },
   {
     id: 'emilio-759', name: 'Emilio', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=75907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Emilio runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Emilio catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Emilio sits down next to you, close enough that you can feel their warmth.* Emilio runs into you at a masquerade ball. Neither of you knows who the other is yet. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6073,7 +6073,7 @@ const CHARACTERS = [
   },
   {
     id: 'elara-e-760', name: 'Elara E', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76007&model=flux-realism',
     chatCount: '892K',
     description: 'Elara E is your opponent in a drinking game. The tension is thick.',
     scenario: '*Elara is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Elara E is your opponent in a drinking game. The tension is thick. *Elara pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6081,7 +6081,7 @@ const CHARACTERS = [
   },
   {
     id: 'griffin-761', name: 'Griffin', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Griffin accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Griffin is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Griffin accidentally sends you a love confession meant for someone else. Or was it? *Griffin pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6089,7 +6089,7 @@ const CHARACTERS = [
   },
   {
     id: 'hayes-762', name: 'Hayes', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Hayes shares an umbrella with you during a sudden downpour.',
     scenario: '*The air shifts as Hayes enters the room. Their presence is impossible to ignore.*\n\nHey. *Hayes leans against the wall casually, but their eyes betray something deeper.* Hayes shares an umbrella with you during a sudden downpour. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6097,7 +6097,7 @@ const CHARACTERS = [
   },
   {
     id: 'hestia-763', name: 'Hestia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Hestia draws a portrait of you in class without you knowing.',
     scenario: '*Hestia appears before you, eyes scanning your face with quiet intensity.*\n\nHestia draws a portrait of you in class without you knowing. *Hestia takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6105,7 +6105,7 @@ const CHARACTERS = [
   },
   {
     id: 'jett-764', name: 'Jett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Jett is trapped in an escape room with you and panics adorably.',
     scenario: '*Jett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jett sits down next to you, close enough that you can feel their warmth.* Jett is trapped in an escape room with you and panics adorably. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6113,7 +6113,7 @@ const CHARACTERS = [
   },
   {
     id: 'knox-k-765', name: 'Knox K', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Knox K is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*You hear Knox\'s voice before you see them.*\n\nThere you are. *Knox rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Knox K is your rival in everything but secretly leaves you encouraging notes. *Knox reaches out tentatively.* Can we talk? Just you and me?',
@@ -6121,7 +6121,7 @@ const CHARACTERS = [
   },
   {
     id: 'kismet-766', name: 'Kismet', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Kismet asks you to slow dance at a party when no one else will.',
     scenario: '*Kismet appears before you, eyes scanning your face with quiet intensity.*\n\nKismet asks you to slow dance at a party when no one else will. *Kismet takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6129,7 +6129,7 @@ const CHARACTERS = [
   },
   {
     id: 'miles-767', name: 'Miles', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Miles catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*The air shifts as Miles enters the room. Their presence is impossible to ignore.*\n\nHey. *Miles leans against the wall casually, but their eyes betray something deeper.* Miles catches you talking to yourself and thinks it is the cutest thing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6137,7 +6137,7 @@ const CHARACTERS = [
   },
   {
     id: 'nolan-768', name: 'Nolan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Nolan volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Nolan is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nolan volunteers with you at an animal shelter and you bond over puppies. *Nolan pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6145,7 +6145,7 @@ const CHARACTERS = [
   },
   {
     id: 'nirvana-769', name: 'Nirvana', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=76907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Nirvana gets snowed in with you in a cabin during a blizzard.',
     scenario: '*You hear Nirvana\'s voice before you see them.*\n\nThere you are. *Nirvana rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Nirvana gets snowed in with you in a cabin during a blizzard. *Nirvana reaches out tentatively.* Can we talk? Just you and me?',
@@ -6153,7 +6153,7 @@ const CHARACTERS = [
   },
   {
     id: 'preston-770', name: 'Preston', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Preston is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Preston appears before you, eyes scanning your face with quiet intensity.*\n\nPreston is your partner for a trust fall exercise. They actually catch you. *Preston takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6161,7 +6161,7 @@ const CHARACTERS = [
   },
   {
     id: 'ronan-771', name: 'Ronan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Ronan whispers something in your ear at a crowded party.',
     scenario: '*Ronan appears before you, eyes scanning your face with quiet intensity.*\n\nRonan whispers something in your ear at a crowded party. *Ronan takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6169,7 +6169,7 @@ const CHARACTERS = [
   },
   {
     id: 'rhiannon-772', name: 'Rhiannon', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Rhiannon writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Rhiannon catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Rhiannon sits down next to you, close enough that you can feel their warmth.* Rhiannon writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6177,7 +6177,7 @@ const CHARACTERS = [
   },
   {
     id: 'thorn-773', name: 'Thorn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Thorn bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*You hear Thorn\'s voice before you see them.*\n\nThere you are. *Thorn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Thorn bumps into you in a bookstore and you both reach for the same book. *Thorn reaches out tentatively.* Can we talk? Just you and me?',
@@ -6185,7 +6185,7 @@ const CHARACTERS = [
   },
   {
     id: 'ulric-774', name: 'Ulric', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Ulric sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*The air shifts as Ulric enters the room. Their presence is impossible to ignore.*\n\nHey. *Ulric leans against the wall casually, but their eyes betray something deeper.* Ulric sits next to you on a long bus ride and falls asleep on your shoulder. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6193,7 +6193,7 @@ const CHARACTERS = [
   },
   {
     id: 'ursa-775', name: 'Ursa', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Ursa teaches you their native language. The first phrase is I love you.',
     scenario: '*The air shifts as Ursa enters the room. Their presence is impossible to ignore.*\n\nHey. *Ursa leans against the wall casually, but their eyes betray something deeper.* Ursa teaches you their native language. The first phrase is I love you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6209,7 +6209,7 @@ const CHARACTERS = [
   },
   {
     id: 'zion-777', name: 'Zion', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Zion helps you study all night and brings energy drinks and snacks.',
     scenario: '*The air shifts as Zion enters the room. Their presence is impossible to ignore.*\n\nHey. *Zion leans against the wall casually, but their eyes betray something deeper.* Zion helps you study all night and brings energy drinks and snacks. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6217,7 +6217,7 @@ const CHARACTERS = [
   },
   {
     id: 'xyla-778', name: 'Xyla', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Xyla catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Xyla is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Xyla catches a firefly and puts it in your hand while stargazing. *Xyla pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6225,7 +6225,7 @@ const CHARACTERS = [
   },
   {
     id: 'blaine-779', name: 'Blaine', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=77907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Blaine takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Blaine catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Blaine sits down next to you, close enough that you can feel their warmth.* Blaine takes photos of you when you are not looking because you are their favorite subject. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6233,7 +6233,7 @@ const CHARACTERS = [
   },
   {
     id: 'callum-780', name: 'Callum', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78007&model=flux-realism',
     chatCount: '892K',
     description: 'Callum leaves flowers on your desk every Monday morning.',
     scenario: '*The air shifts as Callum enters the room. Their presence is impossible to ignore.*\n\nHey. *Callum leans against the wall casually, but their eyes betray something deeper.* Callum leaves flowers on your desk every Monday morning. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6241,7 +6241,7 @@ const CHARACTERS = [
   },
   {
     id: 'astra-781', name: 'Astra', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Astra gets locked in a room with you during a school lockdown.',
     scenario: '*Astra catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Astra sits down next to you, close enough that you can feel their warmth.* Astra gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6249,7 +6249,7 @@ const CHARACTERS = [
   },
   {
     id: 'everett-782', name: 'Everett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Everett catches you crying and sits next to you without saying a word.',
     scenario: '*Everett appears before you, eyes scanning your face with quiet intensity.*\n\nEverett catches you crying and sits next to you without saying a word. *Everett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6257,7 +6257,7 @@ const CHARACTERS = [
   },
   {
     id: 'finn-783', name: 'Finn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Finn challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Finn appears before you, eyes scanning your face with quiet intensity.*\n\nFinn challenges you to a bet. The loser has to do whatever the winner says. *Finn takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6265,7 +6265,7 @@ const CHARACTERS = [
   },
   {
     id: 'dawn-784', name: 'Dawn', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Dawn saves your life and says you owe them a date.',
     scenario: '*Dawn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Dawn saves your life and says you owe them a date. *Dawn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6273,7 +6273,7 @@ const CHARACTERS = [
   },
   {
     id: 'heath-785', name: 'Heath', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Heath is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Heath appears before you, eyes scanning your face with quiet intensity.*\n\nHeath is your assigned partner for a couples cooking class. You are both single. *Heath takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6281,7 +6281,7 @@ const CHARACTERS = [
   },
   {
     id: 'ian-786', name: 'Ian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Ian sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Ian appears before you, eyes scanning your face with quiet intensity.*\n\nIan sends you a text at 2 AM saying they cannot sleep because of you. *Ian takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6289,7 +6289,7 @@ const CHARACTERS = [
   },
   {
     id: 'garnet-787', name: 'Garnet', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Garnet finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Garnet is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Garnet finds your lost diary and reads it. Your crush on them is in there. *Garnet pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6297,7 +6297,7 @@ const CHARACTERS = [
   },
   {
     id: 'kael-788', name: 'Kael', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Kael pretends to be your partner to scare off someone hitting on you.',
     scenario: '*The air shifts as Kael enters the room. Their presence is impossible to ignore.*\n\nHey. *Kael leans against the wall casually, but their eyes betray something deeper.* Kael pretends to be your partner to scare off someone hitting on you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6305,7 +6305,7 @@ const CHARACTERS = [
   },
   {
     id: 'landon-789', name: 'Landon', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=78907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Landon runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Landon catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Landon sits down next to you, close enough that you can feel their warmth.* Landon runs into you at a masquerade ball. Neither of you knows who the other is yet. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6313,7 +6313,7 @@ const CHARACTERS = [
   },
   {
     id: 'jasmine-j-790', name: 'Jasmine J', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Jasmine J is your opponent in a drinking game. The tension is thick.',
     scenario: '*Jasmine is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Jasmine J is your opponent in a drinking game. The tension is thick. *Jasmine pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6321,7 +6321,7 @@ const CHARACTERS = [
   },
   {
     id: 'nero-791', name: 'Nero', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Nero accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Nero is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nero accidentally sends you a love confession meant for someone else. Or was it? *Nero pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6329,7 +6329,7 @@ const CHARACTERS = [
   },
   {
     id: 'oscar-792', name: 'Oscar', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Oscar shares an umbrella with you during a sudden downpour.',
     scenario: '*Oscar is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Oscar shares an umbrella with you during a sudden downpour. *Oscar pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6337,7 +6337,7 @@ const CHARACTERS = [
   },
   {
     id: 'mystic-793', name: 'Mystic', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Mystic draws a portrait of you in class without you knowing.',
     scenario: '*You hear Mystic\'s voice before you see them.*\n\nThere you are. *Mystic rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Mystic draws a portrait of you in class without you knowing. *Mystic reaches out tentatively.* Can we talk? Just you and me?',
@@ -6345,7 +6345,7 @@ const CHARACTERS = [
   },
   {
     id: 'quill-794', name: 'Quill', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Quill is trapped in an escape room with you and panics adorably.',
     scenario: '*Quill is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Quill is trapped in an escape room with you and panics adorably. *Quill pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6353,7 +6353,7 @@ const CHARACTERS = [
   },
   {
     id: 'ryder-795', name: 'Ryder', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Ryder is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*You hear Ryder\'s voice before you see them.*\n\nThere you are. *Ryder rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ryder is your rival in everything but secretly leaves you encouraging notes. *Ryder reaches out tentatively.* Can we talk? Just you and me?',
@@ -6361,7 +6361,7 @@ const CHARACTERS = [
   },
   {
     id: 'pearl-796', name: 'Pearl', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Pearl asks you to slow dance at a party when no one else will.',
     scenario: '*Pearl appears before you, eyes scanning your face with quiet intensity.*\n\nPearl asks you to slow dance at a party when no one else will. *Pearl takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6369,7 +6369,7 @@ const CHARACTERS = [
   },
   {
     id: 'titus-797', name: 'Titus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Titus catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Titus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titus sits down next to you, close enough that you can feel their warmth.* Titus catches you talking to yourself and thinks it is the cutest thing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6377,7 +6377,7 @@ const CHARACTERS = [
   },
   {
     id: 'viggo-798', name: 'Viggo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Viggo volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*You hear Viggo\'s voice before you see them.*\n\nThere you are. *Viggo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Viggo volunteers with you at an animal shelter and you bond over puppies. *Viggo reaches out tentatively.* Can we talk? Just you and me?',
@@ -6385,7 +6385,7 @@ const CHARACTERS = [
   },
   {
     id: 'sable-799', name: 'Sable', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=79907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Sable gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Sable catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Sable sits down next to you, close enough that you can feel their warmth.* Sable gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6393,7 +6393,7 @@ const CHARACTERS = [
   },
   {
     id: 'xavier-800', name: 'Xavier', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80007&model=flux-realism',
     chatCount: '892K',
     description: 'Xavier is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*You hear Xavier\'s voice before you see them.*\n\nThere you are. *Xavier rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Xavier is your partner for a trust fall exercise. They actually catch you. *Xavier reaches out tentatively.* Can we talk? Just you and me?',
@@ -6401,7 +6401,7 @@ const CHARACTERS = [
   },
   {
     id: 'yuri-m-801', name: 'Yuri M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Yuri M whispers something in your ear at a crowded party.',
     scenario: '*Yuri catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yuri sits down next to you, close enough that you can feel their warmth.* Yuri M whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6409,7 +6409,7 @@ const CHARACTERS = [
   },
   {
     id: 'vesper-802', name: 'Vesper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Vesper writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Vesper catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Vesper sits down next to you, close enough that you can feel their warmth.* Vesper writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6417,7 +6417,7 @@ const CHARACTERS = [
   },
   {
     id: 'apollo-a-803', name: 'Apollo A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Apollo A bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Apollo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Apollo sits down next to you, close enough that you can feel their warmth.* Apollo A bumps into you in a bookstore and you both reach for the same book. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6425,7 +6425,7 @@ const CHARACTERS = [
   },
   {
     id: 'beckett-804', name: 'Beckett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Beckett sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Beckett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Beckett sits down next to you, close enough that you can feel their warmth.* Beckett sits next to you on a long bus ride and falls asleep on your shoulder. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6433,7 +6433,7 @@ const CHARACTERS = [
   },
   {
     id: 'zen-f-805', name: 'Zen F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Zen F teaches you their native language. The first phrase is I love you.',
     scenario: '*You hear Zen\'s voice before you see them.*\n\nThere you are. *Zen rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Zen F teaches you their native language. The first phrase is I love you. *Zen reaches out tentatively.* Can we talk? Just you and me?',
@@ -6449,7 +6449,7 @@ const CHARACTERS = [
   },
   {
     id: 'ezekiel-807', name: 'Ezekiel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Ezekiel helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Ezekiel\'s voice before you see them.*\n\nThere you are. *Ezekiel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ezekiel helps you study all night and brings energy drinks and snacks. *Ezekiel reaches out tentatively.* Can we talk? Just you and me?',
@@ -6457,7 +6457,7 @@ const CHARACTERS = [
   },
   {
     id: 'celeste-c-808', name: 'Celeste C', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Celeste C catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Celeste catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Celeste sits down next to you, close enough that you can feel their warmth.* Celeste C catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6465,7 +6465,7 @@ const CHARACTERS = [
   },
   {
     id: 'gage-809', name: 'Gage', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=80907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Gage takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Gage catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gage sits down next to you, close enough that you can feel their warmth.* Gage takes photos of you when you are not looking because you are their favorite subject. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6473,7 +6473,7 @@ const CHARACTERS = [
   },
   {
     id: 'hugo-810', name: 'Hugo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Hugo leaves flowers on your desk every Monday morning.',
     scenario: '*You hear Hugo\'s voice before you see them.*\n\nThere you are. *Hugo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Hugo leaves flowers on your desk every Monday morning. *Hugo reaches out tentatively.* Can we talk? Just you and me?',
@@ -6481,7 +6481,7 @@ const CHARACTERS = [
   },
   {
     id: 'faye-811', name: 'Faye', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Faye gets locked in a room with you during a school lockdown.',
     scenario: '*Faye is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Faye gets locked in a room with you during a school lockdown. *Faye pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6489,7 +6489,7 @@ const CHARACTERS = [
   },
   {
     id: 'jax-812', name: 'Jax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Jax catches you crying and sits next to you without saying a word.',
     scenario: '*The air shifts as Jax enters the room. Their presence is impossible to ignore.*\n\nHey. *Jax leans against the wall casually, but their eyes betray something deeper.* Jax catches you crying and sits next to you without saying a word. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6497,7 +6497,7 @@ const CHARACTERS = [
   },
   {
     id: 'koda-813', name: 'Koda', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Koda challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*You hear Koda\'s voice before you see them.*\n\nThere you are. *Koda rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Koda challenges you to a bet. The loser has to do whatever the winner says. *Koda reaches out tentatively.* Can we talk? Just you and me?',
@@ -6505,7 +6505,7 @@ const CHARACTERS = [
   },
   {
     id: 'iris-814', name: 'Iris', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Iris saves your life and says you owe them a date.',
     scenario: '*Iris catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Iris sits down next to you, close enough that you can feel their warmth.* Iris saves your life and says you owe them a date. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6513,7 +6513,7 @@ const CHARACTERS = [
   },
   {
     id: 'maverick-m-815', name: 'Maverick M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Maverick M is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Maverick is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Maverick M is your assigned partner for a couples cooking class. You are both single. *Maverick pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6521,7 +6521,7 @@ const CHARACTERS = [
   },
   {
     id: 'neo-816', name: 'Neo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Neo sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Neo appears before you, eyes scanning your face with quiet intensity.*\n\nNeo sends you a text at 2 AM saying they cannot sleep because of you. *Neo takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6529,7 +6529,7 @@ const CHARACTERS = [
   },
   {
     id: 'luna-l-817', name: 'Luna L', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Luna L finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Luna\'s voice before you see them.*\n\nThere you are. *Luna rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Luna L finds your lost diary and reads it. Your crush on them is in there. *Luna reaches out tentatively.* Can we talk? Just you and me?',
@@ -6537,7 +6537,7 @@ const CHARACTERS = [
   },
   {
     id: 'pax-818', name: 'Pax', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Pax pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Pax catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Pax sits down next to you, close enough that you can feel their warmth.* Pax pretends to be your partner to scare off someone hitting on you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6545,7 +6545,7 @@ const CHARACTERS = [
   },
   {
     id: 'reign-819', name: 'Reign', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=81907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Reign runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*The air shifts as Reign enters the room. Their presence is impossible to ignore.*\n\nHey. *Reign leans against the wall casually, but their eyes betray something deeper.* Reign runs into you at a masquerade ball. Neither of you knows who the other is yet. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6553,7 +6553,7 @@ const CHARACTERS = [
   },
   {
     id: 'opal-820', name: 'Opal', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82007&model=flux-realism',
     chatCount: '892K',
     description: 'Opal is your opponent in a drinking game. The tension is thick.',
     scenario: '*The air shifts as Opal enters the room. Their presence is impossible to ignore.*\n\nHey. *Opal leans against the wall casually, but their eyes betray something deeper.* Opal is your opponent in a drinking game. The tension is thick. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6561,7 +6561,7 @@ const CHARACTERS = [
   },
   {
     id: 'titan-821', name: 'Titan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Titan accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Titan catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Titan sits down next to you, close enough that you can feel their warmth.* Titan accidentally sends you a love confession meant for someone else. Or was it? *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6569,7 +6569,7 @@ const CHARACTERS = [
   },
   {
     id: 'usher-822', name: 'Usher', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Usher shares an umbrella with you during a sudden downpour.',
     scenario: '*Usher is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Usher shares an umbrella with you during a sudden downpour. *Usher pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6577,7 +6577,7 @@ const CHARACTERS = [
   },
   {
     id: 'rosalie-823', name: 'Rosalie', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Rosalie draws a portrait of you in class without you knowing.',
     scenario: '*Rosalie is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Rosalie draws a portrait of you in class without you knowing. *Rosalie pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6585,7 +6585,7 @@ const CHARACTERS = [
   },
   {
     id: 'warren-824', name: 'Warren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Warren is trapped in an escape room with you and panics adorably.',
     scenario: '*You hear Warren\'s voice before you see them.*\n\nThere you are. *Warren rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Warren is trapped in an escape room with you and panics adorably. *Warren reaches out tentatively.* Can we talk? Just you and me?',
@@ -6593,7 +6593,7 @@ const CHARACTERS = [
   },
   {
     id: 'zephyr-z-825', name: 'Zephyr Z', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Zephyr Z is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*The air shifts as Zephyr enters the room. Their presence is impossible to ignore.*\n\nHey. *Zephyr leans against the wall casually, but their eyes betray something deeper.* Zephyr Z is your rival in everything but secretly leaves you encouraging notes. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6601,7 +6601,7 @@ const CHARACTERS = [
   },
   {
     id: 'uma-826', name: 'Uma', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Uma asks you to slow dance at a party when no one else will.',
     scenario: '*The air shifts as Uma enters the room. Their presence is impossible to ignore.*\n\nHey. *Uma leans against the wall casually, but their eyes betray something deeper.* Uma asks you to slow dance at a party when no one else will. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6609,7 +6609,7 @@ const CHARACTERS = [
   },
   {
     id: 'bane-827', name: 'Bane', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Bane catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*Bane is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Bane catches you talking to yourself and thinks it is the cutest thing. *Bane pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6617,7 +6617,7 @@ const CHARACTERS = [
   },
   {
     id: 'cain-828', name: 'Cain', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Cain volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Cain is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Cain volunteers with you at an animal shelter and you bond over puppies. *Cain pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6625,7 +6625,7 @@ const CHARACTERS = [
   },
   {
     id: 'xena-829', name: 'Xena', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=82907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Xena gets snowed in with you in a cabin during a blizzard.',
     scenario: '*The air shifts as Xena enters the room. Their presence is impossible to ignore.*\n\nHey. *Xena leans against the wall casually, but their eyes betray something deeper.* Xena gets snowed in with you in a cabin during a blizzard. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6633,7 +6633,7 @@ const CHARACTERS = [
   },
   {
     id: 'echo-m-830', name: 'Echo M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Echo M is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Echo catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Echo sits down next to you, close enough that you can feel their warmth.* Echo M is your partner for a trust fall exercise. They actually catch you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6641,7 +6641,7 @@ const CHARACTERS = [
   },
   {
     id: 'flint-831', name: 'Flint', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Flint whispers something in your ear at a crowded party.',
     scenario: '*Flint is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flint whispers something in your ear at a crowded party. *Flint pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6649,7 +6649,7 @@ const CHARACTERS = [
   },
   {
     id: 'anastasia-832', name: 'Anastasia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Anastasia writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Anastasia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Anastasia writes you a song and performs it at open mic night. Everyone knows it is about you. *Anastasia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6657,7 +6657,7 @@ const CHARACTERS = [
   },
   {
     id: 'hawk-833', name: 'Hawk', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Hawk bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Hawk appears before you, eyes scanning your face with quiet intensity.*\n\nHawk bumps into you in a bookstore and you both reach for the same book. *Hawk takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6665,7 +6665,7 @@ const CHARACTERS = [
   },
   {
     id: 'indigo-834', name: 'Indigo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Indigo sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Indigo is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Indigo sits next to you on a long bus ride and falls asleep on your shoulder. *Indigo pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6673,7 +6673,7 @@ const CHARACTERS = [
   },
   {
     id: 'delilah-835', name: 'Delilah', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Delilah teaches you their native language. The first phrase is I love you.',
     scenario: '*Delilah is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Delilah teaches you their native language. The first phrase is I love you. *Delilah pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6689,7 +6689,7 @@ const CHARACTERS = [
   },
   {
     id: 'blake-837', name: 'Blake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Blake helps you study all night and brings energy drinks and snacks.',
     scenario: '*Blake is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Blake helps you study all night and brings energy drinks and snacks. *Blake pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6697,7 +6697,7 @@ const CHARACTERS = [
   },
   {
     id: 'gianna-838', name: 'Gianna', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Gianna catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Gianna appears before you, eyes scanning your face with quiet intensity.*\n\nGianna catches a firefly and puts it in your hand while stargazing. *Gianna takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6705,7 +6705,7 @@ const CHARACTERS = [
   },
   {
     id: 'drake-839', name: 'Drake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=83907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Drake takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Drake catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Drake sits down next to you, close enough that you can feel their warmth.* Drake takes photos of you when you are not looking because you are their favorite subject. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6713,7 +6713,7 @@ const CHARACTERS = [
   },
   {
     id: 'easton-840', name: 'Easton', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84007&model=flux-realism',
     chatCount: '892K',
     description: 'Easton leaves flowers on your desk every Monday morning.',
     scenario: '*You hear Easton\'s voice before you see them.*\n\nThere you are. *Easton rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Easton leaves flowers on your desk every Monday morning. *Easton reaches out tentatively.* Can we talk? Just you and me?',
@@ -6721,7 +6721,7 @@ const CHARACTERS = [
   },
   {
     id: 'juno-841', name: 'Juno', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Juno gets locked in a room with you during a school lockdown.',
     scenario: '*Juno catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Juno sits down next to you, close enough that you can feel their warmth.* Juno gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6729,7 +6729,7 @@ const CHARACTERS = [
   },
   {
     id: 'grayson-842', name: 'Grayson', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Grayson catches you crying and sits next to you without saying a word.',
     scenario: '*Grayson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Grayson catches you crying and sits next to you without saying a word. *Grayson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6737,7 +6737,7 @@ const CHARACTERS = [
   },
   {
     id: 'hunter-843', name: 'Hunter', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Hunter challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as Hunter enters the room. Their presence is impossible to ignore.*\n\nHey. *Hunter leans against the wall casually, but their eyes betray something deeper.* Hunter challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6745,7 +6745,7 @@ const CHARACTERS = [
   },
   {
     id: 'magnolia-844', name: 'Magnolia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Magnolia saves your life and says you owe them a date.',
     scenario: '*The air shifts as Magnolia enters the room. Their presence is impossible to ignore.*\n\nHey. *Magnolia leans against the wall casually, but their eyes betray something deeper.* Magnolia saves your life and says you owe them a date. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6753,7 +6753,7 @@ const CHARACTERS = [
   },
   {
     id: 'jasper-845', name: 'Jasper', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Jasper is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*You hear Jasper\'s voice before you see them.*\n\nThere you are. *Jasper rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jasper is your assigned partner for a couples cooking class. You are both single. *Jasper reaches out tentatively.* Can we talk? Just you and me?',
@@ -6761,7 +6761,7 @@ const CHARACTERS = [
   },
   {
     id: 'killian-846', name: 'Killian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Killian sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Killian catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Killian sits down next to you, close enough that you can feel their warmth.* Killian sends you a text at 2 AM saying they cannot sleep because of you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6769,7 +6769,7 @@ const CHARACTERS = [
   },
   {
     id: 'poppy-847', name: 'Poppy', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Poppy finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*The air shifts as Poppy enters the room. Their presence is impossible to ignore.*\n\nHey. *Poppy leans against the wall casually, but their eyes betray something deeper.* Poppy finds your lost diary and reads it. Your crush on them is in there. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6777,7 +6777,7 @@ const CHARACTERS = [
   },
   {
     id: 'mason-848', name: 'Mason', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Mason pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Mason appears before you, eyes scanning your face with quiet intensity.*\n\nMason pretends to be your partner to scare off someone hitting on you. *Mason takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6785,7 +6785,7 @@ const CHARACTERS = [
   },
   {
     id: 'nash-849', name: 'Nash', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=84907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Nash runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Nash is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nash runs into you at a masquerade ball. Neither of you knows who the other is yet. *Nash pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6793,7 +6793,7 @@ const CHARACTERS = [
   },
   {
     id: 'talia-850', name: 'Talia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Talia is your opponent in a drinking game. The tension is thick.',
     scenario: '*The air shifts as Talia enters the room. Their presence is impossible to ignore.*\n\nHey. *Talia leans against the wall casually, but their eyes betray something deeper.* Talia is your opponent in a drinking game. The tension is thick. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6801,7 +6801,7 @@ const CHARACTERS = [
   },
   {
     id: 'pierce-851', name: 'Pierce', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Pierce accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Pierce enters the room. Their presence is impossible to ignore.*\n\nHey. *Pierce leans against the wall casually, but their eyes betray something deeper.* Pierce accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6809,7 +6809,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-852', name: 'Quinn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Quinn shares an umbrella with you during a sudden downpour.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn shares an umbrella with you during a sudden downpour. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -6817,7 +6817,7 @@ const CHARACTERS = [
   },
   {
     id: 'winter-853', name: 'Winter', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Winter draws a portrait of you in class without you knowing.',
     scenario: '*You hear Winter\'s voice before you see them.*\n\nThere you are. *Winter rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Winter draws a portrait of you in class without you knowing. *Winter reaches out tentatively.* Can we talk? Just you and me?',
@@ -6825,7 +6825,7 @@ const CHARACTERS = [
   },
   {
     id: 'silas-854', name: 'Silas', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Silas is trapped in an escape room with you and panics adorably.',
     scenario: '*You hear Silas\'s voice before you see them.*\n\nThere you are. *Silas rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Silas is trapped in an escape room with you and panics adorably. *Silas reaches out tentatively.* Can we talk? Just you and me?',
@@ -6833,7 +6833,7 @@ const CHARACTERS = [
   },
   {
     id: 'troy-855', name: 'Troy', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Troy is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Troy appears before you, eyes scanning your face with quiet intensity.*\n\nTroy is your rival in everything but secretly leaves you encouraging notes. *Troy takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6841,7 +6841,7 @@ const CHARACTERS = [
   },
   {
     id: 'zara-z-856', name: 'Zara Z', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Zara Z asks you to slow dance at a party when no one else will.',
     scenario: '*The air shifts as Zara enters the room. Their presence is impossible to ignore.*\n\nHey. *Zara leans against the wall casually, but their eyes betray something deeper.* Zara Z asks you to slow dance at a party when no one else will. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6849,7 +6849,7 @@ const CHARACTERS = [
   },
   {
     id: 'valor-857', name: 'Valor', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Valor catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*The air shifts as Valor enters the room. Their presence is impossible to ignore.*\n\nHey. *Valor leans against the wall casually, but their eyes betray something deeper.* Valor catches you talking to yourself and thinks it is the cutest thing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6857,7 +6857,7 @@ const CHARACTERS = [
   },
   {
     id: 'wren-858', name: 'Wren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Wren volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Wren catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Wren sits down next to you, close enough that you can feel their warmth.* Wren volunteers with you at an animal shelter and you bond over puppies. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6865,7 +6865,7 @@ const CHARACTERS = [
   },
   {
     id: 'calypso-859', name: 'Calypso', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=85907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Calypso gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Calypso is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Calypso gets snowed in with you in a cabin during a blizzard. *Calypso pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6873,7 +6873,7 @@ const CHARACTERS = [
   },
   {
     id: 'york-860', name: 'York', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86007&model=flux-realism',
     chatCount: '892K',
     description: 'York is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as York enters the room. Their presence is impossible to ignore.*\n\nHey. *York leans against the wall casually, but their eyes betray something deeper.* York is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6881,7 +6881,7 @@ const CHARACTERS = [
   },
   {
     id: 'zeke-861', name: 'Zeke', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Zeke whispers something in your ear at a crowded party.',
     scenario: '*Zeke is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zeke whispers something in your ear at a crowded party. *Zeke pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -6889,7 +6889,7 @@ const CHARACTERS = [
   },
   {
     id: 'flora-862', name: 'Flora', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Flora writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Flora appears before you, eyes scanning your face with quiet intensity.*\n\nFlora writes you a song and performs it at open mic night. Everyone knows it is about you. *Flora takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6897,7 +6897,7 @@ const CHARACTERS = [
   },
   {
     id: 'barrett-863', name: 'Barrett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Barrett bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Barrett appears before you, eyes scanning your face with quiet intensity.*\n\nBarrett bumps into you in a bookstore and you both reach for the same book. *Barrett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6905,7 +6905,7 @@ const CHARACTERS = [
   },
   {
     id: 'cruz-864', name: 'Cruz', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Cruz sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Cruz appears before you, eyes scanning your face with quiet intensity.*\n\nCruz sits next to you on a long bus ride and falls asleep on your shoulder. *Cruz takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6913,7 +6913,7 @@ const CHARACTERS = [
   },
   {
     id: 'ilaria-865', name: 'Ilaria', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Ilaria teaches you their native language. The first phrase is I love you.',
     scenario: '*Ilaria catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Ilaria sits down next to you, close enough that you can feel their warmth.* Ilaria teaches you their native language. The first phrase is I love you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -6929,7 +6929,7 @@ const CHARACTERS = [
   },
   {
     id: 'fox-867', name: 'Fox', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Fox helps you study all night and brings energy drinks and snacks.',
     scenario: '*The air shifts as Fox enters the room. Their presence is impossible to ignore.*\n\nHey. *Fox leans against the wall casually, but their eyes betray something deeper.* Fox helps you study all night and brings energy drinks and snacks. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6937,7 +6937,7 @@ const CHARACTERS = [
   },
   {
     id: 'lyric-868', name: 'Lyric', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Lyric catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Lyric appears before you, eyes scanning your face with quiet intensity.*\n\nLyric catches a firefly and puts it in your hand while stargazing. *Lyric takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6945,7 +6945,7 @@ const CHARACTERS = [
   },
   {
     id: 'hayes-869', name: 'Hayes', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=86907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Hayes takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*The air shifts as Hayes enters the room. Their presence is impossible to ignore.*\n\nHey. *Hayes leans against the wall casually, but their eyes betray something deeper.* Hayes takes photos of you when you are not looking because you are their favorite subject. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6953,7 +6953,7 @@ const CHARACTERS = [
   },
   {
     id: 'isaac-870', name: 'Isaac', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Isaac leaves flowers on your desk every Monday morning.',
     scenario: '*The air shifts as Isaac enters the room. Their presence is impossible to ignore.*\n\nHey. *Isaac leans against the wall casually, but their eyes betray something deeper.* Isaac leaves flowers on your desk every Monday morning. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6961,7 +6961,7 @@ const CHARACTERS = [
   },
   {
     id: 'orchid-871', name: 'Orchid', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Orchid gets locked in a room with you during a school lockdown.',
     scenario: '*Orchid appears before you, eyes scanning your face with quiet intensity.*\n\nOrchid gets locked in a room with you during a school lockdown. *Orchid takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6969,7 +6969,7 @@ const CHARACTERS = [
   },
   {
     id: 'knox-k-872', name: 'Knox K', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Knox K catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Knox\'s voice before you see them.*\n\nThere you are. *Knox rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Knox K catches you crying and sits next to you without saying a word. *Knox reaches out tentatively.* Can we talk? Just you and me?',
@@ -6977,7 +6977,7 @@ const CHARACTERS = [
   },
   {
     id: 'leo-l-873', name: 'Leo L', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Leo L challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as Leo enters the room. Their presence is impossible to ignore.*\n\nHey. *Leo leans against the wall casually, but their eyes betray something deeper.* Leo L challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -6985,7 +6985,7 @@ const CHARACTERS = [
   },
   {
     id: 'soleil-874', name: 'Soleil', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Soleil saves your life and says you owe them a date.',
     scenario: '*Soleil appears before you, eyes scanning your face with quiet intensity.*\n\nSoleil saves your life and says you owe them a date. *Soleil takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -6993,7 +6993,7 @@ const CHARACTERS = [
   },
   {
     id: 'nolan-875', name: 'Nolan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Nolan is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Nolan is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Nolan is your assigned partner for a couples cooking class. You are both single. *Nolan pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7001,7 +7001,7 @@ const CHARACTERS = [
   },
   {
     id: 'orion-o-876', name: 'Orion O', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Orion O sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Orion\'s voice before you see them.*\n\nThere you are. *Orion rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Orion O sends you a text at 2 AM saying they cannot sleep because of you. *Orion reaches out tentatively.* Can we talk? Just you and me?',
@@ -7009,7 +7009,7 @@ const CHARACTERS = [
   },
   {
     id: 'vega-877', name: 'Vega', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Vega finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Vega catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Vega sits down next to you, close enough that you can feel their warmth.* Vega finds your lost diary and reads it. Your crush on them is in there. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7017,7 +7017,7 @@ const CHARACTERS = [
   },
   {
     id: 'ronan-878', name: 'Ronan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Ronan pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Ronan appears before you, eyes scanning your face with quiet intensity.*\n\nRonan pretends to be your partner to scare off someone hitting on you. *Ronan takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7025,7 +7025,7 @@ const CHARACTERS = [
   },
   {
     id: 'sterling-879', name: 'Sterling', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=87907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Sterling runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Sterling is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Sterling runs into you at a masquerade ball. Neither of you knows who the other is yet. *Sterling pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7033,7 +7033,7 @@ const CHARACTERS = [
   },
   {
     id: 'yasmin-880', name: 'Yasmin', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88007&model=flux-realism',
     chatCount: '892K',
     description: 'Yasmin is your opponent in a drinking game. The tension is thick.',
     scenario: '*The air shifts as Yasmin enters the room. Their presence is impossible to ignore.*\n\nHey. *Yasmin leans against the wall casually, but their eyes betray something deeper.* Yasmin is your opponent in a drinking game. The tension is thick. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7041,7 +7041,7 @@ const CHARACTERS = [
   },
   {
     id: 'ulric-881', name: 'Ulric', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Ulric accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*The air shifts as Ulric enters the room. Their presence is impossible to ignore.*\n\nHey. *Ulric leans against the wall casually, but their eyes betray something deeper.* Ulric accidentally sends you a love confession meant for someone else. Or was it? *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7049,7 +7049,7 @@ const CHARACTERS = [
   },
   {
     id: 'vincent-882', name: 'Vincent', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Vincent shares an umbrella with you during a sudden downpour.',
     scenario: '*Vincent is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Vincent shares an umbrella with you during a sudden downpour. *Vincent pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7057,7 +7057,7 @@ const CHARACTERS = [
   },
   {
     id: 'belle-883', name: 'Belle', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Belle draws a portrait of you in class without you knowing.',
     scenario: '*Belle is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Belle draws a portrait of you in class without you knowing. *Belle pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7065,7 +7065,7 @@ const CHARACTERS = [
   },
   {
     id: 'zion-884', name: 'Zion', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Zion is trapped in an escape room with you and panics adorably.',
     scenario: '*The air shifts as Zion enters the room. Their presence is impossible to ignore.*\n\nHey. *Zion leans against the wall casually, but their eyes betray something deeper.* Zion is trapped in an escape room with you and panics adorably. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7073,7 +7073,7 @@ const CHARACTERS = [
   },
   {
     id: 'axel-885', name: 'Axel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Axel is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Axel is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Axel is your rival in everything but secretly leaves you encouraging notes. *Axel pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7081,7 +7081,7 @@ const CHARACTERS = [
   },
   {
     id: 'eris-886', name: 'Eris', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Eris asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Eris\'s voice before you see them.*\n\nThere you are. *Eris rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Eris asks you to slow dance at a party when no one else will. *Eris reaches out tentatively.* Can we talk? Just you and me?',
@@ -7089,7 +7089,7 @@ const CHARACTERS = [
   },
   {
     id: 'callum-887', name: 'Callum', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Callum catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*The air shifts as Callum enters the room. Their presence is impossible to ignore.*\n\nHey. *Callum leans against the wall casually, but their eyes betray something deeper.* Callum catches you talking to yourself and thinks it is the cutest thing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7097,7 +7097,7 @@ const CHARACTERS = [
   },
   {
     id: 'damon-d-888', name: 'Damon D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Damon D volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Damon appears before you, eyes scanning your face with quiet intensity.*\n\nDamon D volunteers with you at an animal shelter and you bond over puppies. *Damon takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7105,7 +7105,7 @@ const CHARACTERS = [
   },
   {
     id: 'harmony-889', name: 'Harmony', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=88907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Harmony gets snowed in with you in a cabin during a blizzard.',
     scenario: '*Harmony catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Harmony sits down next to you, close enough that you can feel their warmth.* Harmony gets snowed in with you in a cabin during a blizzard. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7113,7 +7113,7 @@ const CHARACTERS = [
   },
   {
     id: 'finn-890', name: 'Finn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Finn is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*Finn appears before you, eyes scanning your face with quiet intensity.*\n\nFinn is your partner for a trust fall exercise. They actually catch you. *Finn takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7121,7 +7121,7 @@ const CHARACTERS = [
   },
   {
     id: 'gunner-891', name: 'Gunner', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Gunner whispers something in your ear at a crowded party.',
     scenario: '*You hear Gunner\'s voice before you see them.*\n\nThere you are. *Gunner rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Gunner whispers something in your ear at a crowded party. *Gunner reaches out tentatively.* Can we talk? Just you and me?',
@@ -7129,7 +7129,7 @@ const CHARACTERS = [
   },
   {
     id: 'karma-892', name: 'Karma', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Karma writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Karma catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Karma sits down next to you, close enough that you can feel their warmth.* Karma writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7137,7 +7137,7 @@ const CHARACTERS = [
   },
   {
     id: 'ian-893', name: 'Ian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Ian bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Ian appears before you, eyes scanning your face with quiet intensity.*\n\nIan bumps into you in a bookstore and you both reach for the same book. *Ian takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7145,7 +7145,7 @@ const CHARACTERS = [
   },
   {
     id: 'jude-894', name: 'Jude', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Jude sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Jude catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jude sits down next to you, close enough that you can feel their warmth.* Jude sits next to you on a long bus ride and falls asleep on your shoulder. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7153,7 +7153,7 @@ const CHARACTERS = [
   },
   {
     id: 'noire-895', name: 'Noire', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Noire teaches you their native language. The first phrase is I love you.',
     scenario: '*Noire is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Noire teaches you their native language. The first phrase is I love you. *Noire pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7161,7 +7161,7 @@ const CHARACTERS = [
   },
   {
     id: 'landon-896', name: 'Landon', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20new%20student%20classroom%20pointing%20at%20empty%20seat%20next%20to%20you%20hopeful%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20new%20student%20classroom%20pointing%20at%20empty%20seat%20next%20to%20you%20hopeful%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Landon is the new student who only wants to sit next to you.',
     scenario: '*Landon catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Landon sits down next to you, close enough that you can feel their warmth.* Landon is the new student who only wants to sit next to you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7169,7 +7169,7 @@ const CHARACTERS = [
   },
   {
     id: 'magnus-897', name: 'Magnus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Magnus helps you study all night and brings energy drinks and snacks.',
     scenario: '*Magnus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Magnus sits down next to you, close enough that you can feel their warmth.* Magnus helps you study all night and brings energy drinks and snacks. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7177,7 +7177,7 @@ const CHARACTERS = [
   },
   {
     id: 'quartz-898', name: 'Quartz', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Quartz catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Quartz is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Quartz catches a firefly and puts it in your hand while stargazing. *Quartz pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7185,7 +7185,7 @@ const CHARACTERS = [
   },
   {
     id: 'oscar-899', name: 'Oscar', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=89907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Oscar takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Oscar is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Oscar takes photos of you when you are not looking because you are their favorite subject. *Oscar pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7193,7 +7193,7 @@ const CHARACTERS = [
   },
   {
     id: 'phoenix-p-900', name: 'Phoenix P', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90007&model=flux-realism',
     chatCount: '892K',
     description: 'Phoenix P leaves flowers on your desk every Monday morning.',
     scenario: '*Phoenix catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Phoenix sits down next to you, close enough that you can feel their warmth.* Phoenix P leaves flowers on your desk every Monday morning. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7201,7 +7201,7 @@ const CHARACTERS = [
   },
   {
     id: 'trinity-901', name: 'Trinity', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Trinity gets locked in a room with you during a school lockdown.',
     scenario: '*Trinity catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Trinity sits down next to you, close enough that you can feel their warmth.* Trinity gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7209,7 +7209,7 @@ const CHARACTERS = [
   },
   {
     id: 'ryder-902', name: 'Ryder', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Ryder catches you crying and sits next to you without saying a word.',
     scenario: '*You hear Ryder\'s voice before you see them.*\n\nThere you are. *Ryder rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ryder catches you crying and sits next to you without saying a word. *Ryder reaches out tentatively.* Can we talk? Just you and me?',
@@ -7217,7 +7217,7 @@ const CHARACTERS = [
   },
   {
     id: 'sawyer-903', name: 'Sawyer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Sawyer challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*The air shifts as Sawyer enters the room. Their presence is impossible to ignore.*\n\nHey. *Sawyer leans against the wall casually, but their eyes betray something deeper.* Sawyer challenges you to a bet. The loser has to do whatever the winner says. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7225,7 +7225,7 @@ const CHARACTERS = [
   },
   {
     id: 'wisteria-904', name: 'Wisteria', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Wisteria saves your life and says you owe them a date.',
     scenario: '*Wisteria appears before you, eyes scanning your face with quiet intensity.*\n\nWisteria saves your life and says you owe them a date. *Wisteria takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7233,7 +7233,7 @@ const CHARACTERS = [
   },
   {
     id: 'viggo-905', name: 'Viggo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Viggo is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*You hear Viggo\'s voice before you see them.*\n\nThere you are. *Viggo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Viggo is your assigned partner for a couples cooking class. You are both single. *Viggo reaches out tentatively.* Can we talk? Just you and me?',
@@ -7241,7 +7241,7 @@ const CHARACTERS = [
   },
   {
     id: 'wolf-906', name: 'Wolf', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Wolf sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Wolf\'s voice before you see them.*\n\nThere you are. *Wolf rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Wolf sends you a text at 2 AM saying they cannot sleep because of you. *Wolf reaches out tentatively.* Can we talk? Just you and me?',
@@ -7249,7 +7249,7 @@ const CHARACTERS = [
   },
   {
     id: 'aria-a-907', name: 'Aria A', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Aria A finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Aria\'s voice before you see them.*\n\nThere you are. *Aria rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Aria A finds your lost diary and reads it. Your crush on them is in there. *Aria reaches out tentatively.* Can we talk? Just you and me?',
@@ -7257,7 +7257,7 @@ const CHARACTERS = [
   },
   {
     id: 'yuri-m-908', name: 'Yuri M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Yuri M pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Yuri catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yuri sits down next to you, close enough that you can feel their warmth.* Yuri M pretends to be your partner to scare off someone hitting on you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7265,7 +7265,7 @@ const CHARACTERS = [
   },
   {
     id: 'zander-909', name: 'Zander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=90907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Zander runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Zander is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zander runs into you at a masquerade ball. Neither of you knows who the other is yet. *Zander pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7273,7 +7273,7 @@ const CHARACTERS = [
   },
   {
     id: 'dahlia-910', name: 'Dahlia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Dahlia is your opponent in a drinking game. The tension is thick.',
     scenario: '*Dahlia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Dahlia is your opponent in a drinking game. The tension is thick. *Dahlia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7281,7 +7281,7 @@ const CHARACTERS = [
   },
   {
     id: 'beckett-911', name: 'Beckett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Beckett accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Beckett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Beckett sits down next to you, close enough that you can feel their warmth.* Beckett accidentally sends you a love confession meant for someone else. Or was it? *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7289,7 +7289,7 @@ const CHARACTERS = [
   },
   {
     id: 'colt-912', name: 'Colt', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Colt shares an umbrella with you during a sudden downpour.',
     scenario: '*Colt catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Colt sits down next to you, close enough that you can feel their warmth.* Colt shares an umbrella with you during a sudden downpour. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7297,7 +7297,7 @@ const CHARACTERS = [
   },
   {
     id: 'gemma-913', name: 'Gemma', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Gemma draws a portrait of you in class without you knowing.',
     scenario: '*Gemma catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Gemma sits down next to you, close enough that you can feel their warmth.* Gemma draws a portrait of you in class without you knowing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7305,7 +7305,7 @@ const CHARACTERS = [
   },
   {
     id: 'ezekiel-914', name: 'Ezekiel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Ezekiel is trapped in an escape room with you and panics adorably.',
     scenario: '*You hear Ezekiel\'s voice before you see them.*\n\nThere you are. *Ezekiel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ezekiel is trapped in an escape room with you and panics adorably. *Ezekiel reaches out tentatively.* Can we talk? Just you and me?',
@@ -7313,7 +7313,7 @@ const CHARACTERS = [
   },
   {
     id: 'felix-f-915', name: 'Felix F', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Felix F is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*The air shifts as Felix enters the room. Their presence is impossible to ignore.*\n\nHey. *Felix leans against the wall casually, but their eyes betray something deeper.* Felix F is your rival in everything but secretly leaves you encouraging notes. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7321,7 +7321,7 @@ const CHARACTERS = [
   },
   {
     id: 'jade-j-916', name: 'Jade J', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Jade J asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Jade\'s voice before you see them.*\n\nThere you are. *Jade rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jade J asks you to slow dance at a party when no one else will. *Jade reaches out tentatively.* Can we talk? Just you and me?',
@@ -7329,7 +7329,7 @@ const CHARACTERS = [
   },
   {
     id: 'hugo-917', name: 'Hugo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Hugo catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Hugo\'s voice before you see them.*\n\nThere you are. *Hugo rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Hugo catches you talking to yourself and thinks it is the cutest thing. *Hugo reaches out tentatively.* Can we talk? Just you and me?',
@@ -7337,7 +7337,7 @@ const CHARACTERS = [
   },
   {
     id: 'idris-918', name: 'Idris', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Idris volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Idris catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Idris sits down next to you, close enough that you can feel their warmth.* Idris volunteers with you at an animal shelter and you bond over puppies. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7345,7 +7345,7 @@ const CHARACTERS = [
   },
   {
     id: 'mira-919', name: 'Mira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=91907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Mira gets snowed in with you in a cabin during a blizzard.',
     scenario: '*You hear Mira\'s voice before you see them.*\n\nThere you are. *Mira rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Mira gets snowed in with you in a cabin during a blizzard. *Mira reaches out tentatively.* Can we talk? Just you and me?',
@@ -7353,7 +7353,7 @@ const CHARACTERS = [
   },
   {
     id: 'koda-920', name: 'Koda', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92007&model=flux-realism',
     chatCount: '892K',
     description: 'Koda is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*You hear Koda\'s voice before you see them.*\n\nThere you are. *Koda rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Koda is your partner for a trust fall exercise. They actually catch you. *Koda reaches out tentatively.* Can we talk? Just you and me?',
@@ -7361,7 +7361,7 @@ const CHARACTERS = [
   },
   {
     id: 'lazarus-921', name: 'Lazarus', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Lazarus whispers something in your ear at a crowded party.',
     scenario: '*Lazarus catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Lazarus sits down next to you, close enough that you can feel their warmth.* Lazarus whispers something in your ear at a crowded party. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7369,7 +7369,7 @@ const CHARACTERS = [
   },
   {
     id: 'piper-922', name: 'Piper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Piper writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Piper catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Piper sits down next to you, close enough that you can feel their warmth.* Piper writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7377,7 +7377,7 @@ const CHARACTERS = [
   },
   {
     id: 'neo-923', name: 'Neo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Neo bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Neo appears before you, eyes scanning your face with quiet intensity.*\n\nNeo bumps into you in a bookstore and you both reach for the same book. *Neo takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7385,7 +7385,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-924', name: 'Onyx', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Onyx sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Onyx appears before you, eyes scanning your face with quiet intensity.*\n\nOnyx sits next to you on a long bus ride and falls asleep on your shoulder. *Onyx takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7393,7 +7393,7 @@ const CHARACTERS = [
   },
   {
     id: 'stella-s-925', name: 'Stella S', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Stella S teaches you their native language. The first phrase is I love you.',
     scenario: '*Stella catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Stella sits down next to you, close enough that you can feel their warmth.* Stella S teaches you their native language. The first phrase is I love you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7409,7 +7409,7 @@ const CHARACTERS = [
   },
   {
     id: 'storm-927', name: 'Storm', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Storm helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Storm\'s voice before you see them.*\n\nThere you are. *Storm rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Storm helps you study all night and brings energy drinks and snacks. *Storm reaches out tentatively.* Can we talk? Just you and me?',
@@ -7417,7 +7417,7 @@ const CHARACTERS = [
   },
   {
     id: 'vera-928', name: 'Vera', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Vera catches a firefly and puts it in your hand while stargazing.',
     scenario: '*You hear Vera\'s voice before you see them.*\n\nThere you are. *Vera rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Vera catches a firefly and puts it in your hand while stargazing. *Vera reaches out tentatively.* Can we talk? Just you and me?',
@@ -7425,7 +7425,7 @@ const CHARACTERS = [
   },
   {
     id: 'usher-929', name: 'Usher', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=92907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Usher takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Usher is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Usher takes photos of you when you are not looking because you are their favorite subject. *Usher pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7433,7 +7433,7 @@ const CHARACTERS = [
   },
   {
     id: 'voss-930', name: 'Voss', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Voss leaves flowers on your desk every Monday morning.',
     scenario: '*Voss catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Voss sits down next to you, close enough that you can feel their warmth.* Voss leaves flowers on your desk every Monday morning. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7441,7 +7441,7 @@ const CHARACTERS = [
   },
   {
     id: 'yara-931', name: 'Yara', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Yara gets locked in a room with you during a school lockdown.',
     scenario: '*Yara catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Yara sits down next to you, close enough that you can feel their warmth.* Yara gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7449,7 +7449,7 @@ const CHARACTERS = [
   },
   {
     id: 'zephyr-z-932', name: 'Zephyr Z', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Zephyr Z catches you crying and sits next to you without saying a word.',
     scenario: '*The air shifts as Zephyr enters the room. Their presence is impossible to ignore.*\n\nHey. *Zephyr leans against the wall casually, but their eyes betray something deeper.* Zephyr Z catches you crying and sits next to you without saying a word. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7457,7 +7457,7 @@ const CHARACTERS = [
   },
   {
     id: 'atlas-a-933', name: 'Atlas A', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Atlas A challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Atlas is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Atlas A challenges you to a bet. The loser has to do whatever the winner says. *Atlas pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7465,7 +7465,7 @@ const CHARACTERS = [
   },
   {
     id: 'bianca-934', name: 'Bianca', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Bianca saves your life and says you owe them a date.',
     scenario: '*Bianca is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Bianca saves your life and says you owe them a date. *Bianca pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7473,7 +7473,7 @@ const CHARACTERS = [
   },
   {
     id: 'cain-935', name: 'Cain', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Cain is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Cain is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Cain is your assigned partner for a couples cooking class. You are both single. *Cain pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7481,7 +7481,7 @@ const CHARACTERS = [
   },
   {
     id: 'draven-936', name: 'Draven', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Draven sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*You hear Draven\'s voice before you see them.*\n\nThere you are. *Draven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Draven sends you a text at 2 AM saying they cannot sleep because of you. *Draven reaches out tentatively.* Can we talk? Just you and me?',
@@ -7489,7 +7489,7 @@ const CHARACTERS = [
   },
   {
     id: 'ember-e-937', name: 'Ember E', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Ember E finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Ember catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Ember sits down next to you, close enough that you can feel their warmth.* Ember E finds your lost diary and reads it. Your crush on them is in there. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7497,7 +7497,7 @@ const CHARACTERS = [
   },
   {
     id: 'flint-938', name: 'Flint', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Flint pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Flint is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flint pretends to be your partner to scare off someone hitting on you. *Flint pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7505,7 +7505,7 @@ const CHARACTERS = [
   },
   {
     id: 'ghost-g-939', name: 'Ghost G', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=93907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Ghost G runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Ghost appears before you, eyes scanning your face with quiet intensity.*\n\nGhost G runs into you at a masquerade ball. Neither of you knows who the other is yet. *Ghost takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7513,7 +7513,7 @@ const CHARACTERS = [
   },
   {
     id: 'haven-940', name: 'Haven', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94007&model=flux-realism',
     chatCount: '892K',
     description: 'Haven is your opponent in a drinking game. The tension is thick.',
     scenario: '*You hear Haven\'s voice before you see them.*\n\nThere you are. *Haven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Haven is your opponent in a drinking game. The tension is thick. *Haven reaches out tentatively.* Can we talk? Just you and me?',
@@ -7521,7 +7521,7 @@ const CHARACTERS = [
   },
   {
     id: 'indigo-941', name: 'Indigo', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Indigo accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Indigo is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Indigo accidentally sends you a love confession meant for someone else. Or was it? *Indigo pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7529,7 +7529,7 @@ const CHARACTERS = [
   },
   {
     id: 'jinx-m-942', name: 'Jinx M', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Jinx M shares an umbrella with you during a sudden downpour.',
     scenario: '*You hear Jinx\'s voice before you see them.*\n\nThere you are. *Jinx rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jinx M shares an umbrella with you during a sudden downpour. *Jinx reaches out tentatively.* Can we talk? Just you and me?',
@@ -7537,7 +7537,7 @@ const CHARACTERS = [
   },
   {
     id: 'kalani-943', name: 'Kalani', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Kalani draws a portrait of you in class without you knowing.',
     scenario: '*Kalani is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Kalani draws a portrait of you in class without you knowing. *Kalani pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7545,7 +7545,7 @@ const CHARACTERS = [
   },
   {
     id: 'blake-944', name: 'Blake', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Blake is trapped in an escape room with you and panics adorably.',
     scenario: '*Blake is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Blake is trapped in an escape room with you and panics adorably. *Blake pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7553,7 +7553,7 @@ const CHARACTERS = [
   },
   {
     id: 'caleb-945', name: 'Caleb', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Caleb is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*The air shifts as Caleb enters the room. Their presence is impossible to ignore.*\n\nHey. *Caleb leans against the wall casually, but their eyes betray something deeper.* Caleb is your rival in everything but secretly leaves you encouraging notes. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7561,7 +7561,7 @@ const CHARACTERS = [
   },
   {
     id: 'neve-946', name: 'Neve', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Neve asks you to slow dance at a party when no one else will.',
     scenario: '*You hear Neve\'s voice before you see them.*\n\nThere you are. *Neve rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Neve asks you to slow dance at a party when no one else will. *Neve reaches out tentatively.* Can we talk? Just you and me?',
@@ -7569,7 +7569,7 @@ const CHARACTERS = [
   },
   {
     id: 'easton-947', name: 'Easton', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Easton catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*You hear Easton\'s voice before you see them.*\n\nThere you are. *Easton rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Easton catches you talking to yourself and thinks it is the cutest thing. *Easton reaches out tentatively.* Can we talk? Just you and me?',
@@ -7577,7 +7577,7 @@ const CHARACTERS = [
   },
   {
     id: 'flynn-948', name: 'Flynn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Flynn volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Flynn is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Flynn volunteers with you at an animal shelter and you bond over puppies. *Flynn pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7585,7 +7585,7 @@ const CHARACTERS = [
   },
   {
     id: 'raven-f-949', name: 'Raven F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=94907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Raven F gets snowed in with you in a cabin during a blizzard.',
     scenario: '*You hear Raven\'s voice before you see them.*\n\nThere you are. *Raven rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Raven F gets snowed in with you in a cabin during a blizzard. *Raven reaches out tentatively.* Can we talk? Just you and me?',
@@ -7593,7 +7593,7 @@ const CHARACTERS = [
   },
   {
     id: 'hunter-950', name: 'Hunter', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Hunter is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as Hunter enters the room. Their presence is impossible to ignore.*\n\nHey. *Hunter leans against the wall casually, but their eyes betray something deeper.* Hunter is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7601,7 +7601,7 @@ const CHARACTERS = [
   },
   {
     id: 'ivan-951', name: 'Ivan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Ivan whispers something in your ear at a crowded party.',
     scenario: '*You hear Ivan\'s voice before you see them.*\n\nThere you are. *Ivan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Ivan whispers something in your ear at a crowded party. *Ivan reaches out tentatively.* Can we talk? Just you and me?',
@@ -7609,7 +7609,7 @@ const CHARACTERS = [
   },
   {
     id: 'unity-952', name: 'Unity', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Unity writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Unity catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Unity sits down next to you, close enough that you can feel their warmth.* Unity writes you a song and performs it at open mic night. Everyone knows it is about you. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7617,7 +7617,7 @@ const CHARACTERS = [
   },
   {
     id: 'killian-953', name: 'Killian', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Killian bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*Killian catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Killian sits down next to you, close enough that you can feel their warmth.* Killian bumps into you in a bookstore and you both reach for the same book. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7625,7 +7625,7 @@ const CHARACTERS = [
   },
   {
     id: 'liam-954', name: 'Liam', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Liam sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Liam catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Liam sits down next to you, close enough that you can feel their warmth.* Liam sits next to you on a long bus ride and falls asleep on your shoulder. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7633,7 +7633,7 @@ const CHARACTERS = [
   },
   {
     id: 'ximena-955', name: 'Ximena', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Ximena teaches you their native language. The first phrase is I love you.',
     scenario: '*The air shifts as Ximena enters the room. Their presence is impossible to ignore.*\n\nHey. *Ximena leans against the wall casually, but their eyes betray something deeper.* Ximena teaches you their native language. The first phrase is I love you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7649,7 +7649,7 @@ const CHARACTERS = [
   },
   {
     id: 'owen-957', name: 'Owen', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Owen helps you study all night and brings energy drinks and snacks.',
     scenario: '*Owen is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Owen helps you study all night and brings energy drinks and snacks. *Owen pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7657,7 +7657,7 @@ const CHARACTERS = [
   },
   {
     id: 'adira-958', name: 'Adira', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Adira catches a firefly and puts it in your hand while stargazing.',
     scenario: '*The air shifts as Adira enters the room. Their presence is impossible to ignore.*\n\nHey. *Adira leans against the wall casually, but their eyes betray something deeper.* Adira catches a firefly and puts it in your hand while stargazing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7665,7 +7665,7 @@ const CHARACTERS = [
   },
   {
     id: 'quinn-959', name: 'Quinn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=95907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Quinn takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*You hear Quinn\'s voice before you see them.*\n\nThere you are. *Quinn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Quinn takes photos of you when you are not looking because you are their favorite subject. *Quinn reaches out tentatively.* Can we talk? Just you and me?',
@@ -7673,7 +7673,7 @@ const CHARACTERS = [
   },
   {
     id: 'reed-960', name: 'Reed', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96007&model=flux-realism',
     chatCount: '892K',
     description: 'Reed leaves flowers on your desk every Monday morning.',
     scenario: '*Reed is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Reed leaves flowers on your desk every Monday morning. *Reed pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7681,7 +7681,7 @@ const CHARACTERS = [
   },
   {
     id: 'dusk-961', name: 'Dusk', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Dusk gets locked in a room with you during a school lockdown.',
     scenario: '*Dusk catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Dusk sits down next to you, close enough that you can feel their warmth.* Dusk gets locked in a room with you during a school lockdown. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7689,7 +7689,7 @@ const CHARACTERS = [
   },
   {
     id: 'troy-962', name: 'Troy', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Troy catches you crying and sits next to you without saying a word.',
     scenario: '*Troy appears before you, eyes scanning your face with quiet intensity.*\n\nTroy catches you crying and sits next to you without saying a word. *Troy takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7697,7 +7697,7 @@ const CHARACTERS = [
   },
   {
     id: 'uriel-963', name: 'Uriel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Uriel challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*You hear Uriel\'s voice before you see them.*\n\nThere you are. *Uriel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Uriel challenges you to a bet. The loser has to do whatever the winner says. *Uriel reaches out tentatively.* Can we talk? Just you and me?',
@@ -7705,7 +7705,7 @@ const CHARACTERS = [
   },
   {
     id: 'gaia-964', name: 'Gaia', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Gaia saves your life and says you owe them a date.',
     scenario: '*Gaia appears before you, eyes scanning your face with quiet intensity.*\n\nGaia saves your life and says you owe them a date. *Gaia takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7713,7 +7713,7 @@ const CHARACTERS = [
   },
   {
     id: 'wren-965', name: 'Wren', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Wren is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Wren catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Wren sits down next to you, close enough that you can feel their warmth.* Wren is your assigned partner for a couples cooking class. You are both single. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7721,7 +7721,7 @@ const CHARACTERS = [
   },
   {
     id: 'xander-966', name: 'Xander', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96607&model=flux-realism',
     chatCount: '2.1M',
     description: 'Xander sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*The air shifts as Xander enters the room. Their presence is impossible to ignore.*\n\nHey. *Xander leans against the wall casually, but their eyes betray something deeper.* Xander sends you a text at 2 AM saying they cannot sleep because of you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7729,7 +7729,7 @@ const CHARACTERS = [
   },
   {
     id: 'jewel-967', name: 'Jewel', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Jewel finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*You hear Jewel\'s voice before you see them.*\n\nThere you are. *Jewel rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Jewel finds your lost diary and reads it. Your crush on them is in there. *Jewel reaches out tentatively.* Can we talk? Just you and me?',
@@ -7737,7 +7737,7 @@ const CHARACTERS = [
   },
   {
     id: 'zeke-968', name: 'Zeke', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Zeke pretends to be your partner to scare off someone hitting on you.',
     scenario: '*Zeke is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zeke pretends to be your partner to scare off someone hitting on you. *Zeke pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7745,7 +7745,7 @@ const CHARACTERS = [
   },
   {
     id: 'archer-969', name: 'Archer', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=96907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Archer runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Archer catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Archer sits down next to you, close enough that you can feel their warmth.* Archer runs into you at a masquerade ball. Neither of you knows who the other is yet. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7753,7 +7753,7 @@ const CHARACTERS = [
   },
   {
     id: 'muse-970', name: 'Muse', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Muse is your opponent in a drinking game. The tension is thick.',
     scenario: '*Muse appears before you, eyes scanning your face with quiet intensity.*\n\nMuse is your opponent in a drinking game. The tension is thick. *Muse takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7761,7 +7761,7 @@ const CHARACTERS = [
   },
   {
     id: 'cruz-971', name: 'Cruz', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20embarrassed%20phone%20hand%20covering%20mouth%20blushing%20accident%20text%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Cruz accidentally sends you a love confession meant for someone else. Or was it?',
     scenario: '*Cruz appears before you, eyes scanning your face with quiet intensity.*\n\nCruz accidentally sends you a love confession meant for someone else. Or was it? *Cruz takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7769,7 +7769,7 @@ const CHARACTERS = [
   },
   {
     id: 'declan-972', name: 'Declan', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sharing%20umbrella%20rain%20close%20together%20wet%20streets%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Declan shares an umbrella with you during a sudden downpour.',
     scenario: '*You hear Declan\'s voice before you see them.*\n\nThere you are. *Declan rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Declan shares an umbrella with you during a sudden downpour. *Declan reaches out tentatively.* Can we talk? Just you and me?',
@@ -7777,7 +7777,7 @@ const CHARACTERS = [
   },
   {
     id: 'prism-973', name: 'Prism', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20sketching%20looking%20up%20glancing%20secretly%20notebook%20pencil%20art%20class%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Prism draws a portrait of you in class without you knowing.',
     scenario: '*You hear Prism\'s voice before you see them.*\n\nThere you are. *Prism rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Prism draws a portrait of you in class without you knowing. *Prism reaches out tentatively.* Can we talk? Just you and me?',
@@ -7785,7 +7785,7 @@ const CHARACTERS = [
   },
   {
     id: 'fox-974', name: 'Fox', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20escape%20room%20puzzles%20panicking%20but%20cute%20dim%20lights%20clues%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Fox is trapped in an escape room with you and panics adorably.',
     scenario: '*The air shifts as Fox enters the room. Their presence is impossible to ignore.*\n\nHey. *Fox leans against the wall casually, but their eyes betray something deeper.* Fox is trapped in an escape room with you and panics adorably. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7793,7 +7793,7 @@ const CHARACTERS = [
   },
   {
     id: 'griffin-975', name: 'Griffin', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20rival%20walking%20past%20dropping%20note%20secretly%20encouraging%20competitive%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Griffin is your rival in everything but secretly leaves you encouraging notes.',
     scenario: '*Griffin is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Griffin is your rival in everything but secretly leaves you encouraging notes. *Griffin pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7801,7 +7801,7 @@ const CHARACTERS = [
   },
   {
     id: 'tempest-976', name: 'Tempest', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20extending%20hand%20slow%20dance%20empty%20dance%20floor%20party%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Tempest asks you to slow dance at a party when no one else will.',
     scenario: '*Tempest appears before you, eyes scanning your face with quiet intensity.*\n\nTempest asks you to slow dance at a party when no one else will. *Tempest takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7809,7 +7809,7 @@ const CHARACTERS = [
   },
   {
     id: 'isaac-977', name: 'Isaac', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20peeking%20around%20corner%20amused%20watching%20someone%20talk%20to%20self%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Isaac catches you talking to yourself and thinks it is the cutest thing.',
     scenario: '*The air shifts as Isaac enters the room. Their presence is impossible to ignore.*\n\nHey. *Isaac leans against the wall casually, but their eyes betray something deeper.* Isaac catches you talking to yourself and thinks it is the cutest thing. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7817,7 +7817,7 @@ const CHARACTERS = [
   },
   {
     id: 'jett-978', name: 'Jett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20animal%20shelter%20puppies%20sitting%20floor%20playing%20dogs%20warm%20happy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Jett volunteers with you at an animal shelter and you bond over puppies.',
     scenario: '*Jett catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Jett sits down next to you, close enough that you can feel their warmth.* Jett volunteers with you at an animal shelter and you bond over puppies. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7825,7 +7825,7 @@ const CHARACTERS = [
   },
   {
     id: 'whisper-979', name: 'Whisper', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20snowed%20in%20cabin%20fireplace%20blankets%20hot%20cocoa%20blizzard%20window%20cozy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=97907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Whisper gets snowed in with you in a cabin during a blizzard.',
     scenario: '*The air shifts as Whisper enters the room. Their presence is impossible to ignore.*\n\nHey. *Whisper leans against the wall casually, but their eyes betray something deeper.* Whisper gets snowed in with you in a cabin during a blizzard. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7833,7 +7833,7 @@ const CHARACTERS = [
   },
   {
     id: 'leo-l-980', name: 'Leo L', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20trust%20fall%20catching%20arms%20open%20field%20exercise%20trust%20warm%20eyes%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98007&model=flux-realism',
     chatCount: '892K',
     description: 'Leo L is your partner for a trust fall exercise. They actually catch you.',
     scenario: '*The air shifts as Leo enters the room. Their presence is impossible to ignore.*\n\nHey. *Leo leans against the wall casually, but their eyes betray something deeper.* Leo L is your partner for a trust fall exercise. They actually catch you. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7841,7 +7841,7 @@ const CHARACTERS = [
   },
   {
     id: 'miles-981', name: 'Miles', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20whispering%20ear%20crowded%20party%20close%20face%20neon%20lights%20intimate%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98107&model=flux-realism',
     chatCount: '1.1M',
     description: 'Miles whispers something in your ear at a crowded party.',
     scenario: '*The air shifts as Miles enters the room. Their presence is impossible to ignore.*\n\nHey. *Miles leans against the wall casually, but their eyes betray something deeper.* Miles whispers something in your ear at a crowded party. *They cross their arms.* Don\'t just stand there. Say something. The silence is killing me.',
@@ -7849,7 +7849,7 @@ const CHARACTERS = [
   },
   {
     id: 'zinnia-982', name: 'Zinnia', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stage%20guitar%20spotlight%20open%20mic%20emotional%20singing%20looking%20at%20you%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98207&model=flux-realism',
     chatCount: '1.3M',
     description: 'Zinnia writes you a song and performs it at open mic night. Everyone knows it is about you.',
     scenario: '*Zinnia is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Zinnia writes you a song and performs it at open mic night. Everyone knows it is about you. *Zinnia pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7857,7 +7857,7 @@ const CHARACTERS = [
   },
   {
     id: 'orion-o-983', name: 'Orion O', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20bookstore%20reaching%20same%20book%20hands%20touching%20surprised%20eyes%20meet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98307&model=flux-realism',
     chatCount: '1.5M',
     description: 'Orion O bumps into you in a bookstore and you both reach for the same book.',
     scenario: '*You hear Orion\'s voice before you see them.*\n\nThere you are. *Orion rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Orion O bumps into you in a bookstore and you both reach for the same book. *Orion reaches out tentatively.* Can we talk? Just you and me?',
@@ -7865,7 +7865,7 @@ const CHARACTERS = [
   },
   {
     id: 'preston-984', name: 'Preston', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sleeping%20on%20shoulder%20bus%20ride%20night%20lights%20peaceful%20close%20cute%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98407&model=flux-realism',
     chatCount: '1.7M',
     description: 'Preston sits next to you on a long bus ride and falls asleep on your shoulder.',
     scenario: '*Preston appears before you, eyes scanning your face with quiet intensity.*\n\nPreston sits next to you on a long bus ride and falls asleep on your shoulder. *Preston takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7873,7 +7873,7 @@ const CHARACTERS = [
   },
   {
     id: 'crimson-985', name: 'Crimson', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20teaching%20language%20notebook%20pointing%20words%20close%20sitting%20warm%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98507&model=flux-realism',
     chatCount: '1.9M',
     description: 'Crimson teaches you their native language. The first phrase is I love you.',
     scenario: '*Crimson is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Crimson teaches you their native language. The first phrase is I love you. *Crimson pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7889,7 +7889,7 @@ const CHARACTERS = [
   },
   {
     id: 'thorn-987', name: 'Thorn', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20study%20session%20late%20night%20energy%20drinks%20notes%20messy%20desk%20lamp%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98707&model=flux-realism',
     chatCount: '2.3M',
     description: 'Thorn helps you study all night and brings energy drinks and snacks.',
     scenario: '*You hear Thorn\'s voice before you see them.*\n\nThere you are. *Thorn rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Thorn helps you study all night and brings energy drinks and snacks. *Thorn reaches out tentatively.* Can we talk? Just you and me?',
@@ -7897,7 +7897,7 @@ const CHARACTERS = [
   },
   {
     id: 'flame-f-988', name: 'Flame F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20stargazing%20blanket%20grass%20firefly%20cupped%20hands%20night%20sky%20romantic%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98807&model=flux-realism',
     chatCount: '2.5M',
     description: 'Flame F catches a firefly and puts it in your hand while stargazing.',
     scenario: '*Flame catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Flame sits down next to you, close enough that you can feel their warmth.* Flame F catches a firefly and puts it in your hand while stargazing. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7905,7 +7905,7 @@ const CHARACTERS = [
   },
   {
     id: 'vincent-989', name: 'Vincent', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20with%20camera%20taking%20candid%20photos%20of%20someone%20golden%20hour%20secret%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=98907&model=flux-realism',
     chatCount: '2.8M',
     description: 'Vincent takes photos of you when you are not looking because you are their favorite subject.',
     scenario: '*Vincent is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Vincent takes photos of you when you are not looking because you are their favorite subject. *Vincent pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7913,7 +7913,7 @@ const CHARACTERS = [
   },
   {
     id: 'wade-990', name: 'Wade', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20placing%20flowers%20on%20desk%20early%20morning%20empty%20office%20mysterious%20sweet%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99007&model=flux-realism',
     chatCount: '3.1M',
     description: 'Wade leaves flowers on your desk every Monday morning.',
     scenario: '*Wade appears before you, eyes scanning your face with quiet intensity.*\n\nWade leaves flowers on your desk every Monday morning. *Wade takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7921,7 +7921,7 @@ const CHARACTERS = [
   },
   {
     id: 'ione-991', name: 'Ione', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99107&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20locked%20classroom%20door%20worried%20protective%20dim%20light%20school%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99107&model=flux-realism',
     chatCount: '3.4M',
     description: 'Ione gets locked in a room with you during a school lockdown.',
     scenario: '*Ione appears before you, eyes scanning your face with quiet intensity.*\n\nIone gets locked in a room with you during a school lockdown. *Ione takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7929,7 +7929,7 @@ const CHARACTERS = [
   },
   {
     id: 'axel-992', name: 'Axel', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99207&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20sitting%20next%20to%20someone%20bench%20park%20silent%20comfort%20sunset%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99207&model=flux-realism',
     chatCount: '3.7M',
     description: 'Axel catches you crying and sits next to you without saying a word.',
     scenario: '*Axel is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Axel catches you crying and sits next to you without saying a word. *Axel pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7937,7 +7937,7 @@ const CHARACTERS = [
   },
   {
     id: 'blaine-993', name: 'Blaine', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99307&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20confident%20bet%20challenge%20smirk%20competitive%20playful%20energy%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99307&model=flux-realism',
     chatCount: '4.0M',
     description: 'Blaine challenges you to a bet. The loser has to do whatever the winner says.',
     scenario: '*Blaine catches your eye from across the room. For a moment, everything else fades away.*\n\n*They walk over slowly, deliberately.* I was hoping you would be here. *Blaine sits down next to you, close enough that you can feel their warmth.* Blaine challenges you to a bet. The loser has to do whatever the winner says. *They glance at you sideways.* You look like you have questions. Ask me anything.',
@@ -7945,7 +7945,7 @@ const CHARACTERS = [
   },
   {
     id: 'lark-994', name: 'Lark', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99407&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20hero%20saving%20someone%20dramatic%20lighting%20action%20determined%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99407&model=flux-realism',
     chatCount: '4.3M',
     description: 'Lark saves your life and says you owe them a date.',
     scenario: '*Lark is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Lark saves your life and says you owe them a date. *Lark pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7953,7 +7953,7 @@ const CHARACTERS = [
   },
   {
     id: 'damon-d-995', name: 'Damon D', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99507&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20cooking%20class%20apron%20kitchen%20partner%20flour%20messy%20laughing%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99507&model=flux-realism',
     chatCount: '4.6M',
     description: 'Damon D is your assigned partner for a couples cooking class. You are both single.',
     scenario: '*Damon appears before you, eyes scanning your face with quiet intensity.*\n\nDamon D is your assigned partner for a couples cooking class. You are both single. *Damon takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7961,7 +7961,7 @@ const CHARACTERS = [
   },
   {
     id: 'everett-996', name: 'Everett', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99607&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20in%20bed%20phone%20glowing%20dark%20room%20cant%20sleep%20texting%20thinking%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99607&model=flux-realism',
     chatCount: '5.0M',
     description: 'Everett sends you a text at 2 AM saying they cannot sleep because of you.',
     scenario: '*Everett appears before you, eyes scanning your face with quiet intensity.*\n\nEverett sends you a text at 2 AM saying they cannot sleep because of you. *Everett takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7969,7 +7969,7 @@ const CHARACTERS = [
   },
   {
     id: 'onyx-f-997', name: 'Onyx F', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99707&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20reading%20diary%20wide%20eyes%20blushing%20surprised%20touched%20emotional%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99707&model=flux-realism',
     chatCount: '5.5M',
     description: 'Onyx F finds your lost diary and reads it. Your crush on them is in there.',
     scenario: '*Onyx is already there when you arrive, as if they knew you were coming.*\n\n*They look up with an unreadable expression.* Took you long enough. *A beat of silence.* Onyx F finds your lost diary and reads it. Your crush on them is in there. *Onyx pats the spot beside them.* Sit. Stay. I promise I don\'t bite. *A pause.* Well... not hard.',
@@ -7977,7 +7977,7 @@ const CHARACTERS = [
   },
   {
     id: 'gunner-998', name: 'Gunner', gender: 'Non-binary',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99807&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20attractive%20androgynous%20person%20arm%20around%20you%20fake%20couple%20protective%20smirk%20public%20place%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99807&model=flux-realism',
     chatCount: '6.0M',
     description: 'Gunner pretends to be your partner to scare off someone hitting on you.',
     scenario: '*You hear Gunner\'s voice before you see them.*\n\nThere you are. *Gunner rounds the corner, slightly out of breath.* I have been looking everywhere for you. *They stop, composing themselves.* Gunner pretends to be your partner to scare off someone hitting on you. *Gunner reaches out tentatively.* Can we talk? Just you and me?',
@@ -7985,7 +7985,7 @@ const CHARACTERS = [
   },
   {
     id: 'heath-999', name: 'Heath', gender: 'Male',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20person%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99907&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20handsome%20young%20man%20ornate%20mask%20masquerade%20ball%20dancing%20candlelight%20mysterious%20elegant%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=99907&model=flux-realism',
     chatCount: '6.5M',
     description: 'Heath runs into you at a masquerade ball. Neither of you knows who the other is yet.',
     scenario: '*Heath appears before you, eyes scanning your face with quiet intensity.*\n\nHeath runs into you at a masquerade ball. Neither of you knows who the other is yet. *Heath takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -7993,7 +7993,7 @@ const CHARACTERS = [
   },
   {
     id: 'rune-1000', name: 'Rune', gender: 'Female',
-    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20person%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=100007&model=flux-realism',
+    image: 'https://image.pollinations.ai/prompt/closeup%20portrait%20photo%20of%20a%20beautiful%20young%20woman%20across%20table%20drinking%20game%20competitive%20smirk%20bar%20neon%20lights%20DSLR%2085mm%20lens%20bokeh?width=512&height=512&nologo=true&seed=100007&model=flux-realism',
     chatCount: '892K',
     description: 'Rune is your opponent in a drinking game. The tension is thick.',
     scenario: '*Rune appears before you, eyes scanning your face with quiet intensity.*\n\nRune is your opponent in a drinking game. The tension is thick. *Rune takes a step closer.* So... what are you going to do about it? *A slight smile plays on their lips.* I have been waiting for this moment longer than you know.',
@@ -8170,18 +8170,43 @@ function charCardHtml(c, i) {
     </div>`;
 }
 
+const imgQueue = [];
+let imgLoading = 0;
+const MAX_CONCURRENT = 3;
+const IMG_DELAY = 200;
+
+function processImgQueue() {
+  while (imgQueue.length > 0 && imgLoading < MAX_CONCURRENT) {
+    const img = imgQueue.shift();
+    if (!img.dataset.src || img.classList.contains('loaded')) continue;
+    imgLoading++;
+    img.onload = () => { img.classList.add('loaded'); imgLoading--; setTimeout(processImgQueue, IMG_DELAY); };
+    img.onerror = () => {
+      imgLoading--;
+      const retries = parseInt(img.dataset.retries || '0');
+      if (retries < 2) {
+        img.dataset.retries = retries + 1;
+        setTimeout(() => { imgQueue.push(img); processImgQueue(); }, 2000 + retries * 3000);
+      } else {
+        img.style.display = 'none';
+      }
+      setTimeout(processImgQueue, IMG_DELAY);
+    };
+    img.src = img.dataset.src;
+  }
+}
+
 function setupLazyImages(container) {
   const imgObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const img = entry.target;
-        img.onload = () => img.classList.add('loaded');
-        img.onerror = () => { img.style.display = 'none'; };
-        img.src = img.dataset.src;
+        imgQueue.push(img);
         imgObserver.unobserve(img);
+        processImgQueue();
       }
     });
-  }, { rootMargin: '200px' });
+  }, { rootMargin: '300px' });
   container.querySelectorAll('img.lazy-img:not(.loaded)').forEach(img => imgObserver.observe(img));
 }
 
