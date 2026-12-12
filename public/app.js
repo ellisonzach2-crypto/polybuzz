@@ -8126,19 +8126,35 @@ function formatTime(ts) {
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
+let charGridPage = 0;
+const CHARS_PER_PAGE = 40;
+let charGridObserver = null;
+
 function renderCharacterGrid() {
   const grid = document.getElementById('character-grid');
   const chars = getFilteredCharacters();
+  charGridPage = 0;
   if (chars.length === 0) {
     grid.innerHTML = '<div class="empty-state">No characters found. Try a different search or category!</div>';
     return;
   }
-  grid.innerHTML = chars.map((c, i) => {
-    const isFav = state.favorites.includes(c.id);
-    return `
-    <div class="char-card" data-id="${c.id}" style="animation-delay:${i * 0.03}s">
+  const batch = chars.slice(0, CHARS_PER_PAGE);
+  grid.innerHTML = batch.map((c, i) => charCardHtml(c, i)).join('');
+  if (chars.length > CHARS_PER_PAGE) {
+    grid.insertAdjacentHTML('beforeend', '<div id="char-load-more" class="load-more-sentinel"></div>');
+  }
+  setupLazyImages(grid);
+  setupInfiniteScroll(chars);
+}
+
+function charCardHtml(c, i) {
+  const isFav = state.favorites.includes(c.id);
+  const initial = c.name.charAt(0).toUpperCase();
+  const gradBg = `background:linear-gradient(135deg,${c.color||'#7c3aed'},${adjustColor(c.color||'#7c3aed',-40)})`;
+  return `
+    <div class="char-card" data-id="${c.id}" style="animation-delay:${Math.min(i, 20) * 0.03}s">
       <div class="char-card-avatar">
-        ${c.image ? `<img src="${c.image}" alt="${escapeHtml(c.name)}" loading="lazy" />` : `<div class="char-card-letter" style="background:linear-gradient(135deg,${c.color||'#7c3aed'},${adjustColor(c.color||'#7c3aed',-40)})">${c.name.charAt(0)}</div>`}
+        ${c.image ? `<div class="char-card-letter" style="${gradBg}">${initial}</div><img data-src="${c.image}" alt="${escapeHtml(c.name)}" class="lazy-img" />` : `<div class="char-card-letter" style="${gradBg}">${initial}</div>`}
         <span class="char-card-count">${formatCount(c.chatCount || 0)}</span>
         <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${c.id}" title="Favorite">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? '#ef4444' : 'none'}" stroke="${isFav ? '#ef4444' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
@@ -8152,7 +8168,50 @@ function renderCharacterGrid() {
         </div>
       </div>
     </div>`;
-  }).join('');
+}
+
+function setupLazyImages(container) {
+  const imgObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.onload = () => img.classList.add('loaded');
+        img.onerror = () => { img.style.display = 'none'; };
+        img.src = img.dataset.src;
+        imgObserver.unobserve(img);
+      }
+    });
+  }, { rootMargin: '200px' });
+  container.querySelectorAll('img.lazy-img:not(.loaded)').forEach(img => imgObserver.observe(img));
+}
+
+function setupInfiniteScroll(chars) {
+  if (charGridObserver) charGridObserver.disconnect();
+  const sentinel = document.getElementById('char-load-more');
+  if (!sentinel) return;
+  charGridObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      charGridPage++;
+      const start = charGridPage * CHARS_PER_PAGE;
+      const batch = chars.slice(start, start + CHARS_PER_PAGE);
+      if (batch.length === 0) { charGridObserver.disconnect(); sentinel.remove(); return; }
+      const grid = document.getElementById('character-grid');
+      sentinel.remove();
+      const fragment = document.createRange().createContextualFragment(
+        batch.map((c, i) => charCardHtml(c, start + i)).join('')
+      );
+      grid.appendChild(fragment);
+      if (start + CHARS_PER_PAGE < chars.length) {
+        grid.insertAdjacentHTML('beforeend', '<div id="char-load-more" class="load-more-sentinel"></div>');
+        const newSentinel = document.getElementById('char-load-more');
+        charGridObserver.observe(newSentinel);
+      } else {
+        charGridObserver.disconnect();
+      }
+      setupLazyImages(grid);
+    }
+  }, { rootMargin: '400px' });
+  charGridObserver.observe(sentinel);
 }
 
 function adjustColor(hex, amount) {
