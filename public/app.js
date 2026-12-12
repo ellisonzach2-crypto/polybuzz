@@ -8147,14 +8147,24 @@ function renderCharacterGrid() {
   setupInfiniteScroll(chars);
 }
 
+function thumbUrl(c) {
+  if (!c.image) return '';
+  if (!c.image.includes('pollinations.ai')) return c.image;
+  const h = Array.from(c.id).reduce((a, ch) => ((a << 5) - a + ch.charCodeAt(0)) | 0, 0);
+  const n = Math.abs(h) % 100;
+  const g = c.gender === 'Female' ? 'women' : 'men';
+  return `https://randomuser.me/api/portraits/${g}/${n}.jpg`;
+}
+
 function charCardHtml(c, i) {
   const isFav = state.favorites.includes(c.id);
   const initial = c.name.charAt(0).toUpperCase();
   const gradBg = `background:linear-gradient(135deg,${c.color||'#7c3aed'},${adjustColor(c.color||'#7c3aed',-40)})`;
+  const thumb = thumbUrl(c);
   return `
     <div class="char-card" data-id="${c.id}" style="animation-delay:${Math.min(i, 20) * 0.03}s">
       <div class="char-card-avatar">
-        ${c.image ? `<div class="char-card-letter" style="${gradBg}">${initial}</div><img data-src="${c.image}" alt="${escapeHtml(c.name)}" class="lazy-img" />` : `<div class="char-card-letter" style="${gradBg}">${initial}</div>`}
+        ${thumb ? `<div class="char-card-letter" style="${gradBg}">${initial}</div><img data-src="${thumb}" alt="${escapeHtml(c.name)}" class="lazy-img" />` : `<div class="char-card-letter" style="${gradBg}">${initial}</div>`}
         <span class="char-card-count">${formatCount(c.chatCount || 0)}</span>
         <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${c.id}" title="Favorite">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? '#ef4444' : 'none'}" stroke="${isFav ? '#ef4444' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>

@@ -1,4 +1,4 @@
-const CACHE = 'polybuzz-v9';
+const CACHE = 'polybuzz-v10';
 const ASSETS = [
   '/', '/index.html', '/styles.css', '/app.js',
   '/manifest.json', '/icon-192.svg', '/icon-512.svg', '/icon-192.png'
