@@ -1567,7 +1567,7 @@ function mergeRoles(messages) {
 async function deviceReply(system, messages, maxTokens, onStatus) {
   const engine = await loadDeviceAI(onStatus);
   onStatus?.('');
-  const out = await engine.chat.completions.create({
+  const generation = engine.chat.completions.create({
     messages: [{ role: 'system', content: system }, ...mergeRoles(messages)],
     temperature: 0.9,
     top_p: 0.95,
@@ -1575,7 +1575,20 @@ async function deviceReply(system, messages, maxTokens, onStatus) {
     frequency_penalty: 0.4,
     presence_penalty: 0.3,
   });
-  return out.choices?.[0]?.message?.content || '';
+  // If the GPU is busy (e.g. a game or another AI is using it) generation can stall: give up after 150s.
+  let timer;
+  const watchdog = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      try { engine.interruptGenerate(); } catch {}
+      reject(new Error('your GPU is too busy right now'));
+    }, 150000);
+  });
+  try {
+    const out = await Promise.race([generation, watchdog]);
+    return out.choices?.[0]?.message?.content || '';
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function cleanAIText(text, name) {
