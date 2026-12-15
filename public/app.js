@@ -1378,7 +1378,7 @@ function openChat(characterId) {
   if (!state.chats[characterId] || state.chats[characterId].length === 0) {
     state.chats[characterId] = [];
     const opener = openingLine(char);
-    if (opener) state.chats[characterId].push({ role: 'assistant', content: opener, ts: Date.now() });
+    if (opener) state.chats[characterId].push({ role: 'assistant', content: opener, ts: Date.now(), opener: true });
     saveState();
     saveChatToServer(characterId);
   }
@@ -1582,7 +1582,7 @@ function cleanAIText(text, name) {
   let out = String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
   const esc = (name || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if (esc) out = out.replace(new RegExp(`^\\s*(\\[${esc}\\]|\\**${esc}\\**)\\s*:\\s*`, 'i'), '');
-  out = out.split(/\n(?:User|You)\s*:/)[0];
+  out = out.split(/\n(?:User|You)\s*:/)[0].replace(/>>|<</g, '');
   return out.trim();
 }
 
@@ -1718,9 +1718,13 @@ async function generateCharacterReply(charId) {
   const done = () => { state.isTyping = false; document.getElementById('send-btn').disabled = false; };
 
   try {
+    // The opener sets the scene; the model gets it as context, not as a line it said.
+    const history = state.chats[charId];
+    const openerText = openingLine(char);
+    const isOpener = (m, i) => m.opener || (i === 0 && m.role === 'assistant' && m.content === openerText);
     const response = await requestAIReply('/api/chat', {
-      messages: state.chats[charId],
-      character: char,
+      messages: history.filter((m, i) => !isOpener(m, i)),
+      character: history.some(isOpener) && !char.scenario ? { ...char, scenario: history.find(isOpener).content } : char,
       mode: state.chatMode,
       memories: state.memories[charId] || ''
     }, char.name, setStatus);
@@ -2100,7 +2104,7 @@ function bindEvents() {
     const charId = state.currentCharacter.id;
     state.chats[charId] = [];
     const opener = openingLine(state.currentCharacter);
-    if (opener) state.chats[charId].push({ role: 'assistant', content: opener, ts: Date.now() });
+    if (opener) state.chats[charId].push({ role: 'assistant', content: opener, ts: Date.now(), opener: true });
     saveState();
     saveChatToServer(charId);
     renderMessages();
