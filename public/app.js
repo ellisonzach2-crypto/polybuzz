@@ -918,6 +918,8 @@ let charGridObserver = null;
 
 function renderCharacterGrid() {
   const grid = document.getElementById('character-grid');
+  grid.style.gridAutoRows = 'minmax(300px, auto)';
+  grid.style.alignContent = 'start';
   const chars = getFilteredCharacters();
   charGridPage = 0;
   if (chars.length === 0) {
