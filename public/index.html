@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolyBuzz | AI Character Chat</title>
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,28 +78,9 @@
         <button class="cat-tab" data-cat="favorites">Favorites</button>
         <button class="cat-tab" data-cat="Male">Male</button>
         <button class="cat-tab" data-cat="Female">Female</button>
-        <button class="cat-tab" data-cat="Non-binary">Non-binary</button>
       </div>
       <div class="tag-tabs" id="tag-tabs">
         <button class="tag-tab active" data-tag="all">Recommend</button>
-        <button class="tag-tab" data-tag="Anime">Anime</button>
-        <button class="tag-tab" data-tag="Dominant">Dominant</button>
-        <button class="tag-tab" data-tag="Mafia">Mafia</button>
-        <button class="tag-tab" data-tag="Yandere">Yandere</button>
-        <button class="tag-tab" data-tag="Fantasy">Fantasy</button>
-        <button class="tag-tab" data-tag="Horror">Horror</button>
-        <button class="tag-tab" data-tag="Romance">Romance</button>
-        <button class="tag-tab" data-tag="RPG">RPG</button>
-        <button class="tag-tab" data-tag="Adventure">Adventure</button>
-        <button class="tag-tab" data-tag="BL">BL</button>
-        <button class="tag-tab" data-tag="Flirtatious">Flirtatious</button>
-        <button class="tag-tab" data-tag="Caring">Caring</button>
-        <button class="tag-tab" data-tag="Cold">Cold</button>
-        <button class="tag-tab" data-tag="Shy">Shy</button>
-        <button class="tag-tab" data-tag="Naughty">Naughty</button>
-        <button class="tag-tab" data-tag="Mature">Mature</button>
-        <button class="tag-tab" data-tag="Sweet">Sweet</button>
-        <button class="tag-tab" data-tag="Slice of Life">Slice of Life</button>
       </div>
       <div class="character-grid" id="character-grid"></div>
     </div>
@@ -344,12 +325,25 @@
       <div class="settings-container">
         <h2>Settings</h2>
         <div class="settings-section">
-          <h3>AI Status</h3>
+          <h3>AI Engine</h3>
+          <p class="settings-desc">Every reply is written live by an AI. No canned or predefined messages.</p>
+          <div class="mode-selector" id="engine-selector">
+            <button class="mode-btn engine-btn" data-engine="cloud">Cloud (free)</button>
+            <button class="mode-btn engine-btn" data-engine="device">On-device (unfiltered)</button>
+          </div>
+          <div class="engine-help">
+            <p><b>Cloud</b>: nothing to download, works on any device. The free cloud model allows one reply per 45 seconds, has built-in filters, and is sometimes down.</p>
+            <p><b>On-device</b>: runs the uncensored Hermes 3 model inside your browser. Free and unlimited with no filters, and your chats stay private. Needs Chrome/Edge on a PC, or a recent iPhone; the model downloads once.</p>
+          </div>
+          <div id="device-options" class="device-options">
+            <label for="device-model" class="settings-desc">On-device model</label>
+            <select id="device-model" class="device-model"></select>
+          </div>
           <div class="ai-status-card">
             <div class="ai-status-dot"></div>
             <div>
-              <div class="ai-status-title">Free AI Active</div>
-              <div class="ai-status-desc">No API key needed. Unlimited chat, zero filters.</div>
+              <div class="ai-status-title">AI online</div>
+              <div class="ai-status-desc" id="ai-engine-status">Checking server…</div>
             </div>
           </div>
         </div>
@@ -369,7 +363,7 @@
         </div>
         <div class="settings-section">
           <h3>About</h3>
-          <p class="settings-desc">PolyBuzz — AI character chat. Free forever, no API key, no filters, no restrictions. Every response is 100% AI-generated. No predefined text.</p>
+          <p class="settings-desc">PolyBuzz — AI character chat. Free, no API key. Every response is written live by an AI, with no predefined text. All characters are adults (18+).</p>
         </div>
       </div>
     </div>
@@ -414,7 +408,7 @@
   </div>
 </div>
 
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>

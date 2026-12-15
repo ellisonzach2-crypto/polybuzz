@@ -1,48 +1,50 @@
-const CACHE = 'polybuzz-v16';
+const CACHE = 'polybuzz-v17';
+const PORTRAITS = 'polybuzz-portraits-v1';
 const ASSETS = [
   '/', '/index.html', '/styles.css', '/app.js',
   '/manifest.json', '/icon-192.svg', '/icon-512.svg', '/icon-192.png'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE && k !== PORTRAITS).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
 });
 
+function store(cacheName, request, resp) {
+  if (resp && resp.ok && resp.type === 'basic') {
+    const clone = resp.clone();
+    caches.open(cacheName).then(c => c.put(request, clone)).catch(() => {});
+  }
+  return resp;
+}
+
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
+  const req = e.request;
+  const url = new URL(req.url);
+  // Only same-origin GETs. AI calls, model downloads and the API always go straight to the network.
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
-  if (url.pathname.startsWith('/api/chat')) return;
-  if (url.pathname.startsWith('/api/extract-memories')) return;
-
-  if (url.pathname.startsWith('/api/')) {
+  // Portraits never change: cache-first.
+  if (url.pathname.startsWith('/portraits/')) {
     e.respondWith(
-      fetch(e.request).then(resp => {
-        const clone = resp.clone();
-        caches.open(CACHE).then(c => c.put(e.request, clone));
-        return resp;
-      }).catch(() => caches.match(e.request))
+      caches.match(req).then(hit => hit || fetch(req).then(resp => store(PORTRAITS, req, resp)))
     );
     return;
   }
 
+  // App shell: network-first so new deploys show up immediately; cache for offline.
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      const fetched = fetch(e.request).then(resp => {
-        const clone = resp.clone();
-        caches.open(CACHE).then(c => c.put(e.request, clone));
-        return resp;
-      }).catch(() => cached);
-      return cached || fetched;
-    })
+    fetch(req).then(resp => store(CACHE, req, resp)).catch(() =>
+      caches.match(req).then(hit => hit || caches.match('/index.html'))
+    )
   );
 });
