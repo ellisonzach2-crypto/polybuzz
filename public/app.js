@@ -1613,7 +1613,7 @@ function checkServerAI() {
 function aiEngine() {
   const saved = state.settings.aiEngine;
   if (saved === 'local' && !serverAI.local) return 'device';
-  return saved || (serverAI.local ? 'local' : 'device');
+  return saved || (serverAI.local ? 'local' : 'cloud');
 }
 function deviceModelId() {
   const chosen = state.settings.deviceModel;
@@ -1635,7 +1635,7 @@ async function loadDeviceAI(onStatus) {
     deviceAI.webllm = deviceAI.webllm || await import(WEBLLM_URL);
     const cached = await deviceAI.webllm.hasModelInCache(modelId).catch(() => false);
     if (!cached && !state.settings.deviceConsent?.[modelId]) {
-      const ok = confirm(`Download the uncensored on-device AI (${DEVICE_MODELS[modelId].size}, one time only)?\n\nIt runs on your own device: free, unlimited, no filters, and private. Choose Cancel to use the slower cloud AI instead.`);
+      const ok = confirm(`Download the uncensored on-device AI (${DEVICE_MODELS[modelId].size}, one time only)?\n\nIt runs on your own device: free, unlimited, no filters, and private. Choose Cancel to use the free cloud AI instead.`);
       if (!ok) { state.settings.aiEngine = 'cloud'; saveState(); syncEngineButtons(); throw new Error('download declined'); }
       state.settings.deviceConsent = { ...(state.settings.deviceConsent || {}), [modelId]: true };
       saveState();
@@ -1736,7 +1736,7 @@ async function requestAIReply(endpoint, payload, name, onStatus) {
     if (text) return text;
   }
 
-  // Server: the PC's own AI first, then an API key, then the free cloud model.
+  // Server: the PC's own AI first, then an API key, then the free uncensored cloud AI (AI Horde).
   let lastErr = null;
   try {
     for (let attempt = 0; attempt < 6; attempt++) {
@@ -1746,7 +1746,7 @@ async function requestAIReply(endpoint, payload, name, onStatus) {
       if (text) return text;
       if (!data.retryAfter) throw new Error(data.error || 'AI unavailable');
       for (let left = data.retryAfter + 1; left > 0; left--) {
-        onStatus?.(`Free cloud AI allows 1 reply per 45s. Replying in ${left}s…`);
+        onStatus?.(`Cloud AI is busy. Replying in ${left}s…`);
         await sleep(1000);
       }
     }
@@ -1824,7 +1824,7 @@ async function initAISettings() {
       ? `PC AI active (${serverAI.localModel}): uncensored roleplay model on your graphics card. Unlimited and private.`
       : engine === 'device' && gpu
         ? 'On-device AI ready: uncensored, unlimited and private.'
-        : serverAI.keyed ? 'Cloud AI with the server API key.' : 'Free cloud AI (1 reply per 45s). Switch to On-device for unlimited, unfiltered chat.';
+        : serverAI.keyed ? 'Cloud AI with the server API key.' : 'Free uncensored cloud AI: fast, unlimited, nothing to download.';
   }
 }
 

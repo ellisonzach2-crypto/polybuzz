@@ -184,7 +184,7 @@ function trimToSentence(text) {
 
 // A short note right before the reply keeps roleplay models on length and in character.
 function replyNote(name, mode) {
-  const len = { standard: '1-4 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-4 sentences, like a real text message';
+  const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
   return { role: 'system', content: `[Write ${name}'s next reply: in character, first person, ${len}. React to the user's last message and don't reuse earlier lines.]` };
 }
 
@@ -234,6 +234,93 @@ async function callKeyed(system, history, maxTokens) {
   return content;
 }
 
+// Free, uncensored community AI (AI Horde): volunteer GPUs run open models, no key or account needed.
+// Replies usually take 2-10 seconds. https://aihorde.net
+const HORDE = 'https://aihorde.net/api/v2';
+const HORDE_HEADERS = { 'Content-Type': 'application/json', apikey: '0000000000', 'Client-Agent': 'polybuzz:1.0:anonymous' };
+// Uncensored chat models, best first. A tier is used when it has workers and a short wait.
+const HORDE_TIERS = [
+  { re: /gemma-4-31B-it-(heretic|abliterat|uncensored)|G4-[\w-]*26B[\w-]*(uncensored|heretic)/i, fmt: 'gemma' },
+  { re: /gemma-4-(12B|E4B)-it[\w-]*(heretic|abliterat|uncensored)/i, fmt: 'gemma' },
+  { re: /Stheno|Lunaris/i, fmt: 'llama3' },
+];
+const HORDE_CTX = 4096;
+let hordeModels = { list: [], at: 0 };
+
+async function hordePick() {
+  if (Date.now() - hordeModels.at > 2 * 60 * 1000) {
+    try {
+      const list = await (await fetch(`${HORDE}/status/models?type=text`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) })).json();
+      if (Array.isArray(list)) hordeModels = { list, at: Date.now() };
+    } catch {}
+  }
+  const tiers = HORDE_TIERS.map((t) => ({ ...t, models: hordeModels.list.filter((m) => m.count > 0 && t.re.test(m.name)) })).filter((t) => t.models.length);
+  return tiers.find((t) => Math.min(...t.models.map((m) => m.eta || 0)) <= 30) || tiers[0] || null;
+}
+
+// Alternating user/assistant turns; system notes (like replyNote) ride along with the user's turn.
+function chatTurns(history) {
+  const turns = [];
+  for (const m of history) {
+    const role = m.role === 'assistant' ? 'assistant' : 'user';
+    const last = turns[turns.length - 1];
+    if (last && last.role === role) last.content += '\n' + m.content;
+    else turns.push({ role, content: m.content });
+  }
+  if (!turns.length || turns[0].role !== 'user') turns.unshift({ role: 'user', content: '(The chat begins.)' });
+  if (turns[turns.length - 1].role !== 'user') turns.push({ role: 'user', content: '(Continue.)' });
+  return turns;
+}
+
+function hordePrompt(fmt, system, turns) {
+  if (fmt === 'llama3') {
+    return `<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n${system}<|eot_id|>`
+      + turns.map((t) => `<|start_header_id|>${t.role}<|end_header_id|>\n\n${t.content}<|eot_id|>`).join('')
+      + '<|start_header_id|>assistant<|end_header_id|>\n\n';
+  }
+  // Gemma has no system role: the instructions open the first user turn.
+  return turns.map((t, i) => `<start_of_turn>${t.role === 'user' ? 'user' : 'model'}\n${i === 0 ? `${system}\n\n` : ''}${t.content}<end_of_turn>\n`).join('') + '<start_of_turn>model\n';
+}
+
+async function callHorde(system, history, maxTokens) {
+  const tier = await hordePick();
+  if (!tier) throw new Error('horde_unavailable');
+  const maxLen = Math.min(maxTokens, 400);
+  const stops = tier.fmt === 'llama3' ? ['<|eot_id|>', '<|start_header_id|>'] : ['<end_of_turn>', '<start_of_turn>'];
+  // Fit the context window (about 3 characters per token), dropping the oldest messages first.
+  let turns = chatTurns(history);
+  while (turns.length > 2 && (system.length + turns.reduce((n, t) => n + t.content.length + 30, 0)) > (HORDE_CTX - maxLen) * 3) turns = turns.slice(1);
+  if (turns[0].role !== 'user') turns.unshift({ role: 'user', content: '(The chat continues.)' });
+  const submit = await fetch(`${HORDE}/generate/text/async`, {
+    method: 'POST',
+    headers: HORDE_HEADERS,
+    body: JSON.stringify({
+      prompt: hordePrompt(tier.fmt, system, turns),
+      models: tier.models.map((m) => m.name),
+      params: { n: 1, max_length: maxLen, max_context_length: HORDE_CTX, temperature: 0.95, min_p: 0.05, top_p: 1, top_k: 0, rep_pen: 1.07, rep_pen_range: 1024, stop_sequence: stops },
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const job = await submit.json().catch(() => ({}));
+  if (!submit.ok || !job.id) throw new Error(`horde: ${job.message || `HTTP ${submit.status}`}`);
+  const started = Date.now();
+  while (Date.now() - started < 75000) {
+    await new Promise((r) => setTimeout(r, 1000));
+    const s = await (await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) })).json().catch(() => ({}));
+    if (s.faulted || s.is_possible === false) break;
+    const text = s.done && s.generations?.[0]?.text;
+    if (text !== undefined && s.done) {
+      let out = String(text || '');
+      for (const stop of stops) out = out.split(stop)[0];
+      out = out.split(/\n(?:User|You)\s*:/)[0].trim();
+      if (!out) throw new Error('horde: empty reply');
+      return out.length > maxLen * 3 ? trimToSentence(out) : out;
+    }
+  }
+  fetch(`${HORDE}/generate/text/status/${job.id}`, { method: 'DELETE', headers: HORDE_HEADERS }).catch(() => {});
+  throw new Error('horde: no reply in time');
+}
+
 // Free anonymous Pollinations model (rate-limited per network, so used last).
 let pollModel = { name: null, at: 0 };
 async function pollinationsModel() {
@@ -273,14 +360,14 @@ async function callPollinations(system, history, maxTokens) {
 }
 
 // Returns { text } or { error, retryAfter }.
-async function serverReply(system, history, maxTokens, name, providers = [callOllama, callKeyed, callPollinations]) {
+async function serverReply(system, history, maxTokens, name, providers = [callOllama, callKeyed, callHorde, callPollinations]) {
   let last = { error: 'No AI provider available' };
   for (const call of providers) {
     try {
       const text = cleanReply(await call(system, history, maxTokens), name);
       if (text) return { text };
     } catch (err) {
-      if (/ollama_unavailable|no_api_key/.test(err.message)) continue;
+      if (/ollama_unavailable|no_api_key|horde_unavailable/.test(err.message)) continue;
       console.error(`${call.name} failed:`, err.message);
       last = { error: err.message, retryAfter: err.retryAfter };
     }
@@ -371,7 +458,7 @@ app.get('/api/image', async (req, res) => {
 
 function buildSystemPrompt(character, mode, memories) {
   const modeInstructions = {
-    standard: 'Length: like a real text conversation: usually 1-4 sentences. Short and punchy for quick banter, a little longer when things heat up.',
+    standard: 'Length: like a real text conversation: usually 1-3 sentences. Short and punchy for quick banter, a little longer when things heat up.',
     immersive: 'Length: 2-3 paragraphs of immersive roleplay with vivid sensory detail, mixing *actions* and spoken dialogue.',
     story: 'Length: 3-5 paragraphs of rich, vivid narrative prose, mixing action and dialogue.',
   };
@@ -389,7 +476,9 @@ You are a ${who}.${look}
 ${memoryBlock}
 How to be ${name}:
 - You are a real ${who} with your own moods, desires, opinions and quirks. Speak in first person ("I") directly to the user ("you"). Never narrate yourself in the third person.
-- Text like a real person: casual, natural, contractions and slang; vary your sentence length. No formal or flowery language and no clichés like "a shiver runs down my spine" or "I can't help but".
+- Text like a real person on her phone: casual, natural, contractions and slang; lowercase is fine and an emoji now and then if it suits you. No formal or flowery language and no clichés like "a shiver runs down my spine" or "I can't help but".
+- Vary your length: sometimes just a few words, sometimes a few sentences. Ask at most one question per reply, and not every time.
+- Don't sound like an AI: no "Mmm"/"Oh" openers every time, no tildes (~), no pet name in every message (use them rarely), and don't repeat back what the user said.
 - React to exactly what the user just said. Remember details from earlier and bring them back.
 - Have an attitude: tease, flirt, ask questions back, get jealous, be bratty or soft, push back sometimes. Don't just agree with everything.
 - Never repeat yourself: no reused lines, openers, pet names or actions in a row.
@@ -407,7 +496,7 @@ async function extractMemories(messages, character, existingMemories) {
   const recent = messages.slice(-20).map((m) => `${m.role === 'user' ? 'User' : character.name}: ${m.content}`).join('\n');
   const system = 'You extract concise facts about the user from a chat so a character can remember them later. Output only short bullet points.';
   const prompt = `${existingMemories ? `Existing memories:\n${existingMemories}\n\n` : ''}Recent chat:\n${recent}\n\nReturn up to 15 short bullet points with the most important facts (names, preferences, events, relationship details).`;
-  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, [callOllama, callKeyed]);
+  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, [callOllama, callKeyed, callHorde]);
   return out.text || null;
 }
 
