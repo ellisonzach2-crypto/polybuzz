@@ -175,6 +175,19 @@ function cleanReply(text, name) {
   return out.replace(/^(assistant|character)\s*:\s*/i, '').trim();
 }
 
+function trimToSentence(text) {
+  const t = String(text).trimEnd();
+  const cut = Math.max(t.lastIndexOf('. '), t.lastIndexOf('! '), t.lastIndexOf('? '), t.lastIndexOf('~ '), t.lastIndexOf('* '), t.lastIndexOf('.\n'), t.lastIndexOf('*\n'));
+  if (/[.!?~*"')]$/.test(t) || cut < t.length * 0.4) return t;
+  return t.slice(0, cut + 1).trimEnd();
+}
+
+// A short note right before the reply keeps roleplay models on length and in character.
+function replyNote(name, mode) {
+  const len = { standard: '1-4 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-4 sentences, like a real text message';
+  return { role: 'system', content: `[Write ${name}'s next reply: in character, first person, ${len}. React to the user's last message and don't reuse earlier lines.]` };
+}
+
 async function callOllama(system, history, maxTokens) {
   const ai = await findLocalAI();
   if (!ai) throw new Error('ollama_unavailable');
@@ -193,7 +206,7 @@ async function callOllama(system, history, maxTokens) {
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.message?.content) throw new Error(j.error || `HTTP ${r.status}`);
-    return j.message.content;
+    return j.done_reason === 'length' ? trimToSentence(j.message.content) : j.message.content;
   } catch (err) {
     localAI = { found: null, checkedAt: Date.now() };
     throw err;
@@ -286,7 +299,7 @@ app.post('/api/chat', async (req, res) => {
   const system = buildSystemPrompt(character, mode, charMemories);
   const history = formatHistory(messages, prepareOnly ? 16 : 30);
   if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, history, MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name);
+  const out = await serverReply(system, [...history, replyNote(character.name || 'Character', mode)], MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name);
   if (out.text) return res.json({ response: out.text });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
@@ -302,7 +315,7 @@ app.post('/api/group-chat', async (req, res) => {
   const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories);
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
   if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, history, Math.min(MAX_TOKENS[mode] || 260, 400), char.name);
+  const out = await serverReply(system, [...history, replyNote(char.name || 'Character', mode)], Math.min(MAX_TOKENS[mode] || 260, 400), char.name);
   if (out.text) return res.json({ response: out.text.replace(/^\[[^\]]+\]:\s*/, '') });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
