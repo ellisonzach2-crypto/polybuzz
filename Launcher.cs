@@ -17,24 +17,30 @@ class Program {
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Programs", "Ollama", "ollama.exe");
 
+        // PolyBuzz runs its own Ollama on port 11435 with models on D: (the uncensored
+        // roleplay model "polybuzz-rp"). The regular Ollama on 11434 is left alone.
+        string modelsDir = @"D:\ollama-models";
         if (File.Exists(ollamaPath)) {
             try {
-                var procs = Process.GetProcessesByName("ollama");
-                if (procs.Length == 0) {
-                    Console.WriteLine("  Starting Ollama AI...");
+                if (!PortOpen(11435)) {
+                    Console.WriteLine("  Starting PolyBuzz AI...");
                     var psi = new ProcessStartInfo(ollamaPath, "serve") {
                         WindowStyle = ProcessWindowStyle.Hidden,
-                        CreateNoWindow = true
+                        CreateNoWindow = true,
+                        UseShellExecute = false
                     };
+                    psi.EnvironmentVariables["OLLAMA_HOST"] = "127.0.0.1:11435";
+                    psi.EnvironmentVariables["OLLAMA_KEEP_ALIVE"] = "30m";
+                    if (Directory.Exists(modelsDir)) psi.EnvironmentVariables["OLLAMA_MODELS"] = modelsDir;
                     Process.Start(psi);
                     Thread.Sleep(3000);
-                    Console.WriteLine("  Ollama started.");
+                    Console.WriteLine("  PolyBuzz AI started (uncensored roleplay model).");
                 } else {
-                    Console.WriteLine("  Ollama already running.");
+                    Console.WriteLine("  PolyBuzz AI already running.");
                 }
-            } catch { Console.WriteLine("  Could not start Ollama - will use online AI."); }
+            } catch { Console.WriteLine("  Could not start the PC AI - the app will use on-device AI."); }
         } else {
-            Console.WriteLine("  Ollama not found - will use online AI fallback.");
+            Console.WriteLine("  Ollama not found - the app will use on-device AI.");
         }
 
         string dir = AppDomain.CurrentDomain.BaseDirectory;
@@ -71,6 +77,17 @@ class Program {
         server.Start();
         Console.ReadKey(true);
         try { server.Kill(); } catch { }
+    }
+
+    static bool PortOpen(int port) {
+        try {
+            using (var c = new System.Net.Sockets.TcpClient()) {
+                var ar = c.BeginConnect("127.0.0.1", port, null, null);
+                bool ok = ar.AsyncWaitHandle.WaitOne(500) && c.Connected;
+                if (ok) c.EndConnect(ar);
+                return ok;
+            }
+        } catch { return false; }
     }
 
     static void RunCmd(string dir, string cmd, string args) {

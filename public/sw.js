@@ -1,4 +1,4 @@
-const CACHE = 'polybuzz-v19';
+const CACHE = 'polybuzz-v20';
 const PORTRAITS = 'polybuzz-portraits-v1';
 const ASSETS = [
   '/', '/index.html', '/styles.css', '/app.js',

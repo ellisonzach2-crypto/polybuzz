@@ -1510,7 +1510,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function isMobileDevice() {
   return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
 }
-function aiEngine() { return state.settings.aiEngine || 'device'; }
+// 'local' = the PC's own AI through the server (Ollama), only offered when the server has one.
+const serverAI = { local: false, localModel: null, keyed: false, checked: null };
+function checkServerAI() {
+  if (!serverAI.checked) {
+    serverAI.checked = fetch('/api/ai-status').then(r => r.json()).then(st => Object.assign(serverAI, { local: !!st.local, localModel: st.localModel, keyed: !!st.keyed })).catch(() => {});
+  }
+  return serverAI.checked;
+}
+function aiEngine() {
+  const saved = state.settings.aiEngine;
+  if (saved === 'local' && !serverAI.local) return 'device';
+  return saved || (serverAI.local ? 'local' : 'device');
+}
 function deviceModelId() {
   const chosen = state.settings.deviceModel;
   if (chosen && DEVICE_MODELS[chosen]) return chosen;
@@ -1607,33 +1619,55 @@ async function postJSON(url, body) {
 
 async function requestAIReply(endpoint, payload, name, onStatus) {
   const maxTokens = MAX_TOKENS[payload.mode] || MAX_TOKENS.standard;
-  if (aiEngine() === 'device' && await hasWebGPU()) {
+  await checkServerAI();
+  const engine = aiEngine();
+
+  const tryDevice = async () => {
+    if (!(await hasWebGPU())) return null;
     try {
       const prep = await postJSON(endpoint, { ...payload, prepareOnly: true });
-      const text = cleanAIText(await deviceReply(prep.system, prep.messages, maxTokens, onStatus), name);
-      if (text) return text;
+      return cleanAIText(await deviceReply(prep.system, prep.messages, maxTokens, onStatus), name) || null;
     } catch (err) {
-      console.warn('On-device AI failed, using cloud AI:', err);
+      console.warn('On-device AI failed:', err);
       // A lost GPU device leaves a dead engine behind: drop it so the next message reloads it.
       const dead = deviceAI.engine;
       deviceAI.engine = null;
       deviceAI.modelId = null;
       if (dead) dead.unload().catch(() => {});
-      if (err.message !== 'download declined') showToast(`On-device AI failed (${err.message}). Using cloud AI.`);
+      if (err.message !== 'download declined') showToast(`On-device AI failed (${err.message}).`);
+      return null;
     }
-  }
-  for (let attempt = 0; attempt < 6; attempt++) {
-    onStatus?.('');
-    const data = await postJSON(endpoint, payload);
-    const text = cleanAIText(data.response, name);
+  };
+
+  if (engine === 'device') {
+    const text = await tryDevice();
     if (text) return text;
-    if (!data.retryAfter) throw new Error(data.error || 'AI unavailable');
-    for (let left = data.retryAfter + 1; left > 0; left--) {
-      onStatus?.(`Free cloud AI allows 1 reply per 45s. Replying in ${left}s…`);
-      await sleep(1000);
-    }
   }
-  throw new Error('cloud AI is busy');
+
+  // Server: the PC's own AI first, then an API key, then the free cloud model.
+  let lastErr = null;
+  try {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      onStatus?.('');
+      const data = await postJSON(endpoint, payload);
+      const text = cleanAIText(data.response, name);
+      if (text) return text;
+      if (!data.retryAfter) throw new Error(data.error || 'AI unavailable');
+      for (let left = data.retryAfter + 1; left > 0; left--) {
+        onStatus?.(`Free cloud AI allows 1 reply per 45s. Replying in ${left}s…`);
+        await sleep(1000);
+      }
+    }
+    throw new Error('cloud AI is busy');
+  } catch (err) {
+    lastErr = err;
+  }
+
+  if (engine !== 'device') {
+    const text = await tryDevice();
+    if (text) return text;
+  }
+  throw lastErr || new Error('AI unavailable');
 }
 
 async function fetchImageWithRetry(url, onStatus) {
@@ -1687,14 +1721,18 @@ async function initAISettings() {
     syncEngineButtons();
     if (b.dataset.engine === 'device' && !(await hasWebGPU())) showToast('This browser has no WebGPU, so chats will use cloud AI. Use Chrome or Edge on a PC, or Safari on iOS 26+.');
   });
+  await checkServerAI();
+  const localBtn = document.getElementById('engine-local');
+  if (localBtn) localBtn.hidden = !serverAI.local;
   syncEngineButtons();
   const gpu = await hasWebGPU();
-  let keyed = false;
-  try { keyed = (await (await fetch('/api/ai-status')).json()).keyed; } catch {}
+  const engine = aiEngine();
   if (statusEl) {
-    statusEl.textContent = aiEngine() === 'device' && gpu
-      ? 'On-device AI ready: uncensored, unlimited and private.'
-      : keyed ? 'Cloud AI with the server API key.' : 'Free cloud AI (1 reply per 45s). Switch to On-device for unlimited, unfiltered chat.';
+    statusEl.textContent = engine === 'local'
+      ? `PC AI active (${serverAI.localModel}): uncensored roleplay model on your graphics card. Unlimited and private.`
+      : engine === 'device' && gpu
+        ? 'On-device AI ready: uncensored, unlimited and private.'
+        : serverAI.keyed ? 'Cloud AI with the server API key.' : 'Free cloud AI (1 reply per 45s). Switch to On-device for unlimited, unfiltered chat.';
   }
 }
 

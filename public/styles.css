@@ -772,3 +772,4 @@ html, body {
 .typing-status:empty { display: none; }
 .chat-retry { align-self: center; display: flex; align-items: center; gap: 10px; margin: 8px auto; padding: 8px 14px; border-radius: 999px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); color: var(--text-secondary); font-size: 12px; }
 .chat-retry button { border: none; border-radius: 999px; padding: 5px 12px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+.engine-btn[hidden] { display: none !important; }
