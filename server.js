@@ -288,6 +288,8 @@ async function serverReply(system, history, maxTokens, name, providers = [callOl
   return last;
 }
 
+app.get('/api/ping', (req, res) => res.type('text').send('ok'));
+
 app.get('/api/ai-status', async (req, res) => {
   const ai = await findLocalAI();
   res.json({ local: !!ai, localModel: ai?.model || null, keyed: !!AI_API_KEY, model: AI_API_KEY ? AI_MODEL : null });
@@ -417,4 +419,14 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`PolyBuzz server listening on http://0.0.0.0:${PORT}`);
+  // Render's free plan sleeps after 15 minutes without visitors. Visiting our own public
+  // address every 8 minutes counts as a visitor, so the site stays up 24/7.
+  // (Render sets RENDER_EXTERNAL_URL; on a PC this does nothing.)
+  const selfUrl = process.env.RENDER_EXTERNAL_URL;
+  if (selfUrl) {
+    setInterval(() => {
+      fetch(`${selfUrl}/api/ping`, { signal: AbortSignal.timeout(30000) }).catch((e) => console.warn('keep-awake ping failed:', e.message));
+    }, 8 * 60 * 1000);
+    console.log(`Keep-awake: pinging ${selfUrl} every 8 minutes`);
+  }
 });
