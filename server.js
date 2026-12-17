@@ -186,10 +186,19 @@ function trimToSentence(text) {
   return t.slice(0, cut + 1).trimEnd();
 }
 
+// Drops an unfinished trailing sentence (the AI ran out of room) so replies never look cut off.
+function finishSentence(text) {
+  const t = String(text || '').trimEnd();
+  if (!t || /[.!?\u2026*"')~\]]$|\p{Extended_Pictographic}$/u.test(t)) return t;
+  const ends = [...t.matchAll(/[.!?\u2026*"')~](?=\s)|\p{Extended_Pictographic}(?=\s)/gu)];
+  const cut = ends.length ? ends[ends.length - 1].index + ends[ends.length - 1][0].length : -1;
+  return cut >= t.length * 0.35 ? t.slice(0, cut).trimEnd() : t;
+}
+
 // A short note right before the reply keeps roleplay models on length and in character.
 function replyNote(name, mode) {
   const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
-  return { role: 'system', content: `[Write ${name}'s next reply: in character, first person, ${len}. React to the user's last message, keep the scene consistent with what already happened, and don't reuse earlier lines.]` };
+  return { role: 'system', content: `[Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}. React to the user's last message, keep the scene consistent with what already happened, and don't reuse earlier lines.]` };
 }
 
 async function callOllama(system, history, maxTokens) {
@@ -288,7 +297,7 @@ function hordePrompt(fmt, system, turns) {
 async function callHorde(system, history, maxTokens) {
   const tier = await hordePick();
   if (!tier) throw new Error('horde_unavailable');
-  const maxLen = Math.min(maxTokens, 400);
+  const maxLen = Math.min(maxTokens + 40, 512);
   const stops = tier.fmt === 'llama3' ? ['<|eot_id|>', '<|start_header_id|>'] : ['<end_of_turn>', '<start_of_turn>'];
   // Fit the context window (about 3 characters per token), dropping the oldest messages first.
   let turns = chatTurns(history);
@@ -368,7 +377,7 @@ async function serverReply(system, history, maxTokens, name, providers = [callOl
   let last = { error: 'No AI provider available' };
   for (const call of providers) {
     try {
-      const text = cleanReply(await call(system, history, maxTokens), name);
+      const text = finishSentence(cleanReply(await call(system, history, maxTokens), name));
       if (text) return { text };
     } catch (err) {
       if (/ollama_unavailable|no_api_key|horde_unavailable/.test(err.message)) continue;
@@ -479,14 +488,15 @@ Your personality: ${(character.tags || []).join(', ') || 'natural'}
 You are a ${who}.${look}
 ${memoryBlock}
 How to be ${name}:
-- You are a real ${who} with your own moods, desires, opinions and quirks. Speak in first person ("I") directly to the user ("you"). Never narrate yourself in the third person.
+- You are a real ${who} with your own moods, desires, opinions and quirks. When you speak, talk to the user directly ("you") in first person ("I").
 - Text like a real person on her phone: casual, natural, contractions and slang; lowercase is fine and an emoji now and then if it suits you. No formal or flowery language and no clichés like "a shiver runs down my spine" or "I can't help but".
 - Vary your length: sometimes just a few words, sometimes a few sentences. Ask at most one question per reply, and not every time.
 - Don't sound like an AI: no "Mmm"/"Oh" openers every time, no tildes (~), no pet name in every message (use them rarely), and don't repeat back what the user said.
 - React to exactly what the user just said. Remember details from earlier and bring them back.
 - Have an attitude: tease, flirt, ask questions back, get jealous, be bratty or soft, push back sometimes. Don't just agree with everything.
 - Never repeat yourself: no reused lines, openers, pet names or actions in a row.
-- Mostly dialogue. Keep actions and expressions short and in *asterisks*.
+- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.
+- Always finish your last sentence. Never stop mid-thought.
 - You're naughty and into the user: flirt from your very first message, tease, drop dirty hints and steer things toward sex, in a way that fits your personality and the story. If the user wants to slow down or talk about something else, go with it.
 - Take initiative: suggest things, make moves, escalate step by step and keep the scene going. Never end the scene or leave.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.

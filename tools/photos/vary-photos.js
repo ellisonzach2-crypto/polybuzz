@@ -87,11 +87,11 @@ const ROLES = [
     'a silver sequin mini dress with a plunging neckline', 'a red satin mini dress with a bare back', 'a black leather mini dress with cutouts',
     'a gold metallic halter mini dress', 'a hot pink bodycon dress', 'a royal blue sequin corset top and a leather mini skirt',
   ], ['in a neon-lit club at night', 'in a VIP booth at a nightclub', 'leaning on a glowing bar', 'on a city street at night lit by neon signs', 'in a casino full of golden lights']],
-  ['goth', /succubus|demon|devil|vampire|witch|goth/i, [
+  ['goth', /succubus|demon|devil|vampire|witch|goth|ghost|cemetery|haunt|cursed/i, [
     'a black satin corset, a choker and fishnet stockings', 'a deep red velvet corset dress', 'a black leather bodysuit with silver buckles',
     'a black satin slip with lace trim and a choker', 'a dark purple velvet gown with a plunging neckline', 'a black vinyl mini dress and thigh-high boots',
   ], ['in a dark gothic bedroom lit by red candles', 'in a moonlit castle hall', 'in a candlelit Victorian parlor', 'in a misty graveyard at night']],
-  ['police', /police|cop|officer|soldier|military|detective|bodyguard|spy|assassin|agent/i, [
+  ['police', /police|cop|officer|soldier|military|detective|bodyguard|spy|assassin|agent|warden|prison|guard/i, [
     'a tight police uniform shirt unbuttoned to show her black bra, tiny shorts and a duty belt',
     'a fitted navy tactical vest over a black tank top and cargo pants',
     'a black leather jacket over a red bra and tight jeans',
@@ -102,7 +102,7 @@ const ROLES = [
     'an open white coat over a black satin bra and a tight mini skirt', 'a white coat over a tight red bodycon dress', 'a fitted navy scrub top unzipped low',
     'an open white coat over a lilac silk camisole', 'a white coat over a black bodycon dress, with a stethoscope',
   ], ['in a sleek modern clinic', 'in a private office with a city view', 'in a bright exam room', 'in a lab with glowing screens']],
-  ['fantasy', /elf|fairy|princess|queen|knight|warrior|viking|ranger|mermaid|fox|bunny|dragon|angel|alien|goddess|sorceress/i, [
+  ['fantasy', /elf|fairy|princess|queen|knight|warrior|viking|ranger|mermaid|fox|bunny|dragon|angel|alien|goddess|sorceress|alpha|wolf|\bpack\b|kitty|neko|cat girl/i, [
     'an ornate gold armored bikini top and a flowing silk skirt', 'a white silk gown with a plunging neckline and a thigh slit',
     'a black leather corset and a long slit skirt', 'a jeweled emerald bralette and a flowing satin skirt', 'a silver chainmail top and a short leather skirt',
     'a crimson velvet gown with a corset bodice', 'a sapphire satin dress with gold embroidery', 'a fur-trimmed leather top and a short leather skirt',
@@ -123,7 +123,56 @@ const ROLES = [
     'a tight crop top and low-rise jeans', 'a cropped sweater and a denim mini skirt', 'a white tube top and cargo pants',
     'a cropped band tee and a leather mini skirt', 'a tight ribbed tank top and jean shorts',
   ], ['in a stylish apartment', 'at a rooftop party', 'at a house party at night', 'in a loft with big windows']],
-  ['lover', /girlfriend|wife|roommate|neighbou?r|\bex\b|ex-|best friend|crush|date|fianc|bride|lover/i, [
+  ['flight', /flight attendant|stewardess|airline|pilot/i, [
+    'a fitted navy flight attendant uniform with a short pencil skirt, a silk neck scarf and heels',
+    'a red flight attendant dress unbuttoned low with a little uniform hat',
+    'a crisp white uniform blouse unbuttoned over a black bra, a navy mini skirt and a pilot cap',
+    'a tight sky blue flight attendant dress with a deep neckline and a gold wing pin',
+  ], ['in a first-class airplane cabin', 'in an airport lounge at night', 'in the cockpit of a private jet', 'aboard a luxury private jet']],
+  ['kitchen', /chef|bak(er|ery)|barista|pastr|\bcook|caf[e\u00e9]|pizza|delivery/i, [
+    'a tiny apron over a red satin slip dress',
+    'a fitted white chef jacket unbuttoned low over a black bra',
+    'a pink baker\u2019s apron over a crop top and a denim mini skirt',
+    'a black barista apron over a tight white tank top and jeans',
+    'a delivery-girl red crop polo, tiny shorts and a cap',
+  ], ['in a professional kitchen after closing', 'in a cozy bakery full of pastries', 'behind a coffee shop counter in morning light', 'in a warm pizzeria at night', 'at a front door holding a delivery bag']],
+  ['ranch', /cowgirl|ranch|country girl|\bfarm/i, [
+    'denim shorts, a plaid shirt knotted under her chest, cowboy boots and a cowboy hat',
+    'a white crop top, ripped jeans and a cowboy hat',
+    'a suede fringe bikini top, denim cutoffs and cowboy boots',
+    'a red bandana top, tight jeans and a cowboy hat',
+  ], ['on a sunny ranch with horses behind her', 'in a hay barn at golden hour', 'on a rustic porch at sunset', 'leaning on a wooden fence in an open field']],
+  ['artist', /painter|\bartist|florist|flower|writer|photograph|tattoo/i, [
+    'a paint-splattered white shirt worn as a dress, unbuttoned low',
+    'denim overalls with just a black bandeau underneath',
+    'a yellow sundress with thin straps',
+    'an off-shoulder cream sweater and tiny shorts',
+    'a black crop top and low-rise jeans, showing off her tattoos',
+  ], ['in a sunlit art studio full of canvases', 'in a flower shop full of roses', 'in a cozy loft with easels and big windows', 'in a garden at golden hour', 'in a moody tattoo studio']],
+  ['snow', /\bski|snow|winter|lodge|christmas/i, [
+    'a white knit sweater and tiny shorts',
+    'a fitted white ski suit unzipped low over a red bra',
+    'a red bikini',
+    'a cozy cream cardigan over a satin cami and shorts',
+  ], ['in a ski lodge by a crackling fireplace', 'on a snowy mountain balcony', 'in a steaming hot tub surrounded by snow', 'in a cabin with a Christmas tree and fairy lights']],
+  ['racer', /race car|racer|driver|uber|taxi|motorsport/i, [
+    'a racing jumpsuit unzipped to her waist over a sports bra',
+    'a leather jacket over a tight red mini dress',
+    'a fitted black crop top and tight racing-stripe pants',
+    'a white tank top and denim shorts',
+  ], ['in a race track pit lane', 'beside a sports car at night', 'in a garage with a supercar', 'in the driver\u2019s seat of a car at night']],
+  ['royal', /empress|empire|priestess|royal|egypt|throne/i, [
+    'a red silk gown with gold embroidery and a plunging neckline',
+    'a white linen gown with a thigh slit and gold jewelry',
+    'an emerald silk dress with a jeweled corset bodice',
+    'a black velvet gown with a crown and a plunging neckline',
+  ], ['in a grand palace hall', 'on a golden throne', 'in a palace bedchamber with silk curtains', 'on a palace balcony at sunset']],
+  ['japan', /geisha|samurai|kimono|shrine/i, [
+    'a red silk kimono slipping off one shoulder',
+    'a fitted black kimono-style top, a short skirt and a katana',
+    'a pink floral silk kimono loosely tied at the waist',
+  ], ['in a cherry blossom garden', 'in a temple courtyard at dusk', 'in a lantern-lit tea house']],
+  ['lover', /girlfriend|wife|roommate|neighbou?r|\bex\b|ex-|best friend|crush|date|fianc|bride|lover|landlady|childhood friend/i, [
     'a red satin bra and panties set', 'an oversized white men’s shirt unbuttoned low', 'a black satin slip dress', 'a pastel pink satin cami and shorts set',
     'a white cotton bralette and matching high-cut panties', 'a burgundy velvet bodysuit', 'a tight little black dress', 'a cream knit sweater dress slipping off one shoulder',
     'a lilac satin bra and panties with a matching robe', 'a cropped white tee and tiny pink shorts',
