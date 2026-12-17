@@ -37,9 +37,7 @@ if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const avatarCache = new Map();
 
-function getChatsFile() { return path.join(DATA_DIR, 'chats.json'); }
 function getCustomCharsFile() { return path.join(DATA_DIR, 'custom-characters.json'); }
-function getMemoriesFile() { return path.join(DATA_DIR, 'memories.json'); }
 
 async function readJSON(filepath, fallback) {
   try {
@@ -95,24 +93,16 @@ app.get('/api/avatar/:id', async (req, res) => {
   res.status(404).json({ error: 'avatar_not_found' });
 });
 
-app.get('/api/chats', async (req, res) => {
-  res.json(await readJSON(getChatsFile(), {}));
-});
-
-app.post('/api/chats', async (req, res) => {
-  const { characterId, messages } = req.body;
-  if (!characterId) return res.status(400).json({ error: 'missing_character_id' });
-  const chats = await readJSON(getChatsFile(), {});
-  chats[characterId] = messages;
-  await writeJSON(getChatsFile(), chats);
-  res.json({ ok: true });
-});
+// Custom characters are kept in each visitor's browser. This server copy is only read on the PC app (localhost),
+// to bring over characters made before that change; on the website it would show everyone's characters to everyone.
+const isLocalRequest = (req) => ['localhost', '127.0.0.1', '::1'].includes(req.hostname);
 
 app.get('/api/custom-characters', async (req, res) => {
-  res.json(await readJSON(getCustomCharsFile(), []));
+  res.json(isLocalRequest(req) ? await readJSON(getCustomCharsFile(), []) : []);
 });
 
 app.post('/api/custom-characters', async (req, res) => {
+  if (!isLocalRequest(req)) return res.status(410).json({ error: 'saved_in_browser' });
   const chars = await readJSON(getCustomCharsFile(), []);
   const newChar = { ...req.body, id: 'custom-' + Date.now(), chatCount: 0 };
   chars.push(newChar);
@@ -121,35 +111,18 @@ app.post('/api/custom-characters', async (req, res) => {
 });
 
 app.delete('/api/custom-characters/:id', async (req, res) => {
+  if (!isLocalRequest(req)) return res.json({ ok: true });
   let chars = await readJSON(getCustomCharsFile(), []);
   chars = chars.filter(c => c.id !== req.params.id);
   await writeJSON(getCustomCharsFile(), chars);
   res.json({ ok: true });
 });
 
-app.get('/api/memories/:characterId', async (req, res) => {
-  const memories = await readJSON(getMemoriesFile(), {});
-  res.json({ memories: memories[req.params.characterId] || '' });
-});
-
-app.post('/api/memories', async (req, res) => {
-  const { characterId, memories } = req.body;
-  const all = await readJSON(getMemoriesFile(), {});
-  all[characterId] = memories;
-  await writeJSON(getMemoriesFile(), all);
-  res.json({ ok: true });
-});
-
 app.post('/api/extract-memories', async (req, res) => {
-  const { characterId, messages, character, existingMemories } = req.body;
+  const { messages, character, existingMemories, engine } = req.body;
   try {
-    const result = await extractMemories(messages || [], character || { name: 'Character' }, existingMemories || '');
-    if (result) {
-      const all = await readJSON(getMemoriesFile(), {});
-      all[characterId] = result;
-      await writeJSON(getMemoriesFile(), all);
-      return res.json({ memories: result });
-    }
+    const result = await extractMemories(messages || [], character || { name: 'Character' }, existingMemories || '', engine);
+    if (result) return res.json({ memories: result });
   } catch (err) {
     console.error('Memory extraction failed:', err.message);
   }
@@ -372,6 +345,12 @@ async function callPollinations(system, history, maxTokens) {
   throw err;
 }
 
+// The PC's own AI first unless the user picked the cloud AI in Settings.
+function aiProviders(engine) {
+  const all = [callOllama, callKeyed, callHorde, callPollinations];
+  return engine === 'cloud' ? all.filter((p) => p !== callOllama) : all;
+}
+
 // Returns { text } or { error, retryAfter }.
 async function serverReply(system, history, maxTokens, name, providers = [callOllama, callKeyed, callHorde, callPollinations]) {
   let last = { error: 'No AI provider available' };
@@ -396,28 +375,26 @@ app.get('/api/ai-status', async (req, res) => {
 });
 
 app.post('/api/chat', async (req, res) => {
-  const { messages = [], character = { name: 'Character' }, mode, memories, prepareOnly } = req.body;
-  const charMemories = memories || (character?.id ? (await readJSON(getMemoriesFile(), {}))[character.id] || '' : '');
-  const system = buildSystemPrompt(character, mode, charMemories);
+  const { messages = [], character = { name: 'Character' }, mode, memories, prepareOnly, engine } = req.body;
+  const system = buildSystemPrompt(character, mode, memories || '');
   const history = formatHistory(messages, prepareOnly ? 16 : 30);
   if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, [...history, replyNote(character.name || 'Character', mode)], MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name);
+  const out = await serverReply(system, [...history, replyNote(character.name || 'Character', mode)], MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name, aiProviders(engine));
   if (out.text) return res.json({ response: out.text });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
 
 app.post('/api/group-chat', async (req, res) => {
-  const { messages = [], characters = [], mode, currentCharacter, prepareOnly } = req.body;
+  const { messages = [], characters = [], mode, currentCharacter, prepareOnly, engine, memories = '' } = req.body;
   const char = currentCharacter || characters[0] || { name: 'Character' };
   const otherNames = characters.filter((c) => c.id !== char.id).map((c) => c.name).join(', ');
-  const memories = (await readJSON(getMemoriesFile(), {}))[char.id] || '';
   const groupNote = otherNames
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
     : 'You are in a group chat with the user. React directly to the latest message.';
   const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories);
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
   if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, [...history, replyNote(char.name || 'Character', mode)], Math.min(MAX_TOKENS[mode] || 260, 400), char.name);
+  const out = await serverReply(system, [...history, replyNote(char.name || 'Character', mode)], Math.min(MAX_TOKENS[mode] || 260, 400), char.name, aiProviders(engine));
   if (out.text) return res.json({ response: out.text.replace(/^\[[^\]]+\]:\s*/, '') });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
@@ -509,11 +486,11 @@ How to be ${name}:
 ${modeInstructions[mode] || modeInstructions.standard}`;
 }
 
-async function extractMemories(messages, character, existingMemories) {
+async function extractMemories(messages, character, existingMemories, engine) {
   const recent = messages.slice(-20).map((m) => `${m.role === 'user' ? 'User' : character.name}: ${m.content}`).join('\n');
   const system = 'You extract concise facts about the user from a chat so a character can remember them later. Output only short bullet points.';
   const prompt = `${existingMemories ? `Existing memories:\n${existingMemories}\n\n` : ''}Recent chat:\n${recent}\n\nReturn up to 15 short bullet points with the most important facts (names, preferences, events, relationship details).`;
-  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, [callOllama, callKeyed, callHorde]);
+  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, aiProviders(engine).filter((p) => p !== callPollinations));
   return out.text || null;
 }
 

@@ -1,5 +1,6 @@
-// Gives every character photo its own look: outfit (with a real color), place, camera style,
+// Gives every character photo its own real-looking phone photo: outfit (with a real color), place, camera style,
 // framing, pose, expression, hairstyle, face detail, makeup and body type.
+// Only a couple of characters per tag get sexy outfits; everyone else wears normal, fitted clothes.
 // Usage: node vary-photos.js APP_JS OUT_MANIFEST [--write]
 // --write also updates each character's `look` (hair style + face detail) so chat selfies match.
 // Photos stay non-nude (opaque, colored clothing) and everyone is a grown woman (25+ in the prompt).
@@ -190,25 +191,64 @@ const DEFAULT = ['other', null, [
   'in a cabin by a fireplace', 'on a city rooftop at night', 'in a greenhouse full of plants', 'outside a Paris café at dusk', 'in the desert at sunset',
   'in a penthouse at night', 'in a cozy living room on a rainy day', 'on a wooden pier at sunset', 'in a dressing room lined with mirrors']];
 
+// Everyday clothes for everyone who isn't in the sexy set: normal, fitted and flattering, so she still looks hot.
+const NORMAL = {
+  nurse: ['fitted navy blue scrubs with a stethoscope around her neck', 'fitted ceil blue scrubs and a hospital ID badge', 'fitted teal scrubs, her hair tied back',
+    'fitted wine-red scrubs under an open white cardigan', 'fitted black scrubs and a stethoscope', 'fitted lavender scrubs and a lanyard'],
+  sister: ['a fitted white tee tucked into high-waisted mom jeans', 'a cropped grey hoodie and black leggings', 'a little floral sundress', 'a snug ribbed tank top and baggy cargo pants',
+    'an oversized varsity jacket over a fitted tee and jeans', 'a fitted black turtleneck and a plaid mini skirt', 'a cozy knit sweater and denim shorts', 'a matching beige sweatsuit'],
+  mom: ['a fitted cream turtleneck sweater and high-waisted jeans', 'a snug camel knit sweater dress', 'a white linen shirt and fitted trousers', 'a fitted black wrap dress',
+    'a floral midi sundress', 'a silk blouse tucked into a pencil skirt', 'a fitted ribbed long-sleeve top and leggings', 'a belted denim shirt dress'],
+  maid: ['a classic knee-length black maid uniform with a white apron', 'a grey housekeeping dress with a white collar and apron', 'a navy maid dress with a white apron'],
+  teacher: ['a fitted cream blouse and a black pencil skirt, with glasses', 'a snug knit sweater and a plaid skirt, with glasses', 'a tailored blazer over a fitted white tee and trousers', 'a fitted sweater dress and thin glasses'],
+  office: ['a tailored navy pantsuit with a silk blouse', 'a fitted grey blazer dress', 'a crisp white shirt tucked into high-waisted trousers', 'a fitted black sheath dress and a blazer',
+    'a silk blouse and a pencil skirt', 'a beige trench coat over a fitted dress'],
+  gym: ['a matching black sports bra and leggings set', 'a fitted tank top and running shorts', 'a sage green workout set', 'a zip-up track jacket over a sports bra and leggings', 'a fitted grey crop top and yoga pants'],
+  beach: ['a white linen cover-up over a bikini', 'a one-piece swimsuit and a sun hat', 'a flowy sundress and sandals', 'a bikini top and denim shorts', 'a sporty one-piece swimsuit'],
+  club: ['a little black dress', 'a satin slip dress and a leather jacket', 'a sequin top and fitted jeans', 'a fitted red dress', 'a black bodysuit and high-waisted trousers'],
+  goth: ['a black lace long-sleeve dress', 'a leather jacket, a band tee and ripped black jeans', 'a black velvet dress and a choker', 'a long black coat over a fitted black dress'],
+  police: ['a fitted police uniform with a duty belt', 'a fitted black tactical uniform', 'a leather jacket and dark jeans', 'a fitted suit with a badge on her belt', 'a fitted military uniform'],
+  doctor: ['a white lab coat over a fitted blouse and trousers', 'fitted navy scrubs and a white coat', 'a white coat over a fitted sweater dress', 'fitted surgical scrubs and a scrub cap'],
+  fantasy: ['an elegant flowing gown', 'fitted leather armor', 'a hooded traveling cloak over a fitted tunic', 'a silver embroidered gown', 'a fitted velvet dress and a cloak'],
+  rich: ['an elegant evening gown', 'a tailored white pantsuit', 'a designer cocktail dress', 'a cashmere coat over a silk dress', 'a fitted satin midi dress'],
+  gamer: ['an oversized hoodie and shorts, with a gaming headset', 'a fitted graphic tee and jeans', 'a cropped hoodie and joggers', 'a cozy cardigan and a gaming headset'],
+  biker: ['a leather jacket, a white tee and jeans', 'a denim jacket and black jeans', 'mechanic overalls tied at the waist over a tank top', 'a leather jacket and leather pants'],
+  college: ['a cropped sweater and jeans', 'a fitted hoodie and leggings', 'a plaid skirt and a fitted sweater', 'a denim jacket over a sundress', 'a fitted tee and a mini skirt'],
+  flight: ['a fitted navy flight attendant uniform with a neck scarf', 'a red flight attendant uniform and a little hat', 'a fitted pilot uniform with a white shirt and tie'],
+  kitchen: ['a white chef jacket', 'a black apron over a white tee and jeans', 'a pink apron over a sundress', 'a barista apron over a fitted sweater'],
+  ranch: ['a plaid shirt, jeans, cowboy boots and a cowboy hat', 'a denim shirt and jeans with a cowboy hat', 'a fitted tank top and jeans with cowboy boots', 'a sundress and cowboy boots'],
+  artist: ['paint-splattered overalls over a white tee', 'a linen sundress', 'an oversized shirt and jeans', 'a fitted black tee and jeans, showing her tattoos'],
+  snow: ['a cozy knit sweater and leggings', 'a white ski jacket and a beanie', 'a fitted turtleneck and a scarf', 'a puffer jacket and a knit hat'],
+  racer: ['a racing suit', 'a leather jacket and jeans', 'a fitted tee and cargo pants', 'a racing jacket over a tank top'],
+  royal: ['an embroidered silk gown and a tiara', 'a velvet gown and a jeweled crown', 'a white linen gown with gold jewelry', 'an emerald silk gown'],
+  japan: ['a red silk kimono', 'a pink floral kimono', 'a dark blue yukata', 'a black kimono with a gold obi'],
+  lover: ['a fitted white tee and high-waisted jeans', 'a cozy oversized sweater and leggings', 'a little floral sundress', 'a fitted black turtleneck and a mini skirt',
+    'a satin blouse and jeans', 'a cozy cardigan over a fitted tank top', 'a denim jacket over a sundress', 'a ribbed knit dress'],
+  other: ['a fitted white tee and high-waisted jeans', 'a little black dress', 'a floral sundress', 'a cozy knit sweater and a mini skirt', 'a leather jacket over a fitted top',
+    'a fitted turtleneck and trousers', 'a satin slip dress and a denim jacket', 'a cropped cardigan and jeans', 'a ribbed knit dress', 'a linen shirt and shorts'],
+};
+
+// Real-photo looks: phone pictures and snapshots, not studio or magazine shots, so nobody looks AI-made.
 const CAMERAS = [
-  'A candid iPhone photo in natural light', 'A professional fashion editorial photo shot on a Canon EOS R5 with an 85mm lens',
-  'A 35mm film photo with soft grain and warm Kodak Portra tones', 'A luxury boudoir photo in soft window light', 'A mirror selfie taken on a phone',
-  'A golden-hour photo shot on a Sony A7 IV with a 50mm lens', 'A cinematic photo with moody color grading', 'A glossy magazine-cover photo with soft studio lighting',
-  'A high-end fashion campaign photo', 'A casual Instagram photo taken by a friend', 'A dreamy photo with soft backlight and gentle lens flare',
+  'A candid iPhone photo in natural daylight', 'A casual photo taken by a friend on an iPhone', 'A mirror selfie taken on an iPhone', 'A front-camera selfie at arm\'s length',
+  'An unedited smartphone snapshot in soft indoor light', 'A candid phone photo at golden hour', 'A casual Instagram photo in natural light', 'A 35mm film snapshot with soft grain',
 ];
+const SEXY_CAMERAS = ['A boudoir photo in soft window light, shot on a phone', 'A late-night iPhone photo with the phone flash on'];
 const FRAMING = ['Medium shot from the thighs up', 'Three-quarter shot from the knees up', 'Close-up portrait from the waist up', 'Medium shot from a slightly low angle', 'Medium shot from the hips up'];
 const POSES = ['leaning toward the camera', 'looking back over her shoulder', 'running one hand through her hair', 'leaning against a wall', 'sitting with her legs crossed',
-  'standing with one hand on her hip', 'lying on her side propped up on one elbow', 'kneeling with her back arched', 'stretching her arms above her head',
-  'leaning forward with her hands on her knees', 'twirling a strand of her hair', 'playing with her necklace', 'sitting on the edge of a table',
-  'walking toward the camera', 'slipping one strap off her shoulder', 'resting her chin on her hand'];
-const EXPRESSIONS = ['a playful smirk', 'a sultry, half-lidded gaze', 'a soft, sexy smile', 'a teasing bite of her lower lip', 'a soft, inviting smile',
-  'a confident, intense stare', 'a flirty wink', 'a teasing pout', 'a shy smile as she glances away', 'a mischievous grin', 'a dreamy look', 'parted lips and a smoldering look'];
+  'standing with one hand on her hip', 'twirling a strand of her hair', 'playing with her necklace', 'sitting on the edge of a table', 'walking toward the camera',
+  'resting her chin on her hand', 'tucking her hair behind her ear', 'holding a coffee cup', 'laughing at something off camera'];
+const SEXY_POSES = ['lying on her side propped up on one elbow', 'kneeling with her back arched', 'stretching her arms above her head', 'leaning forward with her hands on her knees',
+  'slipping one strap off her shoulder', 'looking back over her shoulder', 'leaning toward the camera'];
+const EXPRESSIONS = ['a playful smirk', 'a warm, natural smile', 'a relaxed smile', 'a confident look', 'a soft smile', 'a flirty look', 'a mischievous grin', 'a big genuine laugh', 'a dreamy look'];
+const SEXY_EXPRESSIONS = ['a sultry, half-lidded gaze', 'a soft, sexy smile', 'a teasing bite of her lower lip', 'a flirty wink', 'a teasing pout', 'parted lips and a smoldering look'];
 const MOOD = [[/Shy/, 'a shy, blushing smile'], [/Cold/, 'a cool, intense stare'], [/Dominant/, 'a commanding, confident gaze'], [/Tsundere/, 'an annoyed-but-flirty pout'],
   [/Yandere/, 'an intense, obsessive smile'], [/Naughty/, 'a naughty, teasing smile'], [/Flirtatious/, 'a flirty look and a playful smirk'], [/Caring|Sweet/, 'a warm, inviting smile'], [/Funny/, 'a cheeky grin']];
 const FEATURES = ['light freckles across her nose and cheeks', 'a small beauty mark above her lip', 'high sculpted cheekbones', 'a soft heart-shaped face', 'a sharp, defined jawline',
   'naturally full lips', 'deep dimples', 'striking almond-shaped eyes', 'a cute upturned nose', 'thick, bold eyebrows', 'a tiny nose stud', 'long dark lashes',
   'a strong, elegant nose', 'catlike eyes', 'a gorgeous glowing smile', 'a few faint freckles on her shoulders'];
-const MAKEUP = ['natural, barely-there makeup', 'smoky eye makeup', 'bold red lipstick', 'sharp winged eyeliner', 'glossy nude lips', 'soft pink blush and glossy lips', 'a bronzed, glowing look', 'dramatic lashes and berry lips'];
+const MAKEUP = ['natural, barely-there makeup', 'light everyday makeup', 'mascara and glossy nude lips', 'soft pink blush', 'subtle winged eyeliner', 'a bronzed, sun-kissed glow', 'no makeup at all'];
+const SEXY_MAKEUP = ['smoky eye makeup', 'glossy nude lips', 'subtle winged eyeliner', 'a bronzed, sun-kissed glow', 'berry-tinted lips'];
 const BODY = ['a slim, toned figure', 'an athletic body with toned abs', 'a curvy hourglass figure', 'a tall, long-legged model figure', 'a voluptuous figure with wide hips', 'a fit, sculpted body', 'soft curves and a full bust'];
 const HAIR_STYLES = ['in long, loose beach waves', 'in a sleek high ponytail', 'in a messy low bun with face-framing strands', 'in a chic shoulder-length bob', 'in long, voluminous blowout curls',
   'slicked back', 'swept over one shoulder', 'in a long braid over one shoulder', 'with curtain bangs', 'in tousled, just-woke-up waves', 'pinned up in an elegant updo',
@@ -218,25 +258,55 @@ const HAIR_COLORS = ['platinum blonde', 'golden blonde', 'honey blonde', 'strawb
 const COLOR_RE = new RegExp('\\b(' + HAIR_COLORS.join('|') + ')\\b', 'i');
 const EYES = ['blue', 'bright blue', 'green', 'hazel', 'grey', 'brown', 'ice-blue', 'dark brown'];
 
+// Sexy outfits for only a couple of characters in each tag (3 in the big tags); everyone else wears normal clothes.
+// Smallest tags pick first, and anyone already picked counts for all of her tags. Naughty/Seductive/Flirtatious go first.
+const SPECIAL = {
+  'hot-lauren-carter': {
+    look: '26-year-old Canadian woman, long sun-bleached blonde hair, blue eyes, a deep golden tan',
+    who: 'a stunningly beautiful 26-year-old Canadian woman with long sun-bleached blonde hair, blue eyes, a deep golden tan and a curvy hourglass figure with a large full bust, a tiny waist and a round, full butt',
+    outfit: 'a tiny white string bikini', place: 'by a backyard pool on a hot summer afternoon', camera: 'A candid iPhone photo in bright sunlight', pose: 'looking back over her shoulder',
+  },
+};
+const SEXY = new Set(Object.keys(SPECIAL));
+const spicy = (c) => (c.tags.includes('Naughty') ? 0 : c.tags.includes('Seductive') ? 1 : c.tags.includes('Flirtatious') ? 2 : /Pure|Cute|Shy|Softheart|Clumsy/.test(c.tags.join(' ')) ? 9 : 3);
+const tagCount = {};
+for (const c of C) for (const t of c.tags || []) tagCount[t] = (tagCount[t] || 0) + 1;
+for (const [tag, n] of Object.entries(tagCount).filter(([t]) => t !== 'Realistic').sort((a, b) => a[1] - b[1])) {
+  const want = n >= 40 ? 3 : n >= 3 ? 2 : 1;
+  const members = C.filter((c) => c.tags.includes(tag));
+  let have = members.filter((c) => SEXY.has(c.id)).length;
+  const cands = members.filter((c) => !SEXY.has(c.id) && spicy(c) < 9).sort((a, b) => spicy(a) - spicy(b) || h(a.id + tag) - h(b.id + tag));
+  for (const c of cands) { if (have >= want) break; SEXY.add(c.id); have++; }
+}
+
 const groupIdx = {};
 const manifest = [];
 let rewritten = 0;
 for (const c of C) {
   const role = `${c.name} ${c.description} ${(c.tags || []).join(' ')}`;
-  const [gname, , outfits, places] = ROLES.find(([, re]) => re.test(role)) || DEFAULT;
-  const i = (groupIdx[gname] = (groupIdx[gname] ?? h(gname) % 97) + 1);
-  const outfit = outfits[i % outfits.length];
-  const place = places[(i * 3 + Math.floor(i / outfits.length)) % places.length];
-  const k = c.id + ':v4';
-  const camera = pick(['fantasy'].includes(gname) || /two women/i.test(c.look) ? CAMERAS.filter((x) => !/selfie/.test(x)) : CAMERAS, k + 'cam');
-  const pose = /mirror selfie/.test(camera) ? 'holding her phone up to a big mirror' : pick(POSES, k + 'pose');
-  const tagMood = MOOD.find(([re]) => re.test((c.tags || []).join(' ')));
-  const expression = tagMood && h(k + 'mood') % 2 ? tagMood[1] : pick(EXPRESSIONS, k + 'exp');
+  const [gname, , sexyOutfits, places] = ROLES.find(([, re]) => re.test(role)) || DEFAULT;
+  const sexy = SEXY.has(c.id);
+  const sp = SPECIAL[c.id];
+  const outfits = sexy ? sexyOutfits : NORMAL[gname];
+  const gkey = gname + (sexy ? '+' : '');
+  const i = (groupIdx[gkey] = (groupIdx[gkey] ?? h(gkey) % 97) + 1);
+  const outfit = sp?.outfit || outfits[i % outfits.length];
+  const place = sp?.place || places[(i * 3 + Math.floor(i / outfits.length)) % places.length];
+  const k = c.id + ':v5';
+  const cams = sexy ? CAMERAS.concat(SEXY_CAMERAS) : CAMERAS;
+  const camera = sp?.camera || pick(['fantasy', 'royal'].includes(gname) || /two women/i.test(c.look) ? cams.filter((x) => !/selfie/.test(x)) : cams, k + 'cam');
+  const pose = sp?.pose || (/mirror selfie/.test(camera) ? 'holding her phone up to a big mirror' : /front-camera selfie/.test(camera) ? 'holding her phone out at arm\'s length'
+    : pick(sexy ? POSES.concat(SEXY_POSES) : POSES, k + 'pose'));
+  const tagMood = MOOD.find(([re]) => re.test((c.tags || []).join(' ')) && (sexy || !/naughty/.test(re.source.toLowerCase())));
+  const expression = tagMood && h(k + 'mood') % 2 ? tagMood[1] : pick(sexy ? EXPRESSIONS.concat(SEXY_EXPRESSIONS) : EXPRESSIONS, k + 'exp');
   const feature = pick(FEATURES, k + 'feat');
 
   let who;
   const m = c.look.match(/^(\d+)-year-old (.+?) woman,\s*(.+)$/);
-  if (m && !/two women/i.test(c.look)) {
+  if (sp) {
+    c.look = sp.look;
+    who = sp.who;
+  } else if (m && !/two women/i.test(c.look)) {
     const [, age, eth, rest] = m;
     const eyes = (rest.match(/([\w-]+(?: [\w-]+)?) eyes/) || [])[1] || pick(EYES, k + 'eyes');
     const hairText = rest.replace(/,?\s*[\w-]+(?: [\w-]+)? eyes.*$/, '').replace(/,\s*(light freckles|a small beauty|high sculpted|a soft heart|a sharp|naturally full|deep dimples|striking|a cute upturned|thick, bold|a tiny nose|long dark lashes|a strong|catlike|a wide, bright|a gorgeous glowing|a few faint).*$/, '');
@@ -257,12 +327,15 @@ for (const c of C) {
     who = `a stunningly beautiful ${age}-year-old ${c.look.replace(/^\d+-year-old\s*/, '').replace(/\b(cute|young|little|petite|girl|small)\b/gi, '').replace(/\s{2,}/g, ' ')}, with ${feature}`;
   }
   const two = /^two /.test(who);
-  const prompt = `${camera} of ${who}, ${pick(MAKEUP, k + 'mk')} and ${two ? 'gorgeous figures' : pick(BODY, k + 'body')}. ${two ? 'They are' : 'She is'} wearing ${outfit}, ${two ? 'posing close together' : pose}, ${place}, with ${expression}. ${two ? 'They are clearly grown women' : 'She is clearly a grown woman'} with mature adult facial features, confident and seductive. ${pick(FRAMING, k + 'frame')}, realistic skin texture with natural pores, sharp focus on the face, ultra realistic, not airbrushed.`;
-  manifest.push({ file: c.image.replace('/portraits/', ''), prompt, seed: h(k), group: gname });
+  const makeup = pick(sexy ? SEXY_MAKEUP : MAKEUP, k + 'mk');
+  const body = sp ? '' : ` and ${two ? 'gorgeous figures' : pick(BODY, k + 'body')}`;
+  const vibe = sexy ? 'confident and seductive' : 'confident, natural and effortlessly hot';
+  const prompt = `${camera} of ${who}, ${makeup}${body}. ${two ? 'They are' : 'She is'} wearing ${outfit}, ${two ? 'posing close together' : pose}, ${place}, with ${expression}. ${two ? 'They are clearly grown women' : 'She is clearly a grown woman'} with mature adult facial features, ${vibe}. ${pick(FRAMING, k + 'frame')}. A real, unretouched photo: natural skin texture with visible pores and tiny imperfections, flyaway hairs, realistic everyday lighting and shadows, ordinary background details, no filter, no airbrushing, no studio lighting, not CGI, looks exactly like a real photo of a real woman.`;
+  manifest.push({ file: c.image.replace('/portraits/', ''), prompt, seed: h(k), group: gname + (sexy ? '+sexy' : '') });
 }
 const counts = {};
 for (const e of manifest) counts[e.group] = (counts[e.group] || 0) + 1;
-console.log('characters', C.length, 'looks rewritten', rewritten, counts);
+console.log('characters', C.length, 'looks rewritten', rewritten, 'sexy', SEXY.size, counts);
 console.log('distinct prompts', new Set(manifest.map((e) => e.prompt)).size);
 if (flag === '--write') {
   const fmt = (c) => '{ ' + Object.entries(c).map(([k, v]) => k + ': ' + (Array.isArray(v) ? '[' + v.map((x) => JSON.stringify(x)).join(',') + ']' : JSON.stringify(v))).join(', ') + ' }';
