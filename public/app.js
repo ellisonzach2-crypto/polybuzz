@@ -1540,8 +1540,8 @@ function renderMessages() {
   const charName = state.currentCharacter?.name || 'Character';
   const charImg = state.currentCharacter?.image;
 
-  container.innerHTML = messages.map((m, i) => `
-    <div class="chat-bubble ${m.role === 'user' ? 'user' : 'char'}" style="animation-delay:${i * 0.05}s">
+  container.innerHTML = messages.map(m => `
+    <div class="chat-bubble ${m.role === 'user' ? 'user' : 'char'}">
       ${m.role !== 'user' && charImg ? `<img class="bubble-avatar" src="${charImg}" alt="" />` : ''}
       <div class="bubble-content">
         <div class="sender">${m.role === 'user' ? 'You' : escapeHtml(charName)}</div>

@@ -814,3 +814,16 @@ html, body {
   }
   #sidebar-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 99; }
 }
+
+/* Chat on phones: photos stay inside their bubble, and the name gets room in the header. */
+.bubble-content { min-width: 0; }
+.chat-scene-img { max-width: min(300px, 100%); height: auto; display: block; }
+.chat-messages { overflow-x: hidden; }
+@media (max-width: 768px) {
+  .chat-header { gap: 8px; }
+  .chat-mode-select { width: 84px; padding-left: 8px; padding-right: 4px; font-size: 12px; }
+  .chat-menu-btn { width: 32px; height: 32px; }
+  .chat-header-status { white-space: nowrap; }
+}
+/* Only the newest message fades in; replaying it for the whole chat made long chats flicker and lag. */
+.chat-bubble:not(:last-child) { animation: none; }
