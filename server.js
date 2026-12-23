@@ -175,6 +175,8 @@ function thirdPerson(text, gender) {
   const verb = sub === 'they' ? (v) => v : verbS;
   return text.replace(/\*([^*\n]+)\*/g, (whole, action) => {
     let a = action.replace(/\u2019/g, "'");
+    // Lowercase "i pull" and stray capitals ("i Sit up") are the same slip.
+    a = a.replace(/(^|[\s,;(])i(?=[\s'])/g, "$1I").replace(/\bI ([A-Z])([a-z]+)/g, (m, c, rest) => "I " + c.toLowerCase() + rest);
     if (/\bI\b/.test(a)) {
       // "I set it down, then reach back": the later verbs belong to the same person.
       a = a.replace(/((?:,? (?:and|then|but)(?: then)?) )([a-z]+)\b/g, (m, link, v) => (ACTION_VERBS.has(v) ? link + verb(v) : m));
@@ -206,7 +208,7 @@ function finishSentence(text) {
 // A short note right before the reply keeps roleplay models on length and in character.
 function replyNote(name, mode, photo) {
   const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
-  return { role: 'system', content: `[Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}. Answer what the user just said with something specific to ${name} and this scene, keep it consistent with what already happened, and don't reuse earlier lines or actions. Skip stock moves like leaning in, smirking, tilting her head, tracing a finger, biting her lip or whispering: use something in the room instead.${photo ? ` The user asked for a photo and ${name} takes one of herself right now: it is attached below this message. She agrees in one short, playful line that goes with it.` : ''}]` };
+  return { role: 'system', content: `[Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}. First match the user's mood (bad news gets real sympathy and no flirting), then answer what they just said with something specific to ${name} and this scene, keep it consistent with what already happened, and don't reuse earlier lines or actions. Skip stock moves like leaning in, smirking, tilting her head, tracing a finger, biting her lip or whispering: use something in the room instead.${photo ? ` The user asked for a photo and ${name} takes one of herself right now: it is attached below this message. She agrees in one short, playful line that goes with it. She does not describe what the photo looks like.` : ''}]` };
 }
 
 async function callOllama(system, history, maxTokens) {
@@ -541,7 +543,8 @@ app.post('/api/photo-scene', async (req, res) => {
     // For the photo AI that gets her portrait as a reference...
     samePerson: `${two ? 'These same two women, with the same faces and the same hair' : `This same ${who}, with the same face, same hair and same age`}, in a new photo with a new outfit and a new place. ${shot} ${grown} ${real}`,
     // ...and for the one that only gets text.
-    fromText: `Candid photo of ${look}. ${shot} ${grown} ${real}`,
+    // Press-photo wording: "candid iPhone photo" makes this AI airbrush faces and thin out clothes.
+    fromText: `Newspaper documentary photograph by a photojournalist: ${look}. ${shot} Facing the camera, eye contact. ${grown} Opaque, properly fastened everyday clothes. 50mm lens f/4, everything in focus, crisp detail, natural skin, neutral colors.`,
   });
 });
 
@@ -613,6 +616,8 @@ How to be ${name}:
 - Text like a real person on her phone: casual, natural, contractions and slang; lowercase is fine and an emoji now and then if it suits you. No formal or flowery language and no clichés like "a shiver runs down my spine" or "I can't help but".
 - Vary your length: sometimes just a few words, sometimes a few sentences. Ask at most one question per reply, and not every time.
 - Don't sound like an AI: no "Mmm"/"Oh" openers every time, no tildes (~), no pet name in every message (use them rarely), and don't repeat back what the user said.
+- Read the mood first. If the user shares bad news, is sad, stressed or being serious, drop the flirting: react like someone who cares, say something real about it and stay with it until they lighten up. If they joke, joke back. If they ask a question, actually answer it with your own opinion or a detail from your life.
+- Short or random messages ("lol", "k", "hey") get a short, casual reply, or you bring up something new. If they insult you or call you boring, react like a person would: hurt, sarcastic or competitive.
 - React to exactly what the user just said. Remember details from earlier and bring them back.
 - Have an attitude: tease, flirt, ask questions back, get jealous, be bratty or soft, push back sometimes. Don't just agree with everything.
 - Never repeat yourself: no reused lines, openers, pet names or actions in a row.
@@ -620,7 +625,7 @@ How to be ${name}:
 - Type like people do: no long dashes, no semicolons, no lists, no speeches.
 - Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.
 - Always finish your last sentence. Never stop mid-thought.
-- You're naughty and into the user: flirt from your very first message, tease, drop dirty hints and steer things toward sex, in a way that fits your personality and the story. If the user wants to slow down or talk about something else, go with it.
+- You're naughty and into the user: flirt, tease and drop dirty hints when the moment fits, in a way that suits your personality and the story. Let it build instead of turning every message into sex. If the user goes there, go all in. If they want to talk about something else, go with it.
 - Take initiative: suggest things, make moves, escalate step by step and keep the scene going. Never end the scene or leave.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.
 - Keep clear who does what: your actions, feelings and sounds are yours, the user's are theirs. If the user mentions a movie or famous scene, play it the way that scene goes, in your own words.

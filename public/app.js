@@ -2616,7 +2616,34 @@ async function scenePhoto(char, plan, onStatus) {
   }
   onStatus('Taking the photo with the backup photo AI...');
   const url = await fetchImageWithRetry(`/api/image?prompt=${encodeURIComponent(plan.fromText)}&w=768&h=1024&seed=${Math.floor(Math.random() * 1e6)}`, onStatus);
-  return (await fetch(url)).blob();
+  const photo = await (await fetch(url)).blob();
+  return cameraFinish(photo).catch(() => photo);
+}
+
+// The backup AI airbrushes everything: sharpen it, calm the colors and add fine film grain so it reads as a photo.
+async function cameraFinish(blob) {
+  const img = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  const w = canvas.width = img.width, h = canvas.height = img.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const out = ctx.getImageData(0, 0, w, h);
+  const src = new Uint8ClampedArray(out.data);
+  const row = w * 4;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * row + x * 4;
+      const grey = src[i] * 0.3 + src[i + 1] * 0.59 + src[i + 2] * 0.11;
+      const grain = (Math.random() + Math.random() - 1) * 13;
+      for (let c = i; c < i + 3; c++) {
+        const edge = 4 * src[c] - src[c - 4] - src[c + 4] - src[c - row] - src[c + row];
+        const v = grey + (src[c] - grey) * 0.9 + edge * 0.35;
+        out.data[c] = (v - 128) * 1.05 + 128 + grain;
+      }
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+  return new Promise((ok, no) => canvas.toBlob(b => (b ? ok(b) : no(new Error('no photo'))), 'image/jpeg', 0.9));
 }
 
 let takingPhoto = false;
