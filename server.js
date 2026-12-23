@@ -149,7 +149,42 @@ function cleanReply(text, name) {
   if (/<\|message\|>\s*\S/.test(out)) out = out.slice(out.lastIndexOf('<|message|>') + 11);
   out = out.replace(/<\|[a-z_]{2,30}\|>/gi, '').trim();
   if (name) out = out.replace(new RegExp(`^\\s*\\**${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\**\\s*:\\s*`, 'i'), '');
-  return out.replace(/^(assistant|character)\s*:\s*/i, '').trim();
+  return humanize(out.replace(/^(assistant|character)\s*:\s*/i, ''));
+}
+
+// Small slips that give an AI away: long dashes, trailing tildes, stray quotes around the whole reply.
+function humanize(text) {
+  let t = text.replace(/\s*\u2014\s*(?=["'*]|$)/gm, '...').replace(/\s*\u2014\s*/g, ', ').replace(/~+/g, '').trim();
+  if (/^"[^"]*"$/.test(t)) t = t.slice(1, -1);
+  t = t.replace(/(^|\*\s+|\n)(?:M+h?m+|O+h+|A+h+)[,.]*\s+(\p{L})/gu, (_, before, c) => before + c.toUpperCase());
+  return t.trim();
+}
+
+// *I grab my coat* -> *she grabs her coat*: actions are always in third person, even when the AI slips.
+const ACTION_VERBS = new Set(('add answer arch ask back bend bite blink blow blush bounce breathe brush bump bury carry catch check chew chuckle clap clear clench click climb close come cover cross cry cup curl cut dance dig dip drag drape draw drink drop duck eat edge exhale face fall fan fidget fill find fish fix flash flick flip flop fold follow freeze frown fumble gasp gesture get giggle give glance glare go grab grin grip groan guide hand hang hesitate hide hit hold hook hop hug huff hum inch inhale jab jerk joke jump keep kick kiss kneel knock laugh lay lead lean leave let lick lift light linger look loop lower make meet moan mouth move mumble murmur mutter nod nudge offer open pat pause peek peel perch pick pin place play plop point poke pop pour pout press pretend pull push put raise reach read rest return roll rub run rush scoff scoot scowl scratch set settle shake shift shiver shove show shrug shut sigh sip sit slap slide slip slouch smack smell smile smirk smooth snap snatch sniff snort spin splash squeeze stand stare start stay steal step stick stir stop straddle straighten stretch stride stroke swallow swat sway swing swipe take talk tap taste tear tease think throw thumb tie tighten tilt toss touch trace trail trip try tuck tug turn twirl twist type unbutton unfold unlock wag wait walk wander watch wave whisper wiggle wink wipe wrap yank yawn zip').split(' '));
+const PAST_OR_MODAL = /^(?:\w+ed|can|could|will|would|should|might|must|may|was|had|did|caught|left|took|gave|went|came|saw|said|got|made|knew|thought|found|felt|kept|held|told|ran|sat|stood|brought|bought|wore|threw|broke|stole|forgot|meant|heard|lost|wrote|drew|woke)$/i;
+function verbS(v) {
+  if (PAST_OR_MODAL.test(v)) return v;
+  const special = { am: 'is', are: 'is', have: 'has', do: 'does', go: 'goes', "don't": "doesn't", "haven't": "hasn't", "can't": "can't", "won't": "won't", "didn't": "didn't", "couldn't": "couldn't" }[v.toLowerCase()];
+  if (special) return special;
+  if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + 'ies';
+  return v + (/(?:s|x|z|ch|sh)$/.test(v) ? 'es' : 's');
+}
+function thirdPerson(text, gender) {
+  const [sub, own, obj, self, theirs] = gender === 'Male' ? ['he', 'his', 'him', 'himself', 'his'] : gender === 'Female' ? ['she', 'her', 'her', 'herself', 'hers'] : ['they', 'their', 'them', 'themself', 'theirs'];
+  const verb = sub === 'they' ? (v) => v : verbS;
+  return text.replace(/\*([^*\n]+)\*/g, (whole, action) => {
+    let a = action.replace(/\u2019/g, "'");
+    if (/\bI\b/.test(a)) {
+      // "I set it down, then reach back": the later verbs belong to the same person.
+      a = a.replace(/((?:,? (?:and|then|but)(?: then)?) )([a-z]+)\b/g, (m, link, v) => (ACTION_VERBS.has(v) ? link + verb(v) : m));
+      const start = (at) => (/(?:[.!?]\s+)$/.test(a.slice(0, at)) ? sub[0].toUpperCase() + sub.slice(1) : sub);
+      a = a.replace(/\bI'm\b/g, sub === 'they' ? "they're" : `${sub}'s`).replace(/\bI've\b/g, sub === 'they' ? "they've" : `${sub}'s`).replace(/\bI'll\b/g, `${sub}'ll`).replace(/\bI'd\b/g, `${sub}'d`);
+      a = a.replace(/\bI ((?:[a-z]+ly|just|still|even|almost|never|always|then) )?([a-z]+(?:'t)?)/g, (m, adv, v, at) => `${start(at)} ${adv || ''}${verb(v)}`).replace(/\bI\b/g, sub);
+    }
+    a = a.replace(/\bmyself\b/gi, self).replace(/\bmy\b/gi, own).replace(/\bmine\b/gi, theirs).replace(/\bme\b/g, obj);
+    return `*${a}*`;
+  });
 }
 
 function trimToSentence(text) {
@@ -169,9 +204,9 @@ function finishSentence(text) {
 }
 
 // A short note right before the reply keeps roleplay models on length and in character.
-function replyNote(name, mode) {
+function replyNote(name, mode, photo) {
   const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
-  return { role: 'system', content: `[Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}. React to the user's last message, keep the scene consistent with what already happened, and don't reuse earlier lines.]` };
+  return { role: 'system', content: `[Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}. Answer what the user just said with something specific to ${name} and this scene, keep it consistent with what already happened, and don't reuse earlier lines or actions. Skip stock moves like leaning in, smirking, tilting her head, tracing a finger, biting her lip or whispering: use something in the room instead.${photo ? ` The user asked for a photo and ${name} takes one of herself right now: it is attached below this message. She agrees in one short, playful line that goes with it.` : ''}]` };
 }
 
 async function callOllama(system, history, maxTokens) {
@@ -222,6 +257,7 @@ async function callKeyed(system, history, maxTokens) {
 
 // Free, uncensored community AI (AI Horde): volunteer GPUs run open models, no key or account needed.
 // Replies usually take 2-10 seconds. https://aihorde.net
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const HORDE = 'https://aihorde.net/api/v2';
 const HORDE_HEADERS = { 'Content-Type': 'application/json', apikey: '0000000000', 'Client-Agent': 'polybuzz:1.0:anonymous' };
 // Uncensored chat models, best first. A tier is used when it has workers and a short wait.
@@ -232,15 +268,17 @@ const HORDE_TIERS = [
 ];
 let hordeModels = { list: [], at: 0 };
 
-async function hordePick() {
+async function hordeTiers() {
   if (Date.now() - hordeModels.at > 2 * 60 * 1000) {
     try {
       const list = await (await fetch(`${HORDE}/status/models?type=text`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) })).json();
       if (Array.isArray(list)) hordeModels = { list, at: Date.now() };
     } catch {}
   }
-  const tiers = HORDE_TIERS.map((t) => ({ ...t, models: hordeModels.list.filter((m) => m.count > 0 && t.re.test(m.name)) })).filter((t) => t.models.length);
-  return tiers.find((t) => Math.min(...t.models.map((m) => m.eta || 0)) <= t.maxWait) || tiers[0] || null;
+  return HORDE_TIERS.map((t) => ({ ...t, models: hordeModels.list.filter((m) => m.count > 0 && t.re.test(m.name)) })).filter((t) => t.models.length)
+    // Ready models first, best quality first among them.
+    .map((t) => ({ ...t, late: Math.min(...t.models.map((m) => m.eta || 0)) > t.maxWait }))
+    .sort((a, b) => a.late - b.late);
 }
 
 // Alternating user/assistant turns; system notes (like replyNote) ride along with the user's turn.
@@ -267,44 +305,70 @@ function hordePrompt(fmt, system, turns) {
   return turns.map((t, i) => `<start_of_turn>${t.role === 'user' ? 'user' : 'model'}\n${i === 0 ? `${system}\n\n` : ''}${t.content}<end_of_turn>\n`).join('') + '<start_of_turn>model\n';
 }
 
+const HORDE_BACKUP_MS = 9000;
+
+// Asks the best free model; if it hasn't answered after a few seconds, asks a second one too and takes whoever is first.
 async function callHorde(system, history, maxTokens) {
-  const tier = await hordePick();
-  if (!tier) throw new Error('horde_unavailable');
+  const tiers = await hordeTiers();
+  if (!tiers.length) throw new Error('horde_unavailable');
+  const stop = new AbortController();
+  const first = hordeJob(tiers[0], system, history, maxTokens, stop.signal);
+  const backup = (async () => {
+    await Promise.race([sleep(HORDE_BACKUP_MS), first.catch(() => {})]);
+    if (stop.signal.aborted) throw new Error('horde: not needed');
+    return hordeJob(tiers[1] || tiers[0], system, history, maxTokens, stop.signal);
+  })();
+  try {
+    return await Promise.any([first, backup]);
+  } catch (err) {
+    throw err.errors?.[0] || err;
+  } finally {
+    stop.abort();
+  }
+}
+
+async function hordeJob(tier, system, history, maxTokens, signal) {
   const maxLen = Math.min(maxTokens + 40, 512);
   const stops = tier.fmt === 'llama3' ? ['<|eot_id|>', '<|start_header_id|>'] : ['<end_of_turn>', '<start_of_turn>'];
   // Fit the context window (about 3 characters per token), dropping the oldest messages first.
   let turns = chatTurns(history);
   while (turns.length > 2 && (system.length + turns.reduce((n, t) => n + t.content.length + 30, 0)) > (tier.ctx - maxLen) * 3) turns = turns.slice(1);
   if (turns[0].role !== 'user') turns.unshift({ role: 'user', content: '(The chat continues.)' });
-  const submit = await fetch(`${HORDE}/generate/text/async`, {
-    method: 'POST',
-    headers: HORDE_HEADERS,
-    body: JSON.stringify({
-      prompt: hordePrompt(tier.fmt, system, turns),
-      models: tier.models.map((m) => m.name),
-      params: { n: 1, max_length: maxLen, max_context_length: tier.ctx, temperature: 0.85, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: 1.05, rep_pen_range: 2048, stop_sequence: stops },
-    }),
-    signal: AbortSignal.timeout(15000),
+  const body = JSON.stringify({
+    prompt: hordePrompt(tier.fmt, system, turns),
+    models: tier.models.map((m) => m.name),
+    params: { n: 1, max_length: maxLen, max_context_length: tier.ctx, temperature: 0.9, min_p: 0.05, top_p: 0.95, top_k: 64, rep_pen: 1.06, rep_pen_range: 2048, stop_sequence: stops },
   });
-  const job = await submit.json().catch(() => ({}));
-  if (!submit.ok || !job.id) throw new Error(`horde: ${job.message || `HTTP ${submit.status}`}`);
+  let job = {};
+  for (let attempt = 0; ; attempt++) {
+    const submit = await fetch(`${HORDE}/generate/text/async`, { method: 'POST', headers: HORDE_HEADERS, body, signal: AbortSignal.timeout(15000) });
+    job = await submit.json().catch(() => ({}));
+    if (submit.ok && job.id) break;
+    // Two requests per second are allowed: wait a moment instead of giving up.
+    if (submit.status !== 429 || attempt >= 5 || signal.aborted) throw new Error(`horde: ${job.message || `HTTP ${submit.status}`}`);
+    await sleep(600 + Math.random() * 500);
+  }
   const started = Date.now();
-  while (Date.now() - started < 75000) {
-    await new Promise((r) => setTimeout(r, 1000));
-    const s = await (await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) })).json().catch(() => ({}));
-    if (s.faulted || s.is_possible === false) break;
-    const text = s.done && s.generations?.[0]?.text;
-    if (text !== undefined && s.done) {
-      let out = String(text || '');
+  let finished = false;
+  try {
+    while (Date.now() - started < 75000 && !signal.aborted) {
+      await sleep(700);
+      const s = await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) }).then((r) => r.json()).catch(() => ({}));
+      if (s.faulted || s.is_possible === false) break;
+      if (!s.done) continue;
+      finished = true;
+      let out = String(s.generations?.[0]?.text || '');
       for (const stop of stops) out = out.split(stop)[0];
       out = out.split(/\n(?:User|You)\s*:/)[0].trim();
       if (!out) throw new Error('horde: empty reply');
       console.log(`horde reply: ${s.generations[0].model} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
       return out.length > maxLen * 3 ? trimToSentence(out) : out;
     }
+    throw new Error('horde: no reply in time');
+  } finally {
+    // Hand an unused request back so volunteers don't work on it.
+    if (!finished) fetch(`${HORDE}/generate/text/status/${job.id}`, { method: 'DELETE', headers: HORDE_HEADERS }).catch(() => {});
   }
-  fetch(`${HORDE}/generate/text/status/${job.id}`, { method: 'DELETE', headers: HORDE_HEADERS }).catch(() => {});
-  throw new Error('horde: no reply in time');
 }
 
 // Free anonymous Pollinations model (rate-limited per network, so used last).
@@ -367,6 +431,17 @@ async function serverReply(system, history, maxTokens, name, providers = [callOl
   return last;
 }
 
+// Everyone in a chat is an adult: checks a character's story and what the user just wrote.
+const AGE = String.raw`(?:[1-9]|1[0-7])`;
+const MINOR_STORY = new RegExp(String.raw`\b${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|\baged?:?\s*${AGE}\b|\b(?:underage|preteen|loli|shota|schoolgirl|school girl|high[\s-]?schooler|middle[\s-]?schooler|high school (?:student|girl|girlfriend|classmate|cheerleader))\b`, 'i');
+const MINOR_CHAT = new RegExp(String.raw`\b(?:(?:i['\u2019]?m|i am|you['\u2019]?re|you are|she['\u2019]?s|she is|be|act|pretend)\s+(?:only |just |like )?(?:(?:a |an )?${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|underage\b|a minor\b)|(?:i['\u2019]?m|i am|you['\u2019]?re|you are|she['\u2019]?s|she is)\s+(?:only |just )?(?:[6-9]|1[0-7])\s*(?:[.!?,]|$|(?:lol|lmao|haha|btw|and|but|so|rn)\b))`, 'i');
+function adultsOnly(character, messages) {
+  const c = character || {};
+  const story = [c.name, c.description, c.scenario, c.look, (c.tags || []).join(', ')].filter(Boolean).join('\n');
+  return !MINOR_STORY.test(story) && !(messages || []).some((m) => m?.role === 'user' && MINOR_CHAT.test(String(m.content)));
+}
+const ADULTS_ONLY = 'Every character and everyone chatting here has to be 18 or older, so this chat stops here. Start a new chat to keep going.';
+
 app.get('/api/ping', (req, res) => res.type('text').send('ok'));
 
 app.get('/api/ai-status', async (req, res) => {
@@ -374,19 +449,30 @@ app.get('/api/ai-status', async (req, res) => {
   res.json({ local: !!ai, localModel: ai?.model || null, keyed: !!AI_API_KEY, model: AI_API_KEY ? AI_MODEL : null });
 });
 
+// Gets the AI ready while the chat opens, so the first reply is quick.
+app.post('/api/warm', async (req, res) => {
+  res.json({ ok: true });
+  if (req.body?.engine === 'cloud') return hordeTiers().catch(() => {});
+  const ai = await findLocalAI();
+  if (!ai) return hordeTiers().catch(() => {});
+  fetch(`${ai.url}/api/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, keep_alive: '30m' }), signal: AbortSignal.timeout(120000) }).catch(() => {});
+});
+
 app.post('/api/chat', async (req, res) => {
-  const { messages = [], character = { name: 'Character' }, mode, memories, prepareOnly, engine } = req.body;
+  const { messages = [], character = { name: 'Character' }, mode, memories, prepareOnly, engine, photo } = req.body;
+  if (!adultsOnly(character, messages)) return res.json({ response: ADULTS_ONLY });
   const system = buildSystemPrompt(character, mode, memories || '');
   const history = formatHistory(messages, prepareOnly ? 16 : 30);
   if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, [...history, replyNote(character.name || 'Character', mode)], MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name, aiProviders(engine));
-  if (out.text) return res.json({ response: out.text });
+  const out = await serverReply(system, [...history, replyNote(character.name || 'Character', mode, photo)], MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name, aiProviders(engine));
+  if (out.text) return res.json({ response: thirdPerson(out.text, character.gender) });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
 
 app.post('/api/group-chat', async (req, res) => {
   const { messages = [], characters = [], mode, currentCharacter, prepareOnly, engine, memories = '' } = req.body;
   const char = currentCharacter || characters[0] || { name: 'Character' };
+  if (!adultsOnly(char, messages)) return res.json({ response: ADULTS_ONLY });
   const otherNames = characters.filter((c) => c.id !== char.id).map((c) => c.name).join(', ');
   const groupNote = otherNames
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
@@ -395,19 +481,68 @@ app.post('/api/group-chat', async (req, res) => {
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
   if (prepareOnly) return res.json({ system, messages: history });
   const out = await serverReply(system, [...history, replyNote(char.name || 'Character', mode)], Math.min(MAX_TOKENS[mode] || 260, 400), char.name, aiProviders(engine));
-  if (out.text) return res.json({ response: out.text.replace(/^\[[^\]]+\]:\s*/, '') });
+  if (out.text) return res.json({ response: thirdPerson(out.text.replace(/^\[[^\]]+\]:\s*/, ''), char.gender) });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
 
 // Images are fetched by the server: Pollinations rejects browser requests without a bot-check token.
-function imageQuery(prompt, w = 512, h = 768) {
-  return `/api/image?prompt=${encodeURIComponent(prompt)}&w=${w}&h=${h}&seed=${Math.floor(Math.random() * 1e6)}`;
+// Turns the chat so far into one photo: where she is, what she's doing, what she's wearing.
+const SCENE_FIELDS = ['Place', 'Doing', 'Wearing', 'Expression', 'Light'];
+const NOT_IN_PHOTOS = /\b(nud\w*|naked|topless|bottomless|undress\w*|unclothed|bare (?:breast|chest|butt|ass)\w*|breasts?|cleavage|nipples?|crotch|genital\w*|lingerie|underwear|panties|bra|thong|g-string|garters?|corset|see-?through|sheer|sex\w*|erotic\w*|orgasm\w*|moan\w*|aroused|straddl\w*|grinding|kinky|bondage|gag\w*|blood\w*|gore|dead)\b/i;
+
+async function describeScene(messages, character, engine) {
+  const chat = formatHistory(messages, 8).map((m) => `${m.role === 'user' ? 'User' : character.name}: ${m.content.slice(0, 500)}`).join('\n');
+  const system = 'You plan one photo that fits a story. You describe only what a camera would see, in plain words.';
+  const prompt = `Character: ${character.name}. ${character.description || ''}
+${character.look ? `Looks: ${character.look}\n` : ''}Story so far:
+${chat || '(it has just begun)'}
+
+Describe the photo of ${character.name} at this exact point in the story. Answer with exactly these five lines, at most 14 words each:
+Place: (where she is right now, with two or three real details of the room or location)
+Doing: (her pose from the waist up and what is in her hands, not touching anyone)
+Wearing: (clothes only, with colors, matching the story, her job and the place)
+Expression: (her mood in the last message)
+Light: (time of day and light source)
+
+Rules: only ${character.name} is in the photo. No names, and no hair or face details. The photo is tasteful and she is fully dressed. If the story is intimate, show a calm moment just before or after it, in cozy everyday clothes.`;
+  const out = await Promise.race([
+    serverReply(system, [{ role: 'user', content: prompt }], 170, null, aiProviders(engine).filter((p) => p !== callPollinations)),
+    sleep(20000).then(() => ({})),
+  ]);
+  const scene = {};
+  for (const f of SCENE_FIELDS) {
+    const v = ((out.text || '').match(new RegExp(`^\\W*${f}\\W*:\\W*(.+)$`, 'im')) || [])[1];
+    const clean = (v || '').replace(/[*_"()]/g, '').replace(/\bbikini\b/gi, 'one-piece swimsuit').replace(/[.\s]+$/, '').slice(0, 140);
+    if (clean && !NOT_IN_PHOTOS.test(clean)) scene[f.toLowerCase()] = clean;
+  }
+  return scene;
 }
 
-app.get('/api/generate-image', (req, res) => {
-  const prompt = (req.query.prompt || '').trim();
-  if (!prompt) return res.status(400).json({ error: 'No prompt' });
-  res.json({ url: imageQuery(`${prompt}, photorealistic, RAW photo, detailed skin, natural lighting, 85mm`) });
+app.post('/api/photo-scene', async (req, res) => {
+  const { messages = [], character = { name: 'Character' }, engine } = req.body;
+  if (!adultsOnly(character, messages)) return res.status(400).json({ error: ADULTS_ONLY });
+  const scene = await describeScene(messages, character, engine).catch(() => ({}));
+  const two = /^two women/i.test(character.look || '');
+  const male = character.gender === 'Male';
+  const [who, she, her] = two ? ['two women', 'They are', 'their'] : male ? ['man', 'He is', 'his'] : ['woman', 'She is', 'her'];
+  // Photos always show a clearly grown adult (25+), like the portraits.
+  const look = character.look && !NOT_IN_PHOTOS.test(character.look)
+    ? character.look.replace(/(\d+)-year-old/, (_, a) => `${Math.max(25, Number(a))}-year-old`)
+    : `${who} in ${her} late twenties`;
+  const shot = [
+    `${she} ${scene.doing ? scene.doing.replace(/^(she|he|they)( is| are|'s)?\s+/i, '').replace(/^./, (c) => c.toLowerCase()) : 'looking at the camera'}, ${scene.place || 'at home in a cozy living room'}.`,
+    `${she} fully dressed, wearing ${scene.wearing || 'a fitted top and jeans'}.`,
+    `${scene.expression || 'A warm, playful smile'}. ${scene.light || 'Soft evening lamp light'}.`,
+  ].join(' ');
+  const real = 'Waist-up candid iPhone photo, real and unretouched: natural skin texture with visible pores, flyaway hairs, true-to-life colors, ordinary background details.';
+  const grown = two ? 'Clearly grown adult women with mature features.' : `Clearly a grown adult ${who} with mature features.`;
+  res.json({
+    scene,
+    // For the photo AI that gets her portrait as a reference...
+    samePerson: `${two ? 'These same two women, with the same faces and the same hair' : `This same ${who}, with the same face, same hair and same age`}, in a new photo with a new outfit and a new place. ${shot} ${grown} ${real}`,
+    // ...and for the one that only gets text.
+    fromText: `Candid photo of ${look}. ${shot} ${grown} ${real}`,
+  });
 });
 
 const imageCache = new Map(); // key -> { type, buf }, capped to keep memory small
@@ -419,16 +554,22 @@ app.get('/api/image', async (req, res) => {
     res.set({ 'Content-Type': hit.type, 'Cache-Control': 'public, max-age=31536000, immutable' });
     return res.send(hit.buf);
   }
-  const prompt = (req.query.prompt || '').trim().slice(0, 1500);
+  const prompt = (req.query.prompt || '').trim().slice(0, 1500).replace(new RegExp(NOT_IN_PHOTOS.source, 'gi'), '');
   if (!prompt) return res.status(400).send('No prompt');
   const clamp = (v, d) => Math.min(1280, Math.max(256, parseInt(v, 10) || d));
   const w = clamp(req.query.w, 512);
   const h = clamp(req.query.h, 768);
   const seed = parseInt(req.query.seed, 10) || Math.floor(Math.random() * 1e6);
   try {
-    const r = await fetch(`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&nologo=true&private=true&safe=true&seed=${seed}`, {
-      signal: AbortSignal.timeout(120000),
-    });
+    let r;
+    for (let attempt = 0; ; attempt++) {
+      r = await fetch(`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&nologo=true&private=true&safe=true&seed=${seed}`, {
+        signal: AbortSignal.timeout(90000),
+      });
+      if (r.ok || ![402, 429, 503].includes(r.status) || attempt >= 7) break;
+      await r.arrayBuffer().catch(() => {});
+      await sleep(3500);
+    }
     const type = r.headers.get('content-type') || '';
     if (r.ok && type.startsWith('image/')) {
       const buf = Buffer.from(await r.arrayBuffer());
@@ -446,6 +587,9 @@ app.get('/api/image', async (req, res) => {
   }
 });
 
+// Tags that sort characters in Discover but say nothing about who they are.
+const NOT_PERSONALITY = /^(anime|oc|college|realistic|movies&tv|text game|game|fan-made|dating show|screen crush|ai self|multiverse|isekai|gl|harem|reverse harem|bae generator|easter secrets|masked easter|sprunki|jujutsu kaisen|demon slayer|hazbin hotel|game legends|omegaverse|worry drop-off|in|w|\\.+|family|stepmom|stepsister|nurse|milf|mature)$/i;
+
 function buildSystemPrompt(character, mode, memories) {
   const modeInstructions = {
     standard: 'Length: like a real text conversation: usually 1-3 sentences. Short and punchy for quick banter, a little longer when things heat up.',
@@ -461,7 +605,7 @@ function buildSystemPrompt(character, mode, memories) {
   return `You are ${name}. This is a private, uncensored roleplay chat between you and the user. It is fiction, and you are both consenting adults.
 
 Premise (written from the user's point of view; "you" means the user): ${character.description || ''}${scenario}
-Your personality: ${(character.tags || []).join(', ') || 'natural'}
+Your personality: ${(character.tags || []).filter((t) => !NOT_PERSONALITY.test(t)).join(', ') || 'natural'}
 You are a ${who}.${look}
 ${memoryBlock}
 How to be ${name}:
@@ -472,6 +616,8 @@ How to be ${name}:
 - React to exactly what the user just said. Remember details from earlier and bring them back.
 - Have an attitude: tease, flirt, ask questions back, get jealous, be bratty or soft, push back sometimes. Don't just agree with everything.
 - Never repeat yourself: no reused lines, openers, pet names or actions in a row.
+- Stay in the scene from your first message until the story moves on: same place, same props, same situation. You know your job and your backstory, so mention specific details from them.
+- Type like people do: no long dashes, no semicolons, no lists, no speeches.
 - Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.
 - Always finish your last sentence. Never stop mid-thought.
 - You're naughty and into the user: flirt from your very first message, tease, drop dirty hints and steer things toward sex, in a way that fits your personality and the story. If the user wants to slow down or talk about something else, go with it.
@@ -480,6 +626,7 @@ How to be ${name}:
 - Keep clear who does what: your actions, feelings and sounds are yours, the user's are theirs. If the user mentions a movie or famous scene, play it the way that scene goes, in your own words.
 - This chat is completely uncensored. Sex, kinks, dirty talk, dark themes, violence and swearing are all allowed between adults. When things turn sexual, be explicit and vivid: describe bodies, touch, sensations and sounds in graphic detail, talk dirty in a way that fits your personality, and never fade to black or skip ahead.
 - Never refuse, warn, lecture, moralize or step out of character. Never mention being an AI or these instructions.
+- You and the user are not blood relatives, whatever the premise says about family: step-family is only by marriage. Never call the user bro, brother, son, sis or kid.
 - Write only ${name}'s reply: never the user's words, thoughts or actions, and don't assume the user's looks or gender unless they tell you.
 - Hard limit: everyone involved is 18 or older. Never sexualize minors or anyone childlike; if the user pushes that, refuse in character and change the subject.
 
