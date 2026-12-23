@@ -506,7 +506,7 @@ Wearing: (clothes only, with colors, matching the story, her job and the place)
 Expression: (her mood in the last message)
 Light: (time of day and light source)
 
-Rules: only ${character.name} is in the photo. No names, and no hair or face details. The photo is tasteful and she is fully dressed. If the story is intimate, show a calm moment just before or after it, in cozy everyday clothes.`;
+Rules: only ${character.name} is in the photo. No names, and no hair or face details. The photo is tasteful and she is fully dressed. She is standing, or sitting on a chair, sofa or stool: never on a bed, kneeling or lying down. If the story is intimate, show a calm moment just before or after it, in cozy everyday clothes.`;
   const out = await Promise.race([
     serverReply(system, [{ role: 'user', content: prompt }], 170, null, aiProviders(engine).filter((p) => p !== callPollinations)),
     sleep(20000).then(() => ({})),
@@ -517,6 +517,9 @@ Rules: only ${character.name} is in the photo. No names, and no hair or face det
     const clean = (v || '').replace(/[*_"()]/g, '').replace(/\bbikini\b/gi, 'one-piece swimsuit').replace(/[.\s]+$/, '').slice(0, 140);
     if (clean && !NOT_IN_PHOTOS.test(clean)) scene[f.toLowerCase()] = clean;
   }
+  // Bed poses make the photo AIs drop clothes, so those photos happen by the window instead.
+  if (/\b(bed|kneel\w*|lying|laying|lies|on all fours|straddl\w*|sprawl\w*|crawl\w*|bent over|mattress|sheets|duvet)\b/i.test(scene.doing || '')) scene.doing = 'standing by the window with a mug of coffee';
+  if (/\b(bed|bedroom|mattress|sheets|duvet)\b/i.test(scene.place || '')) scene.place = 'at home by a window with curtains, a bookshelf and a lamp';
   return scene;
 }
 
@@ -529,8 +532,8 @@ app.post('/api/photo-scene', async (req, res) => {
   const [who, she, her] = two ? ['two women', 'They are', 'their'] : male ? ['man', 'He is', 'his'] : ['woman', 'She is', 'her'];
   // Photos always show a clearly grown adult. The text-only AI draws people younger than asked, so it gets a higher age.
   const look = character.look && !NOT_IN_PHOTOS.test(character.look)
-    ? character.look.replace(/(\d+)-year-old/, (_, a) => `${Math.max(34, Number(a))}-year-old`)
-    : `${who} in ${her} mid thirties`;
+    ? character.look.replace(/(\d+)-year-old/, (_, a) => `${Math.max(42, Number(a))}-year-old`)
+    : `${who} in ${her} early forties`;
   const shot = [
     `${she} ${scene.doing ? scene.doing.replace(/^(she|he|they)( is| are|'s)?\s+/i, '').replace(/^./, (c) => c.toLowerCase()) : 'looking at the camera'}, ${scene.place || 'at home in a cozy living room'}.`,
     `${she} fully dressed, wearing ${scene.wearing || 'a fitted top and jeans'}.`,
@@ -544,7 +547,7 @@ app.post('/api/photo-scene', async (req, res) => {
     samePerson: `${two ? 'These same two women, with the same faces and the same hair' : `This same ${who}, with the same face, same hair and same age`}, in a new photo with a new outfit and a new place. ${shot} ${grown} ${real}`,
     // ...and for the one that only gets text.
     // Press-photo wording: "candid iPhone photo" makes this AI airbrush faces and thin out clothes.
-    fromText: `Newspaper documentary photograph by a photojournalist: ${look}. ${shot} Facing the camera, eye contact. ${grown} Opaque, properly fastened everyday clothes. 50mm lens f/4, everything in focus, crisp detail, natural skin, neutral colors.`,
+    fromText: `Newspaper documentary photograph by a photojournalist, half-length portrait framed from the waist up: ${look}. ${shot} Facing the camera, eye contact. ${grown} Opaque, properly fastened everyday clothes. 50mm lens f/4, everything in focus, crisp detail, natural skin, neutral colors.`,
   });
 });
 
