@@ -517,9 +517,10 @@ Rules: only ${character.name} is in the photo. No names, and no hair or face det
     const clean = (v || '').replace(/[*_"()]/g, '').replace(/\bbikini\b/gi, 'one-piece swimsuit').replace(/[.\s]+$/, '').slice(0, 140);
     if (clean && !NOT_IN_PHOTOS.test(clean)) scene[f.toLowerCase()] = clean;
   }
+  if (scene.wearing) scene.wearing = scene.wearing.replace(/,?\s*\b(partly |half |slightly )?(unbuttoned|unzipped|undone|sheer|see-through|low-cut|plunging)( top| neckline)?\b/gi, '').replace(/^[,\s]+/, '');
   // Bed poses make the photo AIs drop clothes, so those photos happen by the window instead.
-  if (/\b(bed|kneel\w*|lying|laying|lies|on all fours|straddl\w*|sprawl\w*|crawl\w*|bent over|mattress|sheets|duvet)\b/i.test(scene.doing || '')) scene.doing = 'standing by the window with a mug of coffee';
-  if (/\b(bed|bedroom|mattress|sheets|duvet)\b/i.test(scene.place || '')) scene.place = 'at home by a window with curtains, a bookshelf and a lamp';
+  if (/\b((?<!flower |garden |truck )bed|kneel\w*|lying|laying|lies|on all fours|straddl\w*|sprawl\w*|crawl\w*|bent over|mattress|sheets|duvet)\b/i.test(scene.doing || '')) scene.doing = 'standing by the window with a mug of coffee';
+  if (/\b((?<!flower |garden |truck )bed|bedroom|mattress|sheets|duvet)\b/i.test(scene.place || '')) scene.place = 'at home by a window with curtains, a bookshelf and a lamp';
   return scene;
 }
 
