@@ -525,10 +525,10 @@ app.post('/api/photo-scene', async (req, res) => {
   const two = /^two women/i.test(character.look || '');
   const male = character.gender === 'Male';
   const [who, she, her] = two ? ['two women', 'They are', 'their'] : male ? ['man', 'He is', 'his'] : ['woman', 'She is', 'her'];
-  // Photos always show a clearly grown adult (25+), like the portraits.
+  // Photos always show a clearly grown adult. The text-only AI draws people younger than asked, so it gets a higher age.
   const look = character.look && !NOT_IN_PHOTOS.test(character.look)
-    ? character.look.replace(/(\d+)-year-old/, (_, a) => `${Math.max(25, Number(a))}-year-old`)
-    : `${who} in ${her} late twenties`;
+    ? character.look.replace(/(\d+)-year-old/, (_, a) => `${Math.max(34, Number(a))}-year-old`)
+    : `${who} in ${her} mid thirties`;
   const shot = [
     `${she} ${scene.doing ? scene.doing.replace(/^(she|he|they)( is| are|'s)?\s+/i, '').replace(/^./, (c) => c.toLowerCase()) : 'looking at the camera'}, ${scene.place || 'at home in a cozy living room'}.`,
     `${she} fully dressed, wearing ${scene.wearing || 'a fitted top and jeans'}.`,
