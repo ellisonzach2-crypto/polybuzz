@@ -29,6 +29,11 @@ async function findLocalAI() {
   return found;
 }
 
+// Page isolation lets the voice AI use several processor cores, which makes it several times faster.
+app.use((req, res, next) => {
+  res.set({ 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp', 'Cross-Origin-Resource-Policy': 'same-origin' });
+  next();
+});
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: 0, etag: false }));
 
@@ -146,13 +151,33 @@ function cleanReply(text, name) {
   // Thinking and markup some models leak: the real reply is whatever follows the last closing think tag.
   let out = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '');
   if (/<\/think>\s*\S/i.test(out)) out = out.slice(out.toLowerCase().lastIndexOf('</think>') + 8);
+  // Gemma's version: "<|channel>thought ... <channel|>text".
+  if (/<channel\|>\s*\S/.test(out)) out = out.slice(out.lastIndexOf('<channel|>') + 10);
+  out = out.replace(/<\|channel>[\s\S]*$/, '').replace(/<channel\|>/g, '');
   out = out.replace(/\uFFFD/g, '').replace(/[ \t]*[[(](?:image|photo|pic|picture|selfie|attachment|attached)\b[^\])\n]*[\])][ \t]*/gi, ' ').replace(/\[IMAGE_[^\]]*\]/g, '');
   out = out.split(/<\|(?:im_start|start_header_id|eot_id|im_end|end|return|call)\|>|<(?:start|end)_of_turn>/)[0];
   // "<|channel|>final<|message|>text": the real reply follows the last <|message|>.
   if (/<\|message\|>\s*\S/.test(out)) out = out.slice(out.lastIndexOf('<|message|>') + 11);
   out = out.replace(/<\|[a-z_]{2,30}\|>/gi, '').replace(/<\/?[a-z][a-z_-]{1,20}\s*\/?>/gi, '').trim();
   if (name) out = out.replace(new RegExp(`^\\s*\\**${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\**\\s*:\\s*`, 'i'), '');
-  return humanize(cutRunOn(out.replace(/^(assistant|character)\s*:\s*/i, '')));
+  return humanize(cutRunOn(balanceStars(out.replace(/^(assistant|character)\s*:\s*/i, ''))));
+}
+
+// A forgotten or extra * swaps her actions and her words for the rest of the line, so an odd one is taken out.
+function balanceStars(text) {
+  return text.split('\n').map((line) => {
+    if ((line.match(/\*/g) || []).length % 2 === 0) return line;
+    // "*spoken words. *she waves* hi": the first star is followed by another opening star, so it's the stray one.
+    let open = -1;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] !== '*') continue;
+      const opens = /[\s("]/.test(line[i - 1] || ' ') && /\S/.test(line[i + 1] || ' ');
+      if (open >= 0 && opens) return line.slice(0, open) + line.slice(open + 1);
+      open = open >= 0 ? -1 : i;
+    }
+    // Nothing closes the last one: an action at the end just needs its closing star.
+    return open < 0 ? line : /^\*[a-z]/.test(line.slice(open)) && line.length - open < 220 ? line.trimEnd() + '*' : line.slice(0, open) + line.slice(open + 1);
+  }).join('\n');
 }
 
 // Some models miss their stop sign and go on writing the user's lines too, glued on without a space
@@ -286,7 +311,7 @@ const SHAPES = [
 const SPARKS = ['a small confession', 'a blunt opinion', 'a dare', 'something noticed about the user just now', 'a plan for later tonight', 'a joke at their own expense', 'a secret', 'a petty complaint', 'a question they really want answered'];
 
 // A short note right before the reply keeps roleplay models on length, in character and off repeat.
-function replyNote(name, mode, photo, history = [], attempt = 0) {
+function replyNote(name, mode, photo, history = [], attempt = 0, redo = false) {
   const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
   const lines = linesOf(history);
   const turn = lines.length + attempt * 2 + name.length;
@@ -297,6 +322,7 @@ function replyNote(name, mode, photo, history = [], attempt = 0) {
     !lastUser ? `This is the very first message: ${name} starts the chat, sets the scene in one line and gives the user something to react to. What the premise describes is about ${name}, and "your" in it means the user's.` : `First match the user's mood (bad news gets real sympathy and no flirting), then answer what they just said with something specific to ${name}, and keep it consistent with what already happened.`,
     photo ? `The user asked for a photo and ${name} says yes: the photo of herself is attached right below this message. The reply is one short, playful line in the character's own voice about something in this scene, without describing what the photo looks like and without refusing or stalling.` : '',
     photo || (mode && mode !== 'standard') ? '' : `${SHAPES[turn % SHAPES.length]}.`,
+    redo ? `The user didn't like the first try, so ${name} reacts in a clearly different way this time: another mood, another angle, another move.` : '',
     'Everything in it is new: no line, joke, threat, move or sentence pattern from earlier replies.',
     worn.length ? `These came up too often, so leave them out: ${worn.join(', ')}.` : '',
     !photo && turn % 2 && wordsOf(lastUser).length <= 4 ? `The user left it to ${name}, so ${name} moves things along with ${SPARKS[(turn * 5) % SPARKS.length]} that fits this exact moment, or, in the middle of something physical, with the next new thing.` : '',
@@ -306,10 +332,24 @@ function replyNote(name, mode, photo, history = [], attempt = 0) {
   return { role: 'system', content: `[${note.filter(Boolean).join(' ')}]` };
 }
 
+// Standard mode reads like texting. Some models write a page anyway, so the rest is cut after a finished sentence or action.
+function textLength(text, mode, limit = 65) {
+  if ((mode && mode !== 'standard') || wordsOf(text).length <= limit + 15) return text;
+  let out = '', words = 0, spoken = 0;
+  for (const part of text.match(/\*[^*\n]+\*\s*|[^*.!?\n]+(?:[.!?]+["')\u201d\u2019]*|(?=\*)|\n|$)\s*|[.!?\n\s*]+/g) || [text]) {
+    const n = wordsOf(part).length;
+    if (words + n > limit && spoken > 4) break;
+    out += part;
+    words += n;
+    if (!part.startsWith('*')) spoken += n;
+  }
+  return out.trim() || text;
+}
+
 // Asks for a reply and checks it against everything said before: a repeat is written again, leftover copied lines are cut.
-async function freshReply(system, history, { character, mode, photo, maxTokens, providers }) {
+async function freshReply(system, history, { character, mode, photo, maxTokens, providers, avoid = [] }) {
   const name = character.name || 'Character';
-  const lines = linesOf(history);
+  const lines = [...linesOf(history), ...avoid];
   const said = saidIn(lines);
   const opening = (t) => wordsOf(t).slice(0, 3).join(' ');
   const recent = new Set(lines.slice(-5).map(opening));
@@ -318,7 +358,7 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   let out = {};
   const started = Date.now();
   for (let attempt = 0; attempt < 3; attempt++) {
-    out = await serverReply(system, [...seenByAI, replyNote(name, mode, photo, history, attempt)], maxTokens, name, providers);
+    out = await serverReply(system, [...seenByAI, replyNote(name, mode, photo, history, attempt + avoid.length, avoid.length > 0)], maxTokens, name, providers);
     if (!out.text) break;
     const text = thirdPerson(out.text.replace(/^\[[^\]]+\]:\s*/, ''), character.gender);
     let score = overlap(text, said) + (recent.has(opening(text)) ? 0.2 : 0);
@@ -337,9 +377,9 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   // Cut the copied lines, unless that leaves her with nothing to say.
   const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
   const strict = finishSentence(dropRepeats(best.text, said, lines));
-  if (spoken(strict) >= 3) return { text: strict };
+  if (spoken(strict) >= 3) return { text: textLength(strict, mode) };
   const text = finishSentence(dropRepeats(best.text, said));
-  return { text: wordsOf(text).length >= 2 ? text : best.text };
+  return { text: textLength(wordsOf(text).length >= 2 ? text : best.text, mode) };
 }
 
 async function callOllama(system, history, maxTokens) {
@@ -597,11 +637,12 @@ app.post('/api/warm', async (req, res) => {
 
 app.post('/api/chat', async (req, res) => {
   const { messages = [], character = { name: 'Character' }, mode, memories, prepareOnly, engine, photo } = req.body;
+  const avoid = (Array.isArray(req.body.avoid) ? req.body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
   if (!adultsOnly(character, messages)) return res.json({ response: ADULTS_ONLY });
   const system = buildSystemPrompt(character, mode, memories || '');
   const history = formatHistory(messages, prepareOnly ? 16 : 30);
   if (prepareOnly) return res.json({ system, messages: withoutCopies(history) });
-  const out = await freshReply(system, history, { character, mode, photo, maxTokens: MAX_TOKENS[mode] || MAX_TOKENS.standard, providers: aiProviders(engine) });
+  const out = await freshReply(system, history, { character, mode, photo, avoid, maxTokens: MAX_TOKENS[mode] || MAX_TOKENS.standard, providers: aiProviders(engine) });
   if (out.text) return res.json({ response: out.text });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolyBuzz | AI Character Chat</title>
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -384,8 +384,23 @@
           </div>
         </div>
         <div class="settings-section">
-          <h3>Data</h3>
-          <p class="settings-desc">Your conversations are stored locally on your device.</p>
+          <h3>Voice</h3>
+          <p class="settings-desc">Every character has her own voice. Tap Listen under a message to hear it.</p>
+          <div class="mode-selector">
+            <button class="mode-btn voice-btn" data-voice="ai">Human voices</button>
+            <button class="mode-btn voice-btn" data-voice="device">Simple voice</button>
+          </div>
+          <p class="settings-desc" style="margin-top:12px"><b>Human voices</b>: free AI voices that run on this device. About 263 MB, downloaded once, so use Wi-Fi. <b>Simple voice</b>: the voice your device already has, no download.</p>
+          <label class="voice-auto"><input type="checkbox" id="voice-auto" /> Read new replies out loud by themselves</label>
+        </div>
+        <div class="settings-section">
+          <h3>Your chats</h3>
+          <p class="settings-desc">Chats are stored only on this device. Save a backup to keep them safe, or to load them on your phone or PC. It holds your chats, photos and the characters you made, so only share it with yourself.</p>
+          <div class="backup-actions">
+            <button class="save-btn" id="save-backup">Save a backup</button>
+            <button class="save-btn" id="load-backup">Load a backup</button>
+          </div>
+          <input type="file" id="backup-file" accept=".json,application/json" hidden />
           <button class="save-btn danger-btn" id="clear-all-chats">Clear All Chats</button>
         </div>
         <div class="settings-section">
@@ -435,7 +450,8 @@
   </div>
 </div>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
+<script src="voice.js?v=30"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>

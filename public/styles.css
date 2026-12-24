@@ -827,3 +827,31 @@ html, body {
 }
 /* Only the newest message fades in; replaying it for the whole chat made long chats flicker and lag. */
 .chat-bubble:not(:last-child) { animation: none; }
+
+/* Redo, edit and listen under each message */
+.msg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.chat-bubble.char .bubble-time { display: inline-block; margin: 8px 8px 0 0; }
+.chat-bubble.char .msg-tools { display: inline-flex; margin-top: 8px; }
+.chat-messages .msg-tools:empty { display: none; }
+.chat-messages.still .chat-bubble { animation: none; }
+.chat-bubble.user .msg-tools { justify-content: flex-end; }
+.msg-tool { border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 5px 11px; background: rgba(255,255,255,0.06); color: var(--text-secondary); font: 600 11px/1.3 inherit; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.chat-bubble.user .msg-tool { color: rgba(255,255,255,0.85); }
+.msg-tool:hover:not(:disabled) { background: rgba(255,255,255,0.14); color: #fff; }
+.msg-tool:focus-visible, .edit-actions button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.msg-tool:disabled { opacity: 0.35; cursor: default; }
+.msg-versions { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.chat-bubble.editing { width: 75%; }
+.chat-bubble.editing .bubble-content { flex: 1; }
+.edit-box { width: 100%; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 9px 11px; background: rgba(0,0,0,0.25); color: #fff; font: inherit; font-size: 16px; resize: vertical; }
+.edit-note { font-size: 11px; color: rgba(255,255,255,0.8); margin-top: 6px; }
+.edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.edit-actions button { border: none; border-radius: 999px; padding: 7px 15px; background: rgba(255,255,255,0.16); color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.edit-actions button:last-child { background: #fff; color: #5b21b6; }
+.voice-auto { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; cursor: pointer; }
+.voice-auto input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+@media (max-width: 768px) {
+  .msg-tool { padding: 7px 12px; font-size: 12px; }
+  .chat-bubble.editing { width: 90%; max-width: 90%; }
+}

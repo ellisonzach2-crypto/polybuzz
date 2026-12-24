@@ -1,7 +1,7 @@
-const CACHE = 'polybuzz-v29';
+const CACHE = 'polybuzz-v30';
 const PORTRAITS = 'polybuzz-portraits-v2';
 const ASSETS = [
-  '/', '/index.html', '/styles.css', '/app.js',
+  '/', '/index.html', '/styles.css', '/app.js', '/voice.js', '/voice-worker.js',
   '/manifest.json', '/icon-192.svg', '/icon-512.svg', '/icon-192.png'
 ];
 
@@ -13,7 +13,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE && k !== PORTRAITS).map(k => caches.delete(k)))
+      // Only our own old versions: the downloaded voice and chat AIs live in other caches and stay.
+      Promise.all(keys.filter(k => k.startsWith('polybuzz-') && k !== CACHE && k !== PORTRAITS).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
