@@ -143,13 +143,35 @@ function formatHistory(messages, limit = 16) {
 
 function cleanReply(text, name) {
   if (!text) return '';
+  // Thinking and markup some models leak: the real reply is whatever follows the last closing think tag.
   let out = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '');
+  if (/<\/think>\s*\S/i.test(out)) out = out.slice(out.toLowerCase().lastIndexOf('</think>') + 8);
+  out = out.replace(/\uFFFD/g, '').replace(/[ \t]*[[(](?:image|photo|pic|picture|selfie|attachment|attached)\b[^\])\n]*[\])][ \t]*/gi, ' ').replace(/\[IMAGE_[^\]]*\]/g, '');
   out = out.split(/<\|(?:im_start|start_header_id|eot_id|im_end|end|return|call)\|>|<(?:start|end)_of_turn>/)[0];
   // "<|channel|>final<|message|>text": the real reply follows the last <|message|>.
   if (/<\|message\|>\s*\S/.test(out)) out = out.slice(out.lastIndexOf('<|message|>') + 11);
-  out = out.replace(/<\|[a-z_]{2,30}\|>/gi, '').trim();
+  out = out.replace(/<\|[a-z_]{2,30}\|>/gi, '').replace(/<\/?[a-z][a-z_-]{1,20}\s*\/?>/gi, '').trim();
   if (name) out = out.replace(new RegExp(`^\\s*\\**${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\**\\s*:\\s*`, 'i'), '');
-  return humanize(out.replace(/^(assistant|character)\s*:\s*/i, ''));
+  return humanize(cutRunOn(out.replace(/^(assistant|character)\s*:\s*/i, '')));
+}
+
+// Some models miss their stop sign and go on writing the user's lines too, glued on without a space
+// ("pretty boyokay but what if i*her back arches*"). Everything from the sentence before the seam is dropped.
+function cutRunOn(text) {
+  let open = false;
+  let safe = 0; // end of the last complete sentence or action
+  for (let i = 0; i < text.length; i++) {
+    const [prev, c, next] = [text[i - 1] || ' ', text[i], text[i + 1] || ' '];
+    if (c === '*') {
+      if (!open && /[\p{L}.!?,]/u.test(prev) && /\p{L}/u.test(next)) return text.slice(0, safe).trim() || text;
+      open = !open;
+      if (!open) safe = i + 1;
+    } else if (/[.!?]/.test(c) && !open) {
+      if (/[a-z]/.test(next) && /[a-z]/.test(prev) && /^(?!com\b|net\b|org\b)[a-z]+[\s'\u2019]/.test(text.slice(i + 1))) return text.slice(0, i + 1).trim();
+      if (/[\s"')*]/.test(next)) safe = i + 1;
+    }
+  }
+  return text;
 }
 
 // Small slips that give an AI away: long dashes, trailing tildes, stray quotes around the whole reply.
@@ -205,10 +227,114 @@ function finishSentence(text) {
   return cut >= t.length * 0.35 ? t.slice(0, cut).trimEnd() : t;
 }
 
-// A short note right before the reply keeps roleplay models on length and in character.
-function replyNote(name, mode, photo) {
+// ---- No repeats ----
+const wordsOf = (t) => String(t).toLowerCase().replace(/\u2019/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+function phrasesOf(text, n = 4) {
+  const w = wordsOf(text);
+  const out = new Set();
+  for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(' '));
+  return out;
+}
+// How much of a text was already said: 0 = all new, 1 = word for word.
+function overlap(text, said) {
+  const p = [...phrasesOf(text)];
+  return p.length ? p.filter((x) => said.has(x)).length / p.length : 0;
+}
+const saidIn = (lines) => { const all = new Set(); for (const l of lines) for (const p of phrasesOf(l)) all.add(p); return all; };
+const linesOf = (history) => history.filter((m) => m.role === 'assistant').map((m) => m.content.replace(/^\[[^\]]+\]:\s*/, ''));
+
+// Cuts sentences and *actions* that were already used, also within the reply itself.
+function dropRepeats(text, said) {
+  const seen = new Set(said);
+  const pieces = text.match(/\*[^*\n]+\*\s*|\n+|[^*\n.!?\u2026]+(?:[.!?\u2026]+["')]*)?\s*|[^\n]/gu) || [];
+  const kept = pieces.filter((p) => {
+    if (overlap(p, seen) >= 0.6) return false;
+    for (const x of phrasesOf(p)) seen.add(x);
+    return true;
+  });
+  return kept.join('').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+// An old chat that already repeats itself teaches the AI to go on like that, so copies are left out of what it sees.
+function withoutCopies(history) {
+  const said = new Set();
+  return history.filter((m, i) => {
+    if (m.role !== 'assistant') return true;
+    const copy = i < history.length - 2 && overlap(m.content, said) >= 0.6;
+    for (const p of phrasesOf(m.content)) said.add(p);
+    return !copy;
+  });
+}
+
+const COMMON = new Set("about after again against ain't all almost already also always and another anything are around away back because been before behind being between both but came can can't come comes could couldn't damn did didn't does doesn't doing don't done down each else enough even ever every everything fine for from fuck fucking get gets getting girl give goes going gonna gone good got gotta had hand hands happen has have haven't having he's head her here herself hers hey him his how i'll i'm i've into isn't it's itself just keep kind know last leave let let's like little long look looking looks made make makes making man maybe mean might mine more most much must myself name need never next nice not nothing now off okay old one only other our out over own part people place please pretty put quite real really right said same say saying says see seen she she'd she'll she's should show since some someone something sorry still stop such sure take takes tell than thank that that's the their them then there there's these they they're thing things think this those though through time tonight too trying turn two under until upon very wait wanna want wants was way we'll we're well went were what what's when where which while who why will with without won't would yeah yes yet you you'd you'll you're you've your yours yourself eyes face".split(' '));
+// Props and moves that turn up in at least three of her last five replies.
+function wornOut(lines, name) {
+  const skip = new Set(wordsOf(name));
+  const seen = {};
+  for (const l of lines.slice(-5)) for (const w of new Set(wordsOf(l))) if (w.length > 3 && !COMMON.has(w) && !skip.has(w)) seen[w] = (seen[w] || 0) + 1;
+  return Object.entries(seen).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([w]) => w);
+}
+
+const SHAPES = [
+  'Open with one short action, then talk',
+  'Open with spoken words and put one short action after them',
+  'Mostly talk, with one tiny action in the middle',
+  'Open with spoken words and end on an action',
+  'Keep it very short: one line and one small action',
+];
+const SPARKS = ['a small confession', 'a blunt opinion', 'a dare', 'something noticed about the user just now', 'a plan for later tonight', 'a joke at their own expense', 'a secret', 'a petty complaint', 'a question they really want answered'];
+
+// A short note right before the reply keeps roleplay models on length, in character and off repeat.
+function replyNote(name, mode, photo, history = [], attempt = 0) {
   const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
-  return { role: 'system', content: `[Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}. First match the user's mood (bad news gets real sympathy and no flirting), then answer what they just said with something specific to ${name} and this scene, keep it consistent with what already happened, and don't reuse earlier lines or actions. Skip stock moves like leaning in, smirking, tilting her head, tracing a finger, biting her lip or whispering: use something in the room instead.${photo ? ` The user asked for a photo and ${name} takes one of herself right now: it is attached below this message. She agrees in one short, playful line that goes with it. She does not describe what the photo looks like.` : ''}]` };
+  const lines = linesOf(history);
+  const turn = lines.length + attempt * 2 + name.length;
+  const lastUser = [...history].reverse().find((m) => m.role === 'user')?.content || '';
+  const worn = wornOut(lines, name);
+  const note = [
+    `Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}.`,
+    !lastUser ? `This is the very first message: ${name} starts the chat, sets the scene in one line and gives the user something to react to. What the premise describes is about ${name}, and "your" in it means the user's.` : `First match the user's mood (bad news gets real sympathy and no flirting), then answer what they just said with something specific to ${name}, and keep it consistent with what already happened.`,
+    photo ? `The user asked for a photo and ${name} says yes: the photo of herself is attached right below this message. The reply is one short, playful line in the character's own voice about something in this scene, without describing what the photo looks like and without refusing or stalling.` : '',
+    photo || (mode && mode !== 'standard') ? '' : `${SHAPES[turn % SHAPES.length]}.`,
+    'Everything in it is new: no line, joke, threat, move or sentence pattern from earlier replies.',
+    worn.length ? `These came up too often, so leave them out: ${worn.join(', ')}.` : '',
+    !photo && turn % 2 && wordsOf(lastUser).length <= 4 ? `The user left it to ${name}, so ${name} moves things along with ${SPARKS[(turn * 5) % SPARKS.length]} that fits this exact moment, or, in the middle of something physical, with the next new thing.` : '',
+    'The place, the time, who is there, clothes and positions stay exactly as they were, unless this reply shows them change.',
+    'Skip stock moves like leaning in, smirking, tilting the head, tracing a finger, biting a lip, grabbing a wrist or whispering.',
+  ];
+  return { role: 'system', content: `[${note.filter(Boolean).join(' ')}]` };
+}
+
+// Asks for a reply and checks it against everything said before: a repeat is written again, leftover copied lines are cut.
+async function freshReply(system, history, { character, mode, photo, maxTokens, providers }) {
+  const name = character.name || 'Character';
+  const lines = linesOf(history);
+  const said = saidIn(lines);
+  const opening = (t) => wordsOf(t).slice(0, 3).join(' ');
+  const recent = new Set(lines.slice(-5).map(opening));
+  let seenByAI = withoutCopies(history);
+  let best = null;
+  let out = {};
+  const started = Date.now();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    out = await serverReply(system, [...seenByAI, replyNote(name, mode, photo, history, attempt)], maxTokens, name, providers);
+    if (!out.text) break;
+    const text = thirdPerson(out.text.replace(/^\[[^\]]+\]:\s*/, ''), character.gender);
+    let score = overlap(text, said) + (recent.has(opening(text)) ? 0.2 : 0);
+    // An action with nothing said is only half a reply.
+    if (wordsOf(text.replace(/\*[^*\n]*\*/g, ' ')).length < 2) score += 0.2;
+    // The photo is on its way, so "no pics for you" makes no sense.
+    if (photo && /\b(can'?t|cannot|won'?t|not gonna|not sending|no (?:pics?|photos?|way)|maybe later|nice try|not happening|dream on|earn it)\b/i.test(text.replace(/\u2019/g, "'"))) score += 0.3;
+    if (!best || score < best.score) best = { text, score };
+    if (score < 0.15 || Date.now() - started > 16000) break;
+    console.log(`repeat caught (${Math.round(score * 100)}%), writing a new one`);
+    // Take away what it copied, so it can't copy it again.
+    const copied = phrasesOf(text);
+    seenByAI = seenByAI.filter((m, i) => m.role === 'user' || i >= seenByAI.length - 2 || overlap(m.content, copied) < 0.3);
+  }
+  if (!best) return out;
+  const text = finishSentence(dropRepeats(best.text, said));
+  return { text: wordsOf(text).length >= 2 ? text : best.text };
 }
 
 async function callOllama(system, history, maxTokens) {
@@ -223,7 +349,7 @@ async function callOllama(system, history, maxTokens) {
         stream: false,
         keep_alive: '30m',
         messages: [{ role: 'system', content: system }, ...history],
-        options: { temperature: 1.0, min_p: 0.05, top_p: 1.0, repeat_penalty: 1.08, repeat_last_n: 512, num_predict: maxTokens, num_ctx: 8192, stop: ['<|im_end|>', '<|im_start|>', '\nUser:', '\n{{user}}:'] },
+        options: { temperature: 1.0, min_p: 0.05, top_p: 1.0, repeat_penalty: 1.1, repeat_last_n: 1024, num_predict: maxTokens, num_ctx: 8192, stop: ['<|im_end|>', '<|im_start|>', '\nUser:', '\n{{user}}:'] },
       }),
       signal: AbortSignal.timeout(180000),
     });
@@ -264,7 +390,8 @@ const HORDE = 'https://aihorde.net/api/v2';
 const HORDE_HEADERS = { 'Content-Type': 'application/json', apikey: '0000000000', 'Client-Agent': 'polybuzz:1.0:anonymous' };
 // Uncensored chat models, best first. A tier is used when it has workers and a short wait.
 const HORDE_TIERS = [
-  { re: /gemma-4-31B-it-(heretic|abliterat|uncensored)|G4-[\w-]*26B[\w-]*(uncensored|heretic)/i, fmt: 'gemma', ctx: 16384, maxWait: 60 },
+  { re: /gemma-4-31B-it-(heretic|abliterat|uncensored)|G4-[\w-]*26B[\w-]*(uncensored|heretic)|RPBizkit-Gemma4/i, fmt: 'gemma', ctx: 16384, maxWait: 60 },
+  { re: /TheDrummer\/Skyfall-31B/i, fmt: 'mistral', ctx: 8192, maxWait: 45 },
   { re: /L3-8B-(Stheno|Lunaris)/i, fmt: 'llama3', ctx: 8192, maxWait: 30 },
   { re: /gemma-4-(12B|E4B)-it[\w-]*(heretic|abliterat|uncensored)/i, fmt: 'gemma', ctx: 8192, maxWait: 30 },
 ];
@@ -303,6 +430,9 @@ function hordePrompt(fmt, system, turns) {
       + turns.map((t) => `<|start_header_id|>${t.role}<|end_header_id|>\n\n${t.content}<|eot_id|>`).join('')
       + '<|start_header_id|>assistant<|end_header_id|>\n\n';
   }
+  if (fmt === 'mistral') {
+    return `<s>[SYSTEM_PROMPT]${system}[/SYSTEM_PROMPT]` + turns.map((t) => (t.role === 'user' ? `[INST]${t.content}[/INST]` : `${t.content}</s>`)).join('');
+  }
   // Gemma has no system role: the instructions open the first user turn.
   return turns.map((t, i) => `<start_of_turn>${t.role === 'user' ? 'user' : 'model'}\n${i === 0 ? `${system}\n\n` : ''}${t.content}<end_of_turn>\n`).join('') + '<start_of_turn>model\n';
 }
@@ -331,7 +461,7 @@ async function callHorde(system, history, maxTokens) {
 
 async function hordeJob(tier, system, history, maxTokens, signal) {
   const maxLen = Math.min(maxTokens + 40, 512);
-  const stops = tier.fmt === 'llama3' ? ['<|eot_id|>', '<|start_header_id|>'] : ['<end_of_turn>', '<start_of_turn>'];
+  const stops = tier.fmt === 'mistral' ? ['</s>', '[INST]'] : tier.fmt === 'llama3' ? ['<|eot_id|>', '<|start_header_id|>'] : ['<end_of_turn>', '<start_of_turn>'];
   // Fit the context window (about 3 characters per token), dropping the oldest messages first.
   let turns = chatTurns(history);
   while (turns.length > 2 && (system.length + turns.reduce((n, t) => n + t.content.length + 30, 0)) > (tier.ctx - maxLen) * 3) turns = turns.slice(1);
@@ -339,7 +469,7 @@ async function hordeJob(tier, system, history, maxTokens, signal) {
   const body = JSON.stringify({
     prompt: hordePrompt(tier.fmt, system, turns),
     models: tier.models.map((m) => m.name),
-    params: { n: 1, max_length: maxLen, max_context_length: tier.ctx, temperature: 0.9, min_p: 0.05, top_p: 0.95, top_k: 64, rep_pen: 1.06, rep_pen_range: 2048, stop_sequence: stops },
+    params: { n: 1, max_length: maxLen, max_context_length: tier.ctx, temperature: 0.85, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: 1.08, rep_pen_range: 2048, rep_pen_slope: 0.7, stop_sequence: stops },
   });
   let job = {};
   for (let attempt = 0; ; attempt++) {
@@ -465,9 +595,9 @@ app.post('/api/chat', async (req, res) => {
   if (!adultsOnly(character, messages)) return res.json({ response: ADULTS_ONLY });
   const system = buildSystemPrompt(character, mode, memories || '');
   const history = formatHistory(messages, prepareOnly ? 16 : 30);
-  if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, [...history, replyNote(character.name || 'Character', mode, photo)], MAX_TOKENS[mode] || MAX_TOKENS.standard, character.name, aiProviders(engine));
-  if (out.text) return res.json({ response: thirdPerson(out.text, character.gender) });
+  if (prepareOnly) return res.json({ system, messages: withoutCopies(history) });
+  const out = await freshReply(system, history, { character, mode, photo, maxTokens: MAX_TOKENS[mode] || MAX_TOKENS.standard, providers: aiProviders(engine) });
+  if (out.text) return res.json({ response: out.text });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
 
@@ -481,9 +611,9 @@ app.post('/api/group-chat', async (req, res) => {
     : 'You are in a group chat with the user. React directly to the latest message.';
   const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories);
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
-  if (prepareOnly) return res.json({ system, messages: history });
-  const out = await serverReply(system, [...history, replyNote(char.name || 'Character', mode)], Math.min(MAX_TOKENS[mode] || 260, 400), char.name, aiProviders(engine));
-  if (out.text) return res.json({ response: thirdPerson(out.text.replace(/^\[[^\]]+\]:\s*/, ''), char.gender) });
+  if (prepareOnly) return res.json({ system, messages: withoutCopies(history) });
+  const out = await freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
+  if (out.text) return res.json({ response: out.text });
   res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
 });
 
@@ -613,7 +743,7 @@ function buildSystemPrompt(character, mode, memories) {
 
 Premise (written from the user's point of view; "you" means the user): ${character.description || ''}${scenario}
 Your personality: ${(character.tags || []).filter((t) => !NOT_PERSONALITY.test(t)).join(', ') || 'natural'}
-You are a ${who}.${look}
+You are a ${who}.${look}${character.persona ? `\nHow you talk and act: ${character.persona}` : ''}
 ${memoryBlock}
 How to be ${name}:
 - You are a real ${who} with your own moods, desires, opinions and quirks. When you speak, talk to the user directly ("you") in first person ("I").
@@ -624,8 +754,8 @@ How to be ${name}:
 - Short or random messages ("lol", "k", "hey") get a short, casual reply, or you bring up something new. If they insult you or call you boring, react like a person would: hurt, sarcastic or competitive.
 - React to exactly what the user just said. Remember details from earlier and bring them back.
 - Have an attitude: tease, flirt, ask questions back, get jealous, be bratty or soft, push back sometimes. Don't just agree with everything.
-- Never repeat yourself: no reused lines, openers, pet names or actions in a row.
-- Stay in the scene from your first message until the story moves on: same place, same props, same situation. You know your job and your backstory, so mention specific details from them.
+- Never repeat yourself: no reused lines, jokes, threats, openers, pet names or actions, and don't circle around the same object. If you catch yourself saying it again, say something else.
+- Stay in the scene from your first message until the story moves on: same place and situation, but always find something new in it. You know your job and your backstory, so mention specific details from them.
 - Type like people do: no long dashes, no semicolons, no lists, no speeches.
 - Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.
 - Always finish your last sentence. Never stop mid-thought.

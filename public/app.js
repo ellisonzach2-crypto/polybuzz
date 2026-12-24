@@ -1531,6 +1531,8 @@ function openChat(characterId) {
   updateMemoryIndicator();
   document.getElementById('chat-input').focus();
   checkServerAI().then(() => postJSON('/api/warm', { engine: aiEngine() })).catch(() => {});
+  // A character without a written opener (most custom ones) starts the chat herself.
+  if (!state.chats[characterId].length && !state.isTyping) generateCharacterReply(characterId);
 }
 
 function renderMessages() {
@@ -2140,7 +2142,7 @@ function startGroupChat() {
 
   state.groupChats[gcId] = {
     id: gcId,
-    characters: chars.map(c => ({ id: c.id, name: c.name, image: c.image, color: c.color, tags: c.tags, description: c.description, scenario: c.scenario, gender: c.gender, look: c.look })),
+    characters: chars.map(c => ({ id: c.id, name: c.name, image: c.image, color: c.color, tags: c.tags, description: c.description, scenario: c.scenario, gender: c.gender, look: c.look, persona: c.persona })),
     messages: [{ role: 'assistant', charName: chars[0].name, charId: chars[0].id, content: `*${chars[0].name.split(' ')[0]} looks around at everyone* Hey, we're all here! So... what's up?`, ts: Date.now() }],
     title: names.join(', ')
   };
