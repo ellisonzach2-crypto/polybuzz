@@ -1817,18 +1817,19 @@ async function requestAIReply(endpoint, payload, name, onStatus) {
 }
 
 async function fetchImageWithRetry(url, onStatus) {
-  for (let attempt = 0; attempt < 6; attempt++) {
+  // The server already retries for about 25 seconds per try, so give up after roughly a minute and a half.
+  const started = Date.now();
+  for (let attempt = 0; attempt < 4 && (!attempt || Date.now() - started < 75000); attempt++) {
     try {
+      if (attempt) onStatus?.('The free photo AI is busy, still trying...');
       const res = await fetch(url);
       if (res.ok && (res.headers.get('content-type') || '').startsWith('image/')) {
         return URL.createObjectURL(await res.blob());
       }
       const body = await res.text();
-      const wait = Number((body.match(/retry after\s*(\d+)\s*s/i) || [])[1]) || 15;
-      for (let left = wait + 1; left > 0; left--) {
-        onStatus?.(`Image AI is busy — retrying in ${left}s…`);
-        await sleep(1000);
-      }
+      const wait = Number((body.match(/retry after\s*(\d+)\s*s/i) || [])[1]) || 4;
+      onStatus?.('The free photo AI is busy, still trying...');
+      await sleep(Math.min(wait, 15) * 1000);
     } catch {
       await sleep(3000);
     }
