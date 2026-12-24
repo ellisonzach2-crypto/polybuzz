@@ -1113,14 +1113,16 @@ let state = {
   searchQuery: '',
   chatMode: 'standard',
   favorites: [],
-  isTyping: false,
+  pending: {}, // replies still being written, see replies.js
+  unread: {},
   memories: {},
   memoryMsgCount: {},
   groupChats: {},
   currentGroupChat: null
 };
 
-function init() {
+async function init() {
+  await recoverSaves();
   loadState();
   loadCustomCharacters();
   renderTagTabs();
@@ -1129,11 +1131,13 @@ function init() {
   initAISettings();
   updateMessagesPage();
   updateBadge();
+  place.reopen();
+  initReplies();
 }
 
 function loadState() {
   try {
-    const saved = localStorage.getItem('polybuzz-state');
+    const saved = savedText('polybuzz-state');
     if (saved) {
       const parsed = JSON.parse(saved);
       state.chats = parsed.chats || {};
@@ -1143,6 +1147,9 @@ function loadState() {
       state.memories = parsed.memories || {};
       state.memoryMsgCount = parsed.memoryMsgCount || {};
       state.groupChats = parsed.groupChats || {};
+      state.savedAt = parsed.savedAt || 0;
+      state.pending = parsed.pending || {};
+      state.unread = parsed.unread || {};
       for (const key of Object.keys(state.chats)) {
         state.chats[key] = state.chats[key].filter(m =>
           !m.content.includes('Groq') && !m.content.includes('groq') && !m.content.includes('console.groq')
@@ -1161,24 +1168,26 @@ function setChatMode(mode) {
 }
 
 function saveState() {
-  try {
-    localStorage.setItem('polybuzz-state', JSON.stringify({
-      chats: state.chats,
-      chatMode: state.chatMode,
-      settings: state.settings,
-      favorites: state.favorites,
-      memories: state.memories,
-      memoryMsgCount: state.memoryMsgCount,
-      groupChats: state.groupChats
-    }));
-  } catch {
+  state.savedAt = Date.now();
+  keepSave('polybuzz-state', JSON.stringify({
+    savedAt: state.savedAt,
+    chats: state.chats,
+    chatMode: state.chatMode,
+    settings: state.settings,
+    favorites: state.favorites,
+    memories: state.memories,
+    memoryMsgCount: state.memoryMsgCount,
+    groupChats: state.groupChats,
+    pending: state.pending,
+    unread: state.unread
+  }), () => {
     if (!saveState.warned) showToast('This device is out of storage, so new messages can\'t be saved. Delete a few old chats.');
     saveState.warned = true;
-  }
+  });
 }
 
 async function loadCustomCharacters() {
-  try { state.customCharacters = JSON.parse(localStorage.getItem('polybuzz-custom') || '[]'); } catch { state.customCharacters = []; }
+  try { state.customCharacters = JSON.parse(savedText('polybuzz-custom') || '[]'); } catch { state.customCharacters = []; }
   // The PC app used to save them on the server: bring those over once.
   if (['localhost', '127.0.0.1'].includes(location.hostname)) {
     try {
@@ -1191,11 +1200,9 @@ async function loadCustomCharacters() {
 }
 
 function saveCustomCharacters() {
-  try { localStorage.setItem('polybuzz-custom', JSON.stringify(state.customCharacters)); return true; }
-  catch { showToast('Your browser storage is full. Delete some characters or chats.'); return false; }
+  keepSave('polybuzz-custom', JSON.stringify(state.customCharacters), () => showToast('This device is out of storage, so your character can\'t be saved. Delete some characters or chats.'));
 }
 
-// Shrinks an uploaded photo so it fits in browser storage (a phone photo can be several MB).
 function shrinkImage(dataUrl, max = 640) {
   return new Promise(resolve => {
     const img = new Image();
@@ -1460,6 +1467,7 @@ function navigateTo(page) {
   document.body.dataset.page = page;
   setDrawer(false);
   state.currentPage = page;
+  place.remember(page);
 }
 
 function openProfile(characterId) {
@@ -1526,6 +1534,7 @@ function openChat(characterId) {
   if (modeSelect) modeSelect.value = state.chatMode;
 
   navigateTo('chat');
+  if (state.unread[characterId]) { delete state.unread[characterId]; saveState(); updateMessagesPage(); }
 
   // New chats start with her opener. A chat you never answered gets the current one, too.
   const started = state.chats[characterId] || [];
@@ -1539,10 +1548,11 @@ function openChat(characterId) {
   renderMessages();
   scrollToBottom();
   updateMemoryIndicator();
+  place.putDraft(document.getElementById('chat-input'), characterId);
   document.getElementById('chat-input').focus();
   checkServerAI().then(() => postJSON('/api/warm', { engine: aiEngine() })).catch(() => {});
   // A character without a written opener (most custom ones) starts the chat herself.
-  if (!state.chats[characterId].length && !state.isTyping) generateCharacterReply(characterId);
+  if (!state.chats[characterId].length && !isWaiting(characterId)) generateCharacterReply(characterId);
 }
 
 function renderMessages(still = false) {
@@ -1566,6 +1576,7 @@ function renderMessages(still = false) {
   `).join('');
   showSavedPhotos(container);
   refreshMessageTools();
+  showTyping();
 }
 
 // ═══════════ REDO, EDIT AND LISTEN ═══════════
@@ -1595,7 +1606,7 @@ async function redoReply() {
   const charId = state.currentCharacter?.id;
   const messages = state.chats[charId] || [];
   const last = messages[messages.length - 1];
-  if (!last || state.isTyping || !canRedo(last, messages.length - 1, messages)) return;
+  if (!last || isWaiting(charId) || !canRedo(last, messages.length - 1, messages)) return;
   messages.pop();
   renderMessages(true);
   await generateCharacterReply(charId, last);
@@ -1605,7 +1616,7 @@ function showVersion(step) {
   const messages = state.chats[state.currentCharacter?.id] || [];
   const m = messages[messages.length - 1];
   const text = m?.alts?.[m.alts.indexOf(m.content) + step];
-  if (!text || state.isTyping) return;
+  if (!text || isWaiting(state.currentCharacter.id)) return;
   m.content = text;
   characterVoice.stop();
   saveState();
@@ -1617,7 +1628,7 @@ function editMessage(i) {
   const charId = state.currentCharacter?.id;
   const messages = state.chats[charId] || [];
   const bubble = document.querySelector(`#chat-messages .chat-bubble[data-i="${i}"]`);
-  if (!bubble || state.isTyping || takingPhoto || messages[i]?.role !== 'user') return;
+  if (!bubble || takingPhoto || messages[i]?.role !== 'user') return;
   const content = bubble.querySelector('.bubble-content');
   const later = messages.length - i - 1;
   bubble.classList.add('editing');
@@ -1638,7 +1649,8 @@ async function saveEdit(i, value) {
   const charId = state.currentCharacter?.id;
   const messages = state.chats[charId] || [];
   const text = value.trim();
-  if (!text || state.isTyping || takingPhoto || messages[i]?.role !== 'user') return;
+  if (!text || takingPhoto || messages[i]?.role !== 'user') return;
+  cancelReply(charId);
   photoStore.remove(messages.splice(i + 1));
   messages[i] = { role: 'user', content: text, ts: Date.now() };
   // Memories are collected every few messages, counted from here again.
@@ -1871,57 +1883,22 @@ async function postJSON(url, body) {
   return res.json();
 }
 
-async function requestAIReply(endpoint, payload, name, onStatus) {
-  const maxTokens = MAX_TOKENS[payload.mode] || MAX_TOKENS.standard;
-  await checkServerAI();
-  const engine = aiEngine();
-
-  const tryDevice = async () => {
-    if (!(await hasWebGPU())) return null;
-    try {
-      const prep = await postJSON(endpoint, { ...payload, prepareOnly: true });
-      return cleanAIText(await deviceReply(prep.system, prep.messages, maxTokens, onStatus), name) || null;
-    } catch (err) {
-      console.warn('On-device AI failed:', err);
-      // A lost GPU device leaves a dead engine behind: drop it so the next message reloads it.
-      const dead = deviceAI.engine;
-      deviceAI.engine = null;
-      deviceAI.modelId = null;
-      if (dead) dead.unload().catch(() => {});
-      if (err.message !== 'download declined') showToast(`On-device AI failed (${err.message}).`);
-      return null;
-    }
-  };
-
-  if (engine === 'device') {
-    const text = await tryDevice();
-    if (text) return text;
-  }
-
-  // Server: the PC's own AI first, then an API key, then the free uncensored cloud AI (AI Horde).
-  let lastErr = null;
+// The on-device AI, when it's picked in Settings. Returns nothing if it can't answer, and the cloud AI takes over.
+async function deviceTry({ endpoint, body, char }, onStatus) {
+  if (!(await hasWebGPU())) return null;
   try {
-    for (let attempt = 0; attempt < 6; attempt++) {
-      onStatus?.('');
-      const data = await postJSON(endpoint, { ...payload, engine });
-      const text = cleanAIText(data.response, name);
-      if (text) return text;
-      if (!data.retryAfter) throw new Error(data.error || 'AI unavailable');
-      for (let left = data.retryAfter + 1; left > 0; left--) {
-        onStatus?.(`Cloud AI is busy. Replying in ${left}s…`);
-        await sleep(1000);
-      }
-    }
-    throw new Error('cloud AI is busy');
+    const prep = await postJSON(endpoint, { ...body, prepareOnly: true });
+    if (prep.response) return prep.response;
+    return cleanAIText(await deviceReply(prep.system, prep.messages, MAX_TOKENS[body.mode] || MAX_TOKENS.standard, onStatus), char.name) || null;
   } catch (err) {
-    lastErr = err;
+    console.warn('On-device AI failed:', err);
+    // A lost GPU device leaves a dead engine behind: drop it so the next message reloads it.
+    const dead = deviceAI.engine;
+    deviceAI.engine = null;
+    deviceAI.modelId = null;
+    if (dead) dead.unload().catch(() => {});
+    return null;
   }
-
-  if (engine !== 'device') {
-    const text = await tryDevice();
-    if (text) return text;
-  }
-  throw lastErr || new Error('AI unavailable');
 }
 
 async function fetchImageWithRetry(url, onStatus) {
@@ -1994,99 +1971,25 @@ async function initAISettings() {
 async function sendMessage() {
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
-  if (!text || !state.currentCharacter || state.isTyping) return;
+  if (!text || !state.currentCharacter) return;
 
   const charId = state.currentCharacter.id;
+  // Texting again while she's typing: she answers both messages at once.
+  cancelReply(charId);
   if (!state.chats[charId]) state.chats[charId] = [];
   state.chats[charId].push({ role: 'user', content: text, ts: Date.now() });
   input.value = '';
   input.style.height = 'auto';
+  place.draft(charId, '');
+  askToKeepSaves();
   renderMessages();
   scrollToBottom();
   saveState();
   await generateCharacterReply(charId);
 }
 
-async function generateCharacterReply(charId, redoOf = null) {
-  const char = getAllCharacters().find(c => c.id === charId) || state.currentCharacter;
-  const container = document.getElementById('chat-messages');
-  document.getElementById('chat-retry')?.remove();
-
-  const typingDiv = document.createElement('div');
-  typingDiv.className = 'typing-indicator';
-  typingDiv.innerHTML = '<span></span><span></span><span></span><em class="typing-status"></em>';
-  container.appendChild(typingDiv);
-  scrollToBottom();
-  const setStatus = msg => { const el = typingDiv.querySelector('.typing-status'); if (el) el.textContent = msg || ''; };
-
-  document.getElementById('send-btn').disabled = true;
-  state.isTyping = true;
-  const done = () => { state.isTyping = false; document.getElementById('send-btn').disabled = false; };
-
-  try {
-    // Her written opener is her real first message. A custom character's scenario (or an opener from an
-    // older version) only sets the scene, so the model gets that as context instead.
-    const history = state.chats[charId];
-    const openerText = openingLine(char);
-    const isOpener = (m, i) => m.opener || (i === 0 && m.role === 'assistant' && m.content === openerText);
-    const isScene = (m, i) => isOpener(m, i) && (!!char.scenario || m.content !== (char.greeting || '').trim());
-    const oldPhoto = m => /^\*(\[Scene image generated\]|sends you a photo)\*$/.test(m.content);
-    const response = await requestAIReply('/api/chat', {
-      messages: history.filter((m, i) => !isScene(m, i) && !oldPhoto(m)).map(m => ({ role: m.role, content: m.content })),
-      character: history.some(isScene) && !char.scenario ? { ...char, scenario: history.find(isScene).content } : char,
-      mode: state.chatMode,
-      memories: state.memories[charId] || '',
-      photo: asksForPhoto(history),
-      avoid: redoOf ? (redoOf.alts || [redoOf.content]) : undefined
-    }, char.name, setStatus);
-    typingDiv.remove();
-    let typed = null;
-    const finish = () => {
-      const reply = { role: 'assistant', content: response, ts: Date.now() };
-      if (redoOf) reply.alts = [...new Set([...(redoOf.alts || [redoOf.content]), response])].slice(-8);
-      (state.chats[charId] = state.chats[charId] || []).push(reply);
-      saveState();
-      if (typed && state.currentCharacter?.id === charId && state.currentPage === 'chat') {
-        if (typed.isConnected) {
-          typed.dataset.i = state.chats[charId].length - 1;
-          refreshMessageTools();
-        } else renderMessages();
-        scrollToBottom();
-        characterVoice.auto(char, response);
-      }
-      updateBadge();
-      updateMemoryIndicator();
-      done();
-      if (state.currentCharacter?.id === charId && asksForPhoto(history)) generateSceneImage();
-      triggerMemoryExtraction(charId);
-    };
-    playNotifSound();
-    if (state.currentCharacter?.id === charId && state.currentPage === 'chat') {
-      typed = typewriterEffect(container, response, char.image, char.name, finish);
-    } else {
-      finish();
-    }
-  } catch (err) {
-    typingDiv.remove();
-    done();
-    if (redoOf) {
-      state.chats[charId].push(redoOf);
-      if (state.currentCharacter?.id === charId) renderMessages();
-      showToast("Couldn't get a new reply right now, so the old one is back.");
-      return;
-    }
-    const retry = document.createElement('div');
-    retry.id = 'chat-retry';
-    retry.className = 'chat-retry';
-    const hint = (await hasWebGPU())
-      ? (aiEngine() === 'device' ? '' : ' Switch to On-device AI in Settings for unlimited replies.')
-      : ' On-device AI needs Chrome/Edge on a PC or Safari on iOS 26+.';
-    console.warn('AI reply failed:', err);
-    retry.innerHTML = `<span>${escapeHtml(char.name)} couldn't reply: the free cloud AI is unavailable right now.${hint}</span><button type="button">Retry</button>`;
-    retry.querySelector('button').onclick = () => generateCharacterReply(charId);
-    container.appendChild(retry);
-    scrollToBottom();
-  }
+function generateCharacterReply(charId, redoOf = null) {
+  askForReply(charId, redoOf ? { redoOf } : {});
 }
 
 async function triggerMemoryExtraction(charId) {
@@ -2168,7 +2071,7 @@ function updateMessagesPage() {
       c.image ? `<img src="${c.image}" alt="" style="width:18px;height:18px;border-radius:50%;margin-left:-4px;border:2px solid var(--bg-card);object-fit:cover" />` :
       `<div style="width:18px;height:18px;border-radius:50%;background:${c.color||'#7c3aed'};margin-left:-4px;border:2px solid var(--bg-card);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold;flex-shrink:0">${c.name.charAt(0)}</div>`
     ).join('');
-    return `<div class="msg-item" data-gcid="${gcId}"><div class="msg-avatar" style="display:flex;align-items:center;padding-left:4px">${avatars}</div><div class="msg-info"><div class="msg-name">Group: ${escapeHtml(gc.title.length > 30 ? gc.title.slice(0,30)+'...' : gc.title)}</div><div class="msg-preview">${escapeHtml(preview)}</div></div><div class="msg-time">${formatTime(lastMsg?.ts)}</div></div>`;
+    return `<div class="msg-item${state.unread[groupKey(gcId)] ? ' unread' : ''}" data-gcid="${gcId}"><div class="msg-avatar" style="display:flex;align-items:center;padding-left:4px">${avatars}</div><div class="msg-info"><div class="msg-name">Group: ${escapeHtml(gc.title.length > 30 ? gc.title.slice(0,30)+'...' : gc.title)}</div><div class="msg-preview">${escapeHtml(preview)}</div></div><div class="msg-time">${formatTime(lastMsg?.ts)}</div></div>`;
   }).join('');
 
   if (!gcHtml && chatEntries.length === 0) {
@@ -2182,7 +2085,7 @@ function updateMessagesPage() {
     const preview = (lastMsg?.content || '').replace(/\*/g, '').slice(0, 60);
     const time = formatTime(lastMsg?.ts);
     return `
-      <div class="msg-item" data-id="${charId}">
+      <div class="msg-item${state.unread[charId] ? ' unread' : ''}" data-id="${charId}">
         <div class="msg-avatar">
           ${char.image ? `<img src="${char.image}" alt="" />` : `<span style="background:${char.color||'#7c3aed'}">${char.name.charAt(0)}</span>`}
         </div>
@@ -2209,7 +2112,8 @@ async function createCharacter() {
   try {
     const newChar = { id: 'custom-' + Date.now(), name, gender, description: desc, scenario, tags, color, image: imageUrl || '', chatCount: 0 };
     state.customCharacters.push(newChar);
-    if (!saveCustomCharacters()) { state.customCharacters.pop(); return; }
+    saveCustomCharacters();
+    askToKeepSaves();
     renderCharacterGrid();
     document.getElementById('char-name').value = '';
     document.getElementById('char-desc').value = '';
@@ -2284,6 +2188,7 @@ function openGroupChat(gcId) {
   if (!gc) return;
   state.currentGroupChat = gcId;
   navigateTo('group-chat');
+  if (state.unread[groupKey(gcId)]) { delete state.unread[groupKey(gcId)]; saveState(); }
 
   const header = document.getElementById('gc-header-name');
   if (header) header.textContent = gc.title;
@@ -2298,6 +2203,7 @@ function openGroupChat(gcId) {
 
   renderGroupMessages();
   setTimeout(scrollGroupToBottom, 100);
+  place.putDraft(document.getElementById('gc-input'), groupKey(gcId));
 }
 
 function renderGroupMessages() {
@@ -2314,6 +2220,7 @@ function renderGroupMessages() {
     const avatar = char?.image ? `<img class="bubble-avatar" src="${char.image}" alt="" />` : '';
     return `<div class="chat-bubble char"><div class="bubble-content">${avatar}<div class="sender" style="color:${char?.color||'#7c3aed'}">${escapeHtml(m.charName || 'Character')}</div><div class="bubble-text">${formatMessage(m.content)}</div><div class="bubble-time">${formatTime(m.ts)}</div><div class="msg-tools"><button type="button" class="msg-tool" data-act="say" data-gi="${i}" title="Hear her say this">${characterVoice.labelFor(m.content)}</button></div></div></div>`;
   }).join('');
+  showTyping();
 }
 
 function scrollGroupToBottom() {
@@ -2324,60 +2231,16 @@ function scrollGroupToBottom() {
 async function sendGroupMessage() {
   const input = document.getElementById('gc-input');
   const text = input.value.trim();
-  if (!text || !state.currentGroupChat || state.isTyping) return;
+  if (!text || !state.currentGroupChat) return;
 
   const gc = state.groupChats[state.currentGroupChat];
   gc.messages.push({ role: 'user', content: text, ts: Date.now() });
   input.value = '';
+  place.draft(groupKey(state.currentGroupChat), '');
+  askToKeepSaves();
+  askForReply(groupKey(state.currentGroupChat));
   renderGroupMessages();
   scrollGroupToBottom();
-  saveState();
-
-  state.isTyping = true;
-  document.getElementById('gc-send-btn').disabled = true;
-
-  const container = document.getElementById('gc-messages');
-
-  for (const char of gc.characters) {
-    const typingDiv = document.createElement('div');
-    typingDiv.className = 'chat-bubble char';
-    typingDiv.innerHTML = `<div class="bubble-content"><div class="sender" style="color:${char.color||'#7c3aed'}">${escapeHtml(char.name)}</div><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
-    container.appendChild(typingDiv);
-    scrollGroupToBottom();
-
-    try {
-      const setStatus = (msg) => {
-        let el = typingDiv.querySelector('.typing-status');
-        if (!el) { el = document.createElement('em'); el.className = 'typing-status'; typingDiv.querySelector('.typing-indicator').appendChild(el); }
-        el.textContent = msg || '';
-      };
-      const response = await requestAIReply('/api/group-chat', {
-        messages: gc.messages,
-        characters: gc.characters,
-        mode: state.chatMode,
-        currentCharacter: char,
-        memories: state.memories[char.id] || ''
-      }, char.name, setStatus);
-      typingDiv.remove();
-      gc.messages.push({ role: 'assistant', charName: char.name, charId: char.id, content: response, ts: Date.now() });
-      renderGroupMessages();
-      scrollGroupToBottom();
-      saveState();
-      playNotifSound();
-    } catch (err) {
-      typingDiv.remove();
-      const note = document.createElement('div');
-      note.className = 'chat-retry';
-      note.textContent = `${char.name} couldn't reply right now (${err.message || 'AI unavailable'}). Send another message to try again.`;
-      container.appendChild(note);
-      scrollGroupToBottom();
-    }
-
-    await new Promise(r => setTimeout(r, 500));
-  }
-
-  state.isTyping = false;
-  document.getElementById('gc-send-btn').disabled = false;
 }
 
 function updateGroupMessagesPage() {
@@ -2396,7 +2259,7 @@ function updateGroupMessagesPage() {
       c.image ? `<img src="${c.image}" alt="" style="width:20px;height:20px;border-radius:50%;margin-left:-4px;border:2px solid var(--bg-card)" />` :
       `<div style="width:20px;height:20px;border-radius:50%;background:${c.color||'#7c3aed'};margin-left:-4px;border:2px solid var(--bg-card);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold">${c.name.charAt(0)}</div>`
     ).join('');
-    return `<div class="msg-item" data-gcid="${gcId}"><div class="msg-avatar" style="display:flex;padding-left:4px">${avatars}</div><div class="msg-info"><div class="msg-name">Group: ${escapeHtml(gc.title)}</div><div class="msg-preview">${escapeHtml(preview)}</div></div><div class="msg-time">${formatTime(lastMsg?.ts)}</div></div>`;
+    return `<div class="msg-item${state.unread[groupKey(gcId)] ? ' unread' : ''}" data-gcid="${gcId}"><div class="msg-avatar" style="display:flex;padding-left:4px">${avatars}</div><div class="msg-info"><div class="msg-name">Group: ${escapeHtml(gc.title)}</div><div class="msg-preview">${escapeHtml(preview)}</div></div><div class="msg-time">${formatTime(lastMsg?.ts)}</div></div>`;
   }).join('');
   list.insertAdjacentHTML('beforeend', gcHtml);
 }
@@ -2433,8 +2296,9 @@ function bindEvents() {
   });
 
   document.getElementById('chat-new-btn').addEventListener('click', () => {
-    if (!state.currentCharacter || state.isTyping) return;
+    if (!state.currentCharacter) return;
     const charId = state.currentCharacter.id;
+    cancelReply(charId);
     photoStore.remove(state.chats[charId]);
     state.chats[charId] = [];
     const opener = openingLine(state.currentCharacter);
@@ -2445,6 +2309,7 @@ function bindEvents() {
   });
 
   const chatInput = document.getElementById('chat-input');
+  chatInput.addEventListener('input', () => place.draft(state.currentCharacter?.id, chatInput.value));
   chatInput.addEventListener('input', () => {
     chatInput.style.height = 'auto';
     chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
@@ -2542,6 +2407,7 @@ function bindEvents() {
 
   document.getElementById('clear-all-chats')?.addEventListener('click', () => {
     if (!confirm('Delete every chat on this device? This can\'t be undone.')) return;
+    Object.keys(state.pending).filter(key => !key.startsWith('group:')).forEach(cancelReply);
     Object.values(state.chats).forEach(chat => photoStore.remove(chat));
     state.chats = {};
     saveState();
@@ -2568,7 +2434,8 @@ function bindEvents() {
   }
 
   document.getElementById('delete-chat-btn')?.addEventListener('click', () => {
-    if (!state.currentCharacter || state.isTyping) return;
+    if (!state.currentCharacter) return;
+    cancelReply(state.currentCharacter.id);
     photoStore.remove(state.chats[state.currentCharacter.id]);
     delete state.chats[state.currentCharacter.id];
     saveState();
@@ -2665,6 +2532,7 @@ function bindEvents() {
   });
 
   const gcInput = document.getElementById('gc-input');
+  gcInput?.addEventListener('input', () => place.draft(groupKey(state.currentGroupChat), gcInput.value));
   if (gcInput) {
     gcInput.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendGroupMessage(); }
@@ -2890,7 +2758,7 @@ async function cameraFinish(blob) {
 let takingPhoto = false;
 
 async function generateSceneImage() {
-  if (!state.currentCharacter || state.isTyping || takingPhoto) return;
+  if (!state.currentCharacter || isWaiting(state.currentCharacter.id) || takingPhoto) return;
   const char = state.currentCharacter;
   const charId = char.id;
   const btn = document.getElementById('chat-img-btn');
@@ -2986,6 +2854,7 @@ async function deleteCustomCharacter(charId) {
   }
   state.customCharacters = state.customCharacters.filter(c => c.id !== charId);
   saveCustomCharacters();
+  cancelReply(charId);
   photoStore.remove(state.chats[charId]);
   delete state.chats[charId];
   saveState();

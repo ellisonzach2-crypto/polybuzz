@@ -1,7 +1,7 @@
-const CACHE = 'polybuzz-v30';
+const CACHE = 'polybuzz-v31';
 const PORTRAITS = 'polybuzz-portraits-v2';
 const ASSETS = [
-  '/', '/index.html', '/styles.css', '/app.js', '/voice.js', '/voice-worker.js',
+  '/', '/index.html', '/styles.css', '/saves.js', '/app.js', '/replies.js', '/voice.js', '/voice-worker.js',
   '/manifest.json', '/icon-192.svg', '/icon-512.svg', '/icon-192.png'
 ];
 
@@ -18,6 +18,25 @@ self.addEventListener('activate', e => {
     )
   );
   self.clients.claim();
+});
+
+// "She texted you": sent by the server only when a reply was not picked up. Never contains the message itself.
+self.addEventListener('push', e => {
+  let data = {};
+  try { data = e.data.json(); } catch {}
+  e.waitUntil(self.registration.showNotification(data.name || 'PolyBuzz', {
+    body: data.group ? 'New messages in your group chat' : 'texted you back',
+    icon: '/icon-192.png', badge: '/icon-192.png', tag: data.key || 'reply', data: { key: data.key },
+  }));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const key = e.notification.data?.key || '';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    if (list[0]) { list[0].postMessage({ open: key }); return list[0].focus(); }
+    return self.clients.openWindow('/?chat=' + encodeURIComponent(key));
+  }));
 });
 
 function store(cacheName, request, resp) {

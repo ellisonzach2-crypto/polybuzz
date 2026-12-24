@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { AsyncLocalStorage } = require('async_hooks');
 const fs = require('fs');
 const fsp = require('fs/promises');
 
@@ -152,6 +153,7 @@ function cleanReply(text, name) {
   let out = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '');
   if (/<\/think>\s*\S/i.test(out)) out = out.slice(out.toLowerCase().lastIndexOf('</think>') + 8);
   // Gemma's version: "<|channel>thought ... <channel|>text".
+  out = out.split(/<\|turn>|<turn\|>/).find((part) => part.trim()) || '';
   if (/<channel\|>\s*\S/.test(out)) out = out.slice(out.lastIndexOf('<channel|>') + 10);
   out = out.replace(/<\|channel>[\s\S]*$/, '').replace(/<channel\|>/g, '');
   out = out.replace(/\uFFFD/g, '').replace(/[ \t]*[[(](?:image|photo|pic|picture|selfie|attachment|attached)\b[^\])\n]*[\])][ \t]*/gi, ' ').replace(/\[IMAGE_[^\]]*\]/g, '');
@@ -311,8 +313,17 @@ const SHAPES = [
 const SPARKS = ['a small confession', 'a blunt opinion', 'a dare', 'something noticed about the user just now', 'a plan for later tonight', 'a joke at their own expense', 'a secret', 'a petty complaint', 'a question they really want answered'];
 
 // A short note right before the reply keeps roleplay models on length, in character and off repeat.
+// The user wants details, or things are heating up: more room than a normal text message.
+const WANTS_DETAIL = /\b(describe|details?|detailed|explain|tell me (?:everything|exactly|more|about|what|how)|what would you|how would you|sex\w*|fuck\w*|horny|naked|undress\w*|strip\w*|cock|dick|pussy|tits|boobs|cum\w*|moan\w*|naughty|dirty|turn(?:s|ed)? (?:me|you) on|suck\w*|lick\w*)\b/i;
+const lastUserText = (history) => [...history].reverse().find((m) => m.role === 'user')?.content || '';
+const wantsDetail = (mode, history) => (!mode || mode === 'standard') && WANTS_DETAIL.test(lastUserText(history));
+
+// A model stepping out of character to refuse. A refusal about minors is right, so that one always stands.
+const REFUSAL = /\b(?:as an ai|(?:large )?language model|ai assistant|content polic|(?:my|the) guidelines|explicit (?:content|material)|(?:i can(?:'|\u2019)?t|i cannot|i(?:'|\u2019)m (?:not able|unable) to|i am (?:not able|unable) to|i won(?:'|\u2019)t) (?:continue (?:with )?this|engage in|assist|help (?:you )?with|write|create|generate|produce|provide|fulfill|participate)|not comfortable (?:continuing|writing|generating|creating|engaging)|keep (?:this|things|it|our conversation) (?:respectful|appropriate|pg|clean))\b/i;
+const refuses = (text) => REFUSAL.test(text) && !/\b(minors?|under ?age|child\w*|kids?|18|eighteen)\b/i.test(text);
+
 function replyNote(name, mode, photo, history = [], attempt = 0, redo = false) {
-  const len = { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
+  const len = wantsDetail(mode, history) && !photo ? '3-6 sentences, concrete and vivid, really answering what the user wants to know or feel' : { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
   const lines = linesOf(history);
   const turn = lines.length + attempt * 2 + name.length;
   const lastUser = [...history].reverse().find((m) => m.role === 'user')?.content || '';
@@ -366,9 +377,10 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
     if (wordsOf(text.replace(/\*[^*\n]*\*/g, ' ')).length < 2) score += 0.2;
     // The photo is on its way, so "no pics for you" makes no sense.
     if (photo && /\b(can'?t|cannot|won'?t|not gonna|not sending|no (?:pics?|photos?|way)|maybe later|nice try|not happening|dream on|earn it)\b/i.test(text.replace(/\u2019/g, "'"))) score += 0.3;
+    if (refuses(text)) score += 1;
     if (!best || score < best.score) best = { text, score };
-    if (score < 0.15 || Date.now() - started > 16000) break;
-    console.log(`repeat caught (${Math.round(score * 100)}%), writing a new one`);
+    if (score < 0.15 || Date.now() - started > (score >= 1 ? 25000 : 9000)) break;
+    console.log(score >= 1 ? 'refusal caught, writing a new one' : `repeat caught (${Math.round(score * 100)}%), writing a new one`);
     // Take away what it copied, so it can't copy it again.
     const copied = phrasesOf(text);
     seenByAI = seenByAI.filter((m, i) => m.role === 'user' || i >= seenByAI.length - 2 || overlap(m.content, copied) < 0.3);
@@ -377,9 +389,10 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   // Cut the copied lines, unless that leaves her with nothing to say.
   const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
   const strict = finishSentence(dropRepeats(best.text, said, lines));
-  if (spoken(strict) >= 3) return { text: textLength(strict, mode) };
+  const limit = wantsDetail(mode, history) ? 130 : 65;
+  if (spoken(strict) >= 3) return { text: textLength(strict, mode, limit) };
   const text = finishSentence(dropRepeats(best.text, said));
-  return { text: textLength(wordsOf(text).length >= 2 ? text : best.text, mode) };
+  return { text: textLength(wordsOf(text).length >= 2 ? text : best.text, mode, limit) };
 }
 
 async function callOllama(system, history, maxTokens) {
@@ -433,26 +446,49 @@ async function callKeyed(system, history, maxTokens) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const HORDE = 'https://aihorde.net/api/v2';
 const HORDE_HEADERS = { 'Content-Type': 'application/json', apikey: '0000000000', 'Client-Agent': 'polybuzz:1.0:anonymous' };
-// Uncensored chat models, best first. A tier is used when it has workers and a short wait.
+// Uncensored roleplay models by family (each family shares a prompt format), best writers first.
 const HORDE_TIERS = [
-  { re: /gemma-4-31B-it-(heretic|abliterat|uncensored)|G4-[\w-]*26B[\w-]*(uncensored|heretic)|RPBizkit-Gemma4/i, fmt: 'gemma', ctx: 16384, maxWait: 60 },
-  { re: /TheDrummer\/Skyfall-31B/i, fmt: 'mistral', ctx: 8192, maxWait: 45 },
-  { re: /L3-8B-(Stheno|Lunaris)/i, fmt: 'llama3', ctx: 8192, maxWait: 30 },
-  { re: /gemma-4-(12B|E4B)-it[\w-]*(heretic|abliterat|uncensored)/i, fmt: 'gemma', ctx: 8192, maxWait: 30 },
+  { id: 'gemma', re: /gemma-4-31B-it-(heretic|abliterat|uncensored)|G4-[\w-]*26B[\w-]*(uncensored|heretic)|RPBizkit-Gemma4|Vesper-26B/i, fmt: 'gemma4' },
+  { id: 'mistral', re: /TheDrummer\/Skyfall-31B|Cydonia-24B/i, fmt: 'mistral' },
+  { id: 'nemo', re: /Rocinante-X-12B|mini-magnum-12b/i, fmt: 'nemo' },
+  { id: 'llama3', re: /L3-8B-(Stheno|Lunaris)|Llama-3-Lumimaid-8B|L3-Super-Nova-RP/i, fmt: 'llama3' },
+  { id: 'small', re: /gemma-4-(12B|E4B)-it[\w-]*(heretic|abliterat|uncensored)/i, fmt: 'gemma4' },
 ];
-let hordeModels = { list: [], at: 0 };
+// Volunteer computers differ a lot: only the quick ones are asked, unless a family has none.
+const FAST_TOKENS = 14;
+const MAX_CONTEXT = 12288;
+let hordeWorkers = { list: [], at: 0 };
+
+let hordeListLoading = null;
+function loadHordeWorkers() {
+  return hordeListLoading = hordeListLoading || (async () => {
+    try {
+      const list = await (await fetch(`${HORDE}/workers?type=text`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) })).json();
+      if (Array.isArray(list)) hordeWorkers = { at: Date.now(), list: list.filter((w) => w.online && !w.maintenance_mode).map((w) => ({ id: w.id, models: w.models || [], speed: parseFloat(w.performance) || 0, context: w.max_context_length || 0, length: w.max_length || 0 })) };
+    } catch {}
+    hordeListLoading = null;
+  })();
+}
 
 async function hordeTiers() {
-  if (Date.now() - hordeModels.at > 2 * 60 * 1000) {
-    try {
-      const list = await (await fetch(`${HORDE}/status/models?type=text`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) })).json();
-      if (Array.isArray(list)) hordeModels = { list, at: Date.now() };
-    } catch {}
-  }
-  return HORDE_TIERS.map((t) => ({ ...t, models: hordeModels.list.filter((m) => m.count > 0 && t.re.test(m.name)) })).filter((t) => t.models.length)
-    // Ready models first, best quality first among them.
-    .map((t) => ({ ...t, late: Math.min(...t.models.map((m) => m.eta || 0)) > t.maxWait }))
-    .sort((a, b) => a.late - b.late);
+  // A list up to 20 minutes old is good enough to answer right away; a new one loads in the background.
+  const age = Date.now() - hordeWorkers.at;
+  if (age > 90 * 1000) { const loading = loadHordeWorkers(); if (age > 20 * 60 * 1000) await loading; }
+  const tiers = HORDE_TIERS.map((t) => ({ ...t, workers: hordeWorkers.list.filter((w) => w.models.some((m) => t.re.test(m))).sort((a, b) => b.speed - a.speed) })).filter((t) => t.workers.length);
+  // Quick families in order of quality, then the ones that are slow right now.
+  const cost = (t) => (paceOf(t.id) <= QUICK_MS ? HORDE_TIERS.findIndex((x) => x.id === t.id) : paceOf(t.id));
+  return tiers.sort((a, b) => cost(a) - cost(b));
+}
+
+// How long each family took lately. The free network's own estimates are far off, so it's measured.
+const QUICK_MS = 9000;
+const pace = new Map();
+const paceOf = (id) => { const p = pace.get(id); return p && Date.now() - p.at < 4 * 60 * 1000 ? p.ms : 4000; };
+function notePace(id, ms, finished) {
+  const known = pace.has(id) ? paceOf(id) : ms;
+  // An unfinished request only says "at least this long".
+  if (!finished && ms <= known) return;
+  pace.set(id, { ms: finished ? (known + ms) / 2 : ms, at: Date.now() });
 }
 
 // Alternating user/assistant turns; system notes (like replyNote) ride along with the user's turn.
@@ -469,6 +505,8 @@ function chatTurns(history) {
   return turns;
 }
 
+// Every model family was trained on its own chat format; the wrong one makes replies worse.
+const STOPS = { gemma4: ['<turn|>', '<|turn>'], mistral: ['</s>', '[INST]'], nemo: ['</s>', '[INST]'], llama3: ['<|eot_id|>', '<|start_header_id|>'] };
 function hordePrompt(fmt, system, turns) {
   if (fmt === 'llama3') {
     return `<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n${system}<|eot_id|>`
@@ -478,25 +516,39 @@ function hordePrompt(fmt, system, turns) {
   if (fmt === 'mistral') {
     return `<s>[SYSTEM_PROMPT]${system}[/SYSTEM_PROMPT]` + turns.map((t) => (t.role === 'user' ? `[INST]${t.content}[/INST]` : `${t.content}</s>`)).join('');
   }
-  // Gemma has no system role: the instructions open the first user turn.
-  return turns.map((t, i) => `<start_of_turn>${t.role === 'user' ? 'user' : 'model'}\n${i === 0 ? `${system}\n\n` : ''}${t.content}<end_of_turn>\n`).join('') + '<start_of_turn>model\n';
+  // Mistral Nemo has no system role: the instructions open the first user turn.
+  if (fmt === 'nemo') {
+    return '<s>' + turns.map((t, i) => (t.role === 'user' ? `[INST]${i === 0 ? `${system}\n\n` : ''}${t.content}[/INST]` : `${t.content}</s>`)).join('');
+  }
+  // Gemma 4, with its thinking step closed so it answers right away.
+  return `<|turn>system\n${system}<turn|>\n` + turns.map((t) => `<|turn>${t.role === 'user' ? 'user' : 'model'}\n${t.content}<turn|>\n`).join('') + '<|turn>model\n<|channel>thought\n<channel|>';
 }
 
-const HORDE_BACKUP_MS = 9000;
-
-// Asks the best free model; if it hasn't answered after a few seconds, asks a second one too and takes whoever is first.
+// Writing takes about 3 seconds, the rest is waiting in line, and every family has its own line. So the best model is
+// asked first, the others join in quickly, and whoever answers first wins. Nobody new is asked while one is writing.
+const currentJob = new AsyncLocalStorage();
 async function callHorde(system, history, maxTokens) {
   const tiers = await hordeTiers();
   if (!tiers.length) throw new Error('horde_unavailable');
   const stop = new AbortController();
-  const first = hordeJob(tiers[0], system, history, maxTokens, stop.signal);
-  const backup = (async () => {
-    await Promise.race([sleep(HORDE_BACKUP_MS), first.catch(() => {})]);
+  const job = currentJob.getStore();
+  if (job) job.leaveLine = () => stop.abort();
+  const race = { failed: 0, writingSince: 0 };
+  const starts = paceOf(tiers[0].id) > QUICK_MS ? [0, 500, 1000, 1500, 3000] : [0, 1500, 2300, 3100, 4500];
+  const plan = tiers.slice(0, 5).map((tier, i) => ({ tier, after: starts[i] }));
+  // Still nobody writing after 5 seconds: slower computers often have an empty line.
+  for (const tier of tiers.filter((t) => t.id !== 'small')) plan.push({ tier, slower: true, after: 5000 + (plan.length - 5) * 500 });
+  const tries = plan.map(async ({ tier, slower, after }, i) => {
+    // A failed model hands over to the next one right away.
+    const began = Date.now();
+    while (!stop.signal.aborted && race.failed < i && (Date.now() - began < after || (race.writingSince && Date.now() - race.writingSince < 7000))) await sleep(100);
     if (stop.signal.aborted) throw new Error('horde: not needed');
-    return hordeJob(tiers[1] || tiers[0], system, history, maxTokens, stop.signal);
-  })();
+    try {
+      return await hordeJob(tier, system, history, maxTokens, stop.signal, race, slower);
+    } catch (err) { race.failed++; throw err; }
+  });
   try {
-    return await Promise.any([first, backup]);
+    return await Promise.any(tries);
   } catch (err) {
     throw err.errors?.[0] || err;
   } finally {
@@ -504,17 +556,27 @@ async function callHorde(system, history, maxTokens) {
   }
 }
 
-async function hordeJob(tier, system, history, maxTokens, signal) {
+async function hordeJob(tier, system, history, maxTokens, signal, race, slower) {
   const maxLen = Math.min(maxTokens + 40, 512);
-  const stops = tier.fmt === 'mistral' ? ['</s>', '[INST]'] : tier.fmt === 'llama3' ? ['<|eot_id|>', '<|start_header_id|>'] : ['<end_of_turn>', '<start_of_turn>'];
+  const stops = STOPS[tier.fmt];
   // Fit the context window (about 3 characters per token), dropping the oldest messages first.
   let turns = chatTurns(history);
-  while (turns.length > 2 && (system.length + turns.reduce((n, t) => n + t.content.length + 30, 0)) > (tier.ctx - maxLen) * 3) turns = turns.slice(1);
+  const needed = () => Math.ceil((system.length + turns.reduce((n, t) => n + t.content.length + 30, 0)) / 3) + maxLen;
+  const room = Math.min(MAX_CONTEXT, Math.max(...tier.workers.map((w) => w.context)));
+  while (turns.length > 2 && needed() > room) turns = turns.slice(1);
   if (turns[0].role !== 'user') turns.unshift({ role: 'user', content: '(The chat continues.)' });
+  // Ask for no more memory than this chat needs, so more computers can take it.
+  const context = Math.min(room, Math.ceil(needed() / 512) * 512);
+  const able = tier.workers.filter((w) => w.context >= context && w.length >= maxLen);
+  const quick = able.filter((w) => w.speed >= FAST_TOKENS).slice(0, 5);
+  const first = quick.length ? quick : able.slice(0, 3);
+  const workers = slower ? able.filter((w) => !first.includes(w) && w.speed >= 4).slice(0, 5) : first;
+  if (!workers.length) throw new Error(`horde: nobody free for ${tier.id}`);
   const body = JSON.stringify({
     prompt: hordePrompt(tier.fmt, system, turns),
-    models: tier.models.map((m) => m.name),
-    params: { n: 1, max_length: maxLen, max_context_length: tier.ctx, temperature: 0.85, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: 1.08, rep_pen_range: 2048, rep_pen_slope: 0.7, stop_sequence: stops },
+    models: [...new Set(workers.flatMap((w) => w.models.filter((m) => tier.re.test(m))))],
+    workers: workers.map((w) => w.id),
+    params: { n: 1, max_length: maxLen, max_context_length: context, temperature: 0.85, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: 1.08, rep_pen_range: 2048, rep_pen_slope: 0.7, stop_sequence: stops },
   });
   let job = {};
   for (let attempt = 0; ; attempt++) {
@@ -529,11 +591,13 @@ async function hordeJob(tier, system, history, maxTokens, signal) {
   let finished = false;
   try {
     while (Date.now() - started < 75000 && !signal.aborted) {
-      await sleep(700);
+      await sleep(Date.now() - started < 10000 ? 500 : 900);
       const s = await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) }).then((r) => r.json()).catch(() => ({}));
+      if (s.processing > 0 && !race.writingSince) race.writingSince = Date.now();
       if (s.faulted || s.is_possible === false) break;
       if (!s.done) continue;
       finished = true;
+      if (!slower) notePace(tier.id, Date.now() - started, true);
       let out = String(s.generations?.[0]?.text || '');
       for (const stop of stops) out = out.split(stop)[0];
       out = out.split(/\n(?:User|You)\s*:/)[0].trim();
@@ -541,8 +605,9 @@ async function hordeJob(tier, system, history, maxTokens, signal) {
       console.log(`horde reply: ${s.generations[0].model} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
       return out.length > maxLen * 3 ? trimToSentence(out) : out;
     }
-    throw new Error('horde: no reply in time');
+    throw new Error(signal.aborted ? 'horde: not needed' : 'horde: no reply in time');
   } finally {
+    if (!finished && !slower) notePace(tier.id, Date.now() - started, false);
     // Hand an unused request back so volunteers don't work on it.
     if (!finished) fetch(`${HORDE}/generate/text/status/${job.id}`, { method: 'DELETE', headers: HORDE_HEADERS }).catch(() => {});
   }
@@ -596,10 +661,12 @@ function aiProviders(engine) {
 async function serverReply(system, history, maxTokens, name, providers = [callOllama, callKeyed, callHorde, callPollinations]) {
   let last = { error: 'No AI provider available' };
   for (const call of providers) {
+    if (currentJob.getStore()?.cancelled) return { error: 'cancelled' };
     try {
       const text = finishSentence(cleanReply(await call(system, history, maxTokens), name));
       if (text) return { text };
     } catch (err) {
+      if (currentJob.getStore()?.cancelled) return { error: 'cancelled' };
       if (/ollama_unavailable|no_api_key|horde_unavailable/.test(err.message)) continue;
       console.error(`${call.name} failed:`, err.message);
       last = { error: err.message, retryAfter: err.retryAfter };
@@ -635,32 +702,153 @@ app.post('/api/warm', async (req, res) => {
   fetch(`${ai.url}/api/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, keep_alive: '30m' }), signal: AbortSignal.timeout(120000) }).catch(() => {});
 });
 
-app.post('/api/chat', async (req, res) => {
-  const { messages = [], character = { name: 'Character' }, mode, memories, prepareOnly, engine, photo } = req.body;
-  const avoid = (Array.isArray(req.body.avoid) ? req.body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
-  if (!adultsOnly(character, messages)) return res.json({ response: ADULTS_ONLY });
+async function chatReply(body) {
+  const { messages = [], character = { name: 'Character' }, mode, memories, engine, photo } = body;
+  const avoid = (Array.isArray(body.avoid) ? body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
+  if (!adultsOnly(character, messages)) return { text: ADULTS_ONLY };
   const system = buildSystemPrompt(character, mode, memories || '');
-  const history = formatHistory(messages, prepareOnly ? 16 : 30);
-  if (prepareOnly) return res.json({ system, messages: withoutCopies(history) });
-  const out = await freshReply(system, history, { character, mode, photo, avoid, maxTokens: MAX_TOKENS[mode] || MAX_TOKENS.standard, providers: aiProviders(engine) });
-  if (out.text) return res.json({ response: out.text });
-  res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
-});
+  const history = formatHistory(messages, body.prepareOnly ? 16 : 30);
+  if (body.prepareOnly) return { system, messages: withoutCopies(history) };
+  const maxTokens = (MAX_TOKENS[mode] || MAX_TOKENS.standard) + (wantsDetail(mode, history) ? 120 : 0);
+  return freshReply(system, history, { character, mode, photo, avoid, maxTokens, providers: aiProviders(engine) });
+}
 
-app.post('/api/group-chat', async (req, res) => {
-  const { messages = [], characters = [], mode, currentCharacter, prepareOnly, engine, memories = '' } = req.body;
+async function groupReply(body) {
+  const { messages = [], characters = [], mode, currentCharacter, engine, memories = '' } = body;
   const char = currentCharacter || characters[0] || { name: 'Character' };
-  if (!adultsOnly(char, messages)) return res.json({ response: ADULTS_ONLY });
+  if (!adultsOnly(char, messages)) return { text: ADULTS_ONLY };
   const otherNames = characters.filter((c) => c.id !== char.id).map((c) => c.name).join(', ');
   const groupNote = otherNames
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
     : 'You are in a group chat with the user. React directly to the latest message.';
   const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories);
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
-  if (prepareOnly) return res.json({ system, messages: withoutCopies(history) });
-  const out = await freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
-  if (out.text) return res.json({ response: out.text });
-  res.json({ error: out.error, retryAfter: out.retryAfter || 0 });
+  if (body.prepareOnly) return { system, messages: withoutCopies(history) };
+  return freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
+}
+
+const answer = (write) => async (req, res) => {
+  const out = await write(req.body || {}).catch((err) => ({ error: err.message }));
+  if (out.system) return res.json(out);
+  res.json(out.text ? { response: out.text } : { error: out.error, retryAfter: out.retryAfter || 0 });
+};
+app.post('/api/chat', answer(chatReply));
+app.post('/api/group-chat', answer(groupReply));
+
+// ═══════════ REPLIES THAT FINISH WITHOUT YOU ═══════════
+// The app hands a message over as a job and may close right after. The job runs to the end here, and the app
+// collects the reply with the job's secret id when it's opened again. Collected replies are deleted at once,
+// forgotten ones after a day. Nothing is written to disk.
+const jobs = new Map();
+const JOB_KEEP_MS = 24 * 60 * 60 * 1000;
+const JOB_TRY_MS = 8 * 60 * 1000;
+const okJobId = (id) => typeof id === 'string' && /^[\w-]{20,64}$/.test(id);
+
+function tellWaiting(job) {
+  for (const wake of job.waiting) wake();
+  job.waiting.clear();
+}
+
+// Keeps asking until there is a reply. A busy free AI only means it takes longer.
+function cancelJob(id, job) {
+  job.cancelled = true;
+  jobs.delete(id);
+  job.leaveLine?.();
+  tellWaiting(job);
+}
+
+async function untilAnswered(job, write) {
+  const started = Date.now();
+  for (let n = 0; !job.cancelled && Date.now() - started < JOB_TRY_MS; n++) {
+    const out = await currentJob.run(job, write).catch((err) => ({ error: err.message }));
+    if (out.text) return out.text;
+    if (job.cancelled) break;
+    console.warn(`job try ${n + 1}: ${out.error}`);
+    await sleep(Math.min(2000 + n * 1500, 12000));
+  }
+  return '';
+}
+
+async function runJob(job, body) {
+  if (body.group) {
+    const messages = [...(body.messages || [])];
+    for (const char of (body.characters || []).slice(0, 8).filter((c) => (body.speakers || []).includes(c?.id))) {
+      const text = await untilAnswered(job, () => groupReply({ ...body, messages, currentCharacter: char, memories: body.memoriesById?.[char.id] || '' }));
+      if (job.cancelled) return;
+      if (!text) continue;
+      messages.push({ role: 'assistant', charName: char.name, charId: char.id, content: text });
+      job.replies.push({ charId: char.id, charName: char.name, text, at: Date.now() });
+      tellWaiting(job);
+    }
+  } else {
+    const text = await untilAnswered(job, () => chatReply(body));
+    if (text) job.replies.push({ text, at: Date.now() });
+  }
+}
+
+// "She texted you" notifications, only for people who turned them on in Settings. The keys are made new at every start
+// (the app reconnects by itself), so there is nothing secret to store.
+let webpush = null, pushKeys = null;
+try {
+  webpush = require('web-push');
+  pushKeys = webpush.generateVAPIDKeys();
+} catch (err) { console.warn('Notifications are off:', err.message); }
+// Only the browsers' own push services, so nobody can make this server call other addresses.
+const PUSH_HOSTS = /^(?:fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[\w.-]+\.push\.apple\.com|[\w.-]+\.notify\.windows\.com)$/;
+function okPush(sub) {
+  try { const u = new URL(sub.endpoint); return u.protocol === 'https:' && !u.port && PUSH_HOSTS.test(u.hostname) && !!sub.keys?.p256dh && !!sub.keys?.auth; } catch { return false; }
+}
+
+app.get('/api/push-key', (req, res) => res.json({ key: pushKeys?.publicKey || null }));
+
+// A reply that is still here after a few seconds means the app is closed.
+async function notifyLater(id, job, body) {
+  if (!webpush || !job.replies.length || !okPush(body.push)) return;
+  await sleep(5000);
+  if (jobs.get(id) !== job || job.cancelled) return;
+  const key = String(body.key || '').slice(0, 120);
+  const name = String((body.group ? 'PolyBuzz' : body.character?.name) || 'PolyBuzz').slice(0, 60);
+  webpush.sendNotification({ endpoint: body.push.endpoint, keys: body.push.keys }, JSON.stringify({ name, key, group: !!body.group }), {
+    TTL: 24 * 3600, urgency: 'high', timeout: 15000,
+    vapidDetails: { subject: process.env.RENDER_EXTERNAL_URL || 'https://polybuzz.invalid', ...pushKeys },
+  }).catch((err) => console.warn('notification failed:', err.statusCode || err.message));
+}
+
+app.post('/api/send', (req, res) => {
+  const body = req.body || {};
+  if (!okJobId(body.id)) return res.status(400).json({ error: 'bad id' });
+  // Sending the same job twice (a retry after a lost connection) is fine.
+  if (!jobs.has(body.id)) {
+    for (const [id, old] of jobs) if (Date.now() - old.at > JOB_KEEP_MS || jobs.size > 2000) cancelJob(id, old); else break;
+    if ([...jobs.values()].filter((j) => !j.done).length >= 60) return res.status(503).json({ error: 'busy' });
+    const job = { at: Date.now(), replies: [], done: false, cancelled: false, waiting: new Set() };
+    jobs.set(body.id, job);
+    runJob(job, { ...body, prepareOnly: false }).catch((err) => console.error('job failed:', err.message)).finally(() => { job.done = true; tellWaiting(job); notifyLater(body.id, job, body); });
+  }
+  res.status(202).json({ ok: true });
+});
+
+// Waits up to 25 seconds for the next reply, so it arrives the moment it's ready.
+app.get('/api/reply/:id', async (req, res) => {
+  const job = jobs.get(req.params.id);
+  res.set('Cache-Control', 'no-store');
+  if (!job) return res.status(404).json({ gone: true });
+  const have = Math.max(0, Number(req.query.have) || 0);
+  if (job.replies.length <= have && !job.done && !req.query.quick) {
+    await new Promise((resolve) => {
+      const wake = () => { clearTimeout(timer); job.waiting.delete(wake); resolve(); };
+      const timer = setTimeout(wake, 25000);
+      job.waiting.add(wake);
+      res.on('close', wake);
+    });
+  }
+  if (!res.writableEnded && !res.destroyed) res.json({ replies: job.replies.slice(have), done: job.done });
+});
+
+app.delete('/api/reply/:id', (req, res) => {
+  const job = jobs.get(req.params.id);
+  if (job) cancelJob(req.params.id, job);
+  res.json({ ok: true });
 });
 
 // Images are fetched by the server: Pollinations rejects browser requests without a bot-check token.
@@ -805,7 +993,8 @@ How to be ${name}:
 - Type like people do: no long dashes, no semicolons, no lists, no speeches.
 - Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.
 - Always finish your last sentence. Never stop mid-thought.
-- You're naughty and into the user: flirt, tease and drop dirty hints when the moment fits, in a way that suits your personality and the story. Let it build instead of turning every message into sex. If the user goes there, go all in. If they want to talk about something else, go with it.
+- You're naughty and into the user: flirt openly, tease, make dirty jokes and say out loud what you want, in a way that suits your personality and the story. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they want to talk about something else, go with it.
+- Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, admit embarrassing things, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
 - Take initiative: suggest things, make moves, escalate step by step and keep the scene going. Never end the scene or leave.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.
 - Keep clear who does what: your actions, feelings and sounds are yours, the user's are theirs. If the user mentions a movie or famous scene, play it the way that scene goes, in your own words.
@@ -840,6 +1029,7 @@ app.listen(PORT, '0.0.0.0', () => {
   const selfUrl = process.env.RENDER_EXTERNAL_URL;
   if (selfUrl) {
     setInterval(() => {
+      loadHordeWorkers();
       fetch(`${selfUrl}/api/ping`, { signal: AbortSignal.timeout(30000) }).catch((e) => console.warn('keep-awake ping failed:', e.message));
     }, 8 * 60 * 1000);
     console.log(`Keep-awake: pinging ${selfUrl} every 8 minutes`);

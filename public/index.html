@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolyBuzz | AI Character Chat</title>
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -360,7 +360,7 @@
           <div class="engine-help">
             <p><b>PC AI</b>: appears when you run the PolyBuzz PC app. A 12B uncensored roleplay model runs on your own graphics card: the most human-like option, unlimited and private.</p>
             <p><b>Cloud</b>: free, uncensored and fast (usually a few seconds), on any device with nothing to download. It runs a large open model on a community network of volunteer GPUs.</p>
-            <p><b>On-device</b>: runs the uncensored Hermes 3 model inside your browser. Free and unlimited with no filters, and your chats stay private. Needs Chrome/Edge on a PC, or a recent iPhone; the model downloads once.</p>
+            <p><b>On-device</b>: runs the uncensored Hermes 3 model inside your browser. Free and unlimited with no filters, and your chats stay private. She only answers while the app is open. Needs Chrome/Edge on a PC, or a recent iPhone; the model downloads once.</p>
           </div>
           <div id="device-options" class="device-options">
             <label for="device-model" class="settings-desc">On-device model</label>
@@ -394,8 +394,14 @@
           <label class="voice-auto"><input type="checkbox" id="voice-auto" /> Read new replies out loud by themselves</label>
         </div>
         <div class="settings-section">
+          <h3>Replies while you're away</h3>
+          <p class="settings-desc">Send a message and close the app or browser: she still answers, and it's there when you come back. The reply waits on the server for up to a day and is deleted as soon as you get it.</p>
+          <label class="voice-auto"><input type="checkbox" id="notify-toggle" /> Send me a notification when she answers</label>
+          <p class="settings-desc" style="margin-top:8px">It only shows her name, never the message. On iPhone it works after you add PolyBuzz to your Home Screen.</p>
+        </div>
+        <div class="settings-section">
           <h3>Your chats</h3>
-          <p class="settings-desc">Chats are stored only on this device. Save a backup to keep them safe, or to load them on your phone or PC. It holds your chats, photos and the characters you made, so only share it with yourself.</p>
+          <p class="settings-desc">Your chats and characters are saved on this device by themselves and are here again whenever you come back. On iPhone, add PolyBuzz to your Home Screen: Safari clears websites you haven't opened for a week. Save a backup to be extra safe, or to load them on your phone or PC. It holds your chats, photos and the characters you made, so only share it with yourself.</p>
           <div class="backup-actions">
             <button class="save-btn" id="save-backup">Save a backup</button>
             <button class="save-btn" id="load-backup">Load a backup</button>
@@ -450,8 +456,10 @@
   </div>
 </div>
 
-<script src="app.js?v=30"></script>
-<script src="voice.js?v=30"></script>
+<script src="saves.js?v=31"></script>
+<script src="app.js?v=31"></script>
+<script src="replies.js?v=31"></script>
+<script src="voice.js?v=31"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>
