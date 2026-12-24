@@ -244,11 +244,12 @@ const saidIn = (lines) => { const all = new Set(); for (const l of lines) for (c
 const linesOf = (history) => history.filter((m) => m.role === 'assistant').map((m) => m.content.replace(/^\[[^\]]+\]:\s*/, ''));
 
 // Cuts sentences and *actions* that were already used, also within the reply itself.
-function dropRepeats(text, said) {
+function dropRepeats(text, said, lines = []) {
   const seen = new Set(said);
+  const runs = new Set(lines.flatMap((l) => [...phrasesOf(l, 6)])); // six words in a row is a copied line, not a coincidence
   const pieces = text.match(/\*[^*\n]+\*\s*|\n+|[^*\n.!?\u2026]+(?:[.!?\u2026]+["')]*)?\s*|[^\n]/gu) || [];
   const kept = pieces.filter((p) => {
-    if (overlap(p, seen) >= 0.6) return false;
+    if (overlap(p, seen) >= 0.5 || [...phrasesOf(p, 6)].some((x) => runs.has(x))) return false;
     for (const x of phrasesOf(p)) seen.add(x);
     return true;
   });
@@ -333,6 +334,10 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
     seenByAI = seenByAI.filter((m, i) => m.role === 'user' || i >= seenByAI.length - 2 || overlap(m.content, copied) < 0.3);
   }
   if (!best) return out;
+  // Cut the copied lines, unless that leaves her with nothing to say.
+  const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
+  const strict = finishSentence(dropRepeats(best.text, said, lines));
+  if (spoken(strict) >= 3) return { text: strict };
   const text = finishSentence(dropRepeats(best.text, said));
   return { text: wordsOf(text).length >= 2 ? text : best.text };
 }
