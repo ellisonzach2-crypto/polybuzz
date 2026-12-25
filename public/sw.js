@@ -1,4 +1,4 @@
-const CACHE = 'polybuzz-v33';
+const CACHE = 'polybuzz-v34';
 const PORTRAITS = 'polybuzz-portraits-v2';
 const ASSETS = [
   '/', '/index.html', '/styles.css', '/saves.js', '/app.js', '/replies.js', '/voice.js', '/voice-worker.js', '/about.js', '/texts.js', '/call.js', '/ear-worker.js', '/mic-worklet.js', '/lock.js', '/move.js', '/old-characters.json',

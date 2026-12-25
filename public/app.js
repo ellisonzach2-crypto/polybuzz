@@ -1466,6 +1466,12 @@ function setDrawer(open) {
   document.getElementById('sidebar-backdrop')?.classList.toggle('show', open);
 }
 
+// The text box grows with what you type. On a page that isn't showing yet it measures 0, and a box of 0 pixels can't be tapped.
+function fitTextBox(box) {
+  box.style.height = 'auto';
+  if (box.scrollHeight) box.style.height = Math.min(box.scrollHeight, 120) + 'px';
+}
+
 function navigateTo(page) {
   characterVoice.stop();
   const current = document.querySelector('.page.active');
@@ -1477,6 +1483,7 @@ function navigateTo(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const next = document.getElementById('page-' + page);
     next.classList.add('active');
+    next.querySelectorAll('#chat-input, #gc-input').forEach(fitTextBox);
     requestAnimationFrame(() => {
       next.style.opacity = '1';
       next.style.transform = 'translateY(0)';
@@ -1574,7 +1581,8 @@ function openChat(characterId) {
   scrollToBottom();
   updateMemoryIndicator();
   place.putDraft(document.getElementById('chat-input'), characterId);
-  if (!char.readOnly) document.getElementById('chat-input').focus();
+  // Phones: a box that is focused by the app instead of your finger doesn't open the keyboard, not even when you tap it.
+  if (!char.readOnly && !matchMedia('(pointer: coarse)').matches) document.getElementById('chat-input').focus();
   checkServerAI().then(() => postJSON('/api/warm', { engine: aiEngine() })).catch(() => {});
   // A character without a written opener (most custom ones) starts the chat herself.
   if (!state.chats[characterId].length && !isWaiting(characterId)) generateCharacterReply(characterId);
@@ -1702,6 +1710,30 @@ function formatMessage(text) {
   return escapeHtml(text)
     .replace(/\*(.*?)\*/g, '<em style="color:var(--text-secondary);font-style:italic">$1</em>');
 }
+
+// Phones lay the keyboard over the page. The app shrinks to the part that is still visible, so the text box and the send
+// button always sit right above the keyboard, and everything goes back to normal when it closes.
+function fitToKeyboard() {
+  const view = window.visualViewport, root = document.documentElement;
+  if (view.scale > 1.05) return;
+  const box = document.activeElement;
+  const typing = /^(TEXTAREA|INPUT|SELECT)$/.test(box?.tagName || '');
+  const open = typing && Math.max(root.clientHeight, window.innerHeight) - view.height > 120;
+  const was = root.classList.contains('keyboard');
+  root.classList.toggle('keyboard', open);
+  if (open) root.style.setProperty('--app-height', `${Math.round(view.height)}px`); else root.style.removeProperty('--app-height');
+  if (window.scrollY || view.offsetTop > 1) window.scrollTo(0, 0);
+  if (open && !was) {
+    if (box.id === 'chat-input') scrollToBottom();
+    else if (box.id === 'gc-input') scrollGroupToBottom();
+    else box.scrollIntoView({ block: 'nearest' });
+  }
+}
+fitToKeyboard.start = () => {
+  if (!window.visualViewport || !matchMedia('(pointer: coarse)').matches) return;
+  for (const what of ['resize', 'scroll']) window.visualViewport.addEventListener(what, fitToKeyboard);
+  for (const what of ['focusin', 'focusout']) document.addEventListener(what, () => setTimeout(fitToKeyboard, 120));
+};
 
 function scrollToBottom() {
   const c = document.getElementById('chat-messages');
@@ -2349,15 +2381,17 @@ function bindEvents() {
 
   const chatInput = document.getElementById('chat-input');
   chatInput.addEventListener('input', () => place.draft(state.currentCharacter?.id, chatInput.value));
-  chatInput.addEventListener('input', () => {
-    chatInput.style.height = 'auto';
-    chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
-  });
+  for (const id of ['chat-input', 'gc-input']) document.getElementById(id).addEventListener('input', e => fitTextBox(e.target));
   chatInput.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   });
 
   document.getElementById('send-btn').addEventListener('click', sendMessage);
+  // The whole bar opens the keyboard, not just the line of text in it. Sending keeps the keyboard open.
+  document.querySelectorAll('.chat-input-wrapper').forEach(bar => bar.addEventListener('click', e => { if (!e.target.closest('button, textarea, input')) bar.querySelector('textarea, input').focus(); }));
+  document.querySelectorAll('#send-btn, #gc-send-btn').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+  document.getElementById('find-new').addEventListener('click', () => navigateTo('discover'));
+  fitToKeyboard.start();
 
   document.getElementById('search-input').addEventListener('input', e => {
     state.searchQuery = e.target.value;

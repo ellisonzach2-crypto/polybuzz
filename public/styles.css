@@ -936,3 +936,21 @@ html.locked #lock { position: fixed; inset: 0; z-index: 10000; display: flex; fl
 .move-form .save-btn { flex: none; padding-left: 16px; padding-right: 16px; white-space: nowrap; }
 .settings-section { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .move-form { flex-wrap: wrap; } .move-form input { flex: 1 1 100%; box-sizing: border-box; } .move-code { font-size: 24px; letter-spacing: 2px; } }
+
+/* ═══════════ TYPING ON A PHONE ═══════════ */
+/* --app-height is set while the keyboard is open. The top and bottom strips of the screen belong to the phone. */
+#app { height: var(--app-height, 100dvh); box-sizing: border-box; padding-top: env(safe-area-inset-top); }
+.chat-input-wrapper { cursor: text; }
+.read-only-note .save-btn { margin-top: 12px; }
+@media (max-width: 768px) {
+  /* Below 16px Safari zooms in on every tap and pushes the send button off the screen. */
+  input, textarea, select { font-size: 16px !important; }
+  #sidebar { padding-top: calc(16px + env(safe-area-inset-top)); }
+  .chat-input-area { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  html.keyboard .chat-input-area { padding-bottom: 8px; }
+  html.keyboard #mobile-tabbar { display: none; }
+  html.keyboard #main-content { padding-bottom: 0; }
+  .chat-input-wrapper { padding: 4px 4px 4px 6px; border-radius: 27px; }
+  #chat-input, #gc-input { min-width: 0; min-height: 44px; box-sizing: border-box; padding: 10px 4px; line-height: 24px; }
+  .chat-input-wrapper .send-btn, .chat-input-wrapper .chat-img-btn { width: 44px; height: 44px; }
+}
