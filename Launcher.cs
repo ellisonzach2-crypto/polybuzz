@@ -4,7 +4,10 @@ using System.IO;
 using System.Threading;
 
 class Program {
-    static void Main() {
+    const string App = "http://localhost:3000";
+
+    static void Main(string[] args) {
+        bool openBrowser = Array.IndexOf(args, "--no-browser") < 0;
         Console.Title = "PolyBuzz - AI Character Chat";
         Console.ForegroundColor = ConsoleColor.Magenta;
         Console.WriteLine("\n  ========================================");
@@ -12,6 +15,13 @@ class Program {
         Console.WriteLine("     Free Forever - No Filters - Fast");
         Console.WriteLine("  ========================================\n");
         Console.ResetColor();
+
+        if (PortOpen(3000)) {
+            Console.WriteLine("  PolyBuzz is already running. Opening it...");
+            if (openBrowser) OpenApp();
+            Thread.Sleep(2500);
+            return;
+        }
 
         string ollamaPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -38,15 +48,15 @@ class Program {
                 } else {
                     Console.WriteLine("  PolyBuzz AI already running.");
                 }
-            } catch { Console.WriteLine("  Could not start the PC AI - the app will use on-device AI."); }
+            } catch { Console.WriteLine("  Could not start the PC AI - the free cloud AI answers instead."); }
         } else {
-            Console.WriteLine("  Ollama not found - the app will use on-device AI.");
+            Console.WriteLine("  No PC AI found - the free cloud AI answers instead.");
         }
 
         string dir = AppDomain.CurrentDomain.BaseDirectory;
         if (!Directory.Exists(Path.Combine(dir, "node_modules"))) {
             Console.WriteLine("  Installing dependencies...");
-            RunCmd(dir, "npm", "install");
+            RunCmd(dir, "cmd.exe", "/c npm install");
             Console.WriteLine("  Done.");
         }
 
@@ -54,29 +64,50 @@ class Program {
         Console.WriteLine("\n  Starting PolyBuzz...\n");
         Console.ResetColor();
 
-        try { Process.Start(new ProcessStartInfo("http://localhost:3000") { UseShellExecute = true }); }
-        catch { }
-
-        Console.WriteLine("  ========================================");
-        Console.ForegroundColor = ConsoleColor.Cyan;
-        Console.WriteLine("   PC:  http://localhost:3000  (opened!)");
-        Console.ResetColor();
-        Console.WriteLine("  ========================================\n");
-        Console.WriteLine("   iPHONE: Connect to same WiFi, open");
-        Console.WriteLine("   Safari, go to the Network URL below,");
-        Console.WriteLine("   tap Share > Add to Home Screen.\n");
-        Console.WriteLine("   ANDROID: Same steps, use Chrome,");
-        Console.WriteLine("   tap Install or Add to Home Screen.\n");
-        Console.WriteLine("  Press any key to stop.\n");
-
         var server = new Process();
         server.StartInfo = new ProcessStartInfo("node", "server.js") {
             WorkingDirectory = dir,
             UseShellExecute = false
         };
-        server.Start();
+        try { server.Start(); }
+        catch { Stop("PolyBuzz needs Node.js. Install it from https://nodejs.org and start PolyBuzz again."); return; }
+
+        // The page opens once PolyBuzz answers, not before.
+        for (int i = 0; i < 120 && !server.HasExited && !PortOpen(3000); i++) Thread.Sleep(250);
+        if (server.HasExited || !PortOpen(3000)) {
+            try { server.Kill(); } catch { }
+            Stop("PolyBuzz could not start. The reason is in the lines above.");
+            return;
+        }
+        if (openBrowser) OpenApp();
+
+        Console.WriteLine("\n  ========================================");
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine("   PC:     " + App + (openBrowser ? "  (opened!)" : ""));
+        Console.WriteLine("   PHONE:  https://polybuzz-6m9p.onrender.com");
+        Console.ResetColor();
+        Console.WriteLine("  ========================================\n");
+        Console.WriteLine("   iPhone: open the PHONE link in Safari,");
+        Console.WriteLine("   tap Share > Add to Home Screen.\n");
+        Console.WriteLine("   Android: open it in Chrome,");
+        Console.WriteLine("   tap Install or Add to Home Screen.\n");
+        Console.WriteLine("   The phone app works even when this PC is off.\n");
+        Console.WriteLine("  Press any key here to stop PolyBuzz on this PC.\n");
+
         Console.ReadKey(true);
         try { server.Kill(); } catch { }
+    }
+
+    static void OpenApp() {
+        try { Process.Start(new ProcessStartInfo(App) { UseShellExecute = true }); } catch { }
+    }
+
+    static void Stop(string why) {
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine("\n  " + why + "\n");
+        Console.ResetColor();
+        Console.WriteLine("  Press any key to close.");
+        Console.ReadKey(true);
     }
 
     static bool PortOpen(int port) {
