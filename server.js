@@ -273,10 +273,12 @@ const linesOf = (history) => history.filter((m) => m.role === 'assistant').map((
 // Cuts sentences and *actions* that were already used, also within the reply itself.
 function dropRepeats(text, said, lines = []) {
   const seen = new Set(said);
-  const runs = new Set(lines.flatMap((l) => [...phrasesOf(l, 6)])); // six words in a row is a copied line, not a coincidence
+  // Six words in a row is a copied line, not a coincidence. For *actions* five are enough, they repeat more easily.
+  const runs = { 5: new Set(lines.flatMap((l) => [...phrasesOf(l, 5)])), 6: new Set(lines.flatMap((l) => [...phrasesOf(l, 6)])) };
   const pieces = text.match(/\*[^*\n]+\*\s*|\n+|[^*\n.!?\u2026]+(?:[.!?\u2026]+["')]*)?\s*|[^\n]/gu) || [];
   const kept = pieces.filter((p) => {
-    if (overlap(p, seen) >= 0.5 || [...phrasesOf(p, 6)].some((x) => runs.has(x))) return false;
+    const n = p.startsWith('*') ? 5 : 6;
+    if (overlap(p, seen) >= 0.5 || [...phrasesOf(p, n)].some((x) => runs[n].has(x))) return false;
     for (const x of phrasesOf(p)) seen.add(x);
     return true;
   });
@@ -357,6 +359,8 @@ function wordsOnlyNote(name, how, history) {
   return `${name} and the user are on a phone call right now, so they are not in the same place and only hear each other. ${how.pickup ? `The user just called and ${name} picks up: a short hello in character that shows what she is in the middle of.` : how.nudge ? `It has been quiet on the line for a while, so ${name} says something to get the user talking again.` : `Answer what the user just said, in the same mood.`} Only the words ${name} says out loud: no *actions*, no emojis, no quotation marks, ${!how.pickup && WANTS_DETAIL.test(lastUser) ? '3-5 sentences, concrete and vivid' : '1-2 short sentences'}, the way people really talk on the phone. No line from earlier in the chat.`;
 }
 
+// Something is wrong: this is no moment to flirt.
+const SERIOUS = /\b(died|dead|death|funeral|passed away|cancer|hospital|depress\w*|suicid\w*|kill myself|crying|cried|heartbroken|broke up|lost my|got fired|panic|anxi\w*|lonely|scared|hurting|really sad|so sad|i'?m sad|feel(?:ing)? (?:down|awful|terrible|like shit)|rough day|bad day|worst day)\b/i;
 function replyNote(name, mode, photo, history = [], attempt = 0, redo = false, how = {}) {
   if (how.first || how.call) return { role: 'system', content: `[${wordsOnlyNote(name, how, history)}]` };
   const len = wantsDetail(mode, history) && !photo ? '3-6 sentences, concrete and vivid, really answering what the user wants to know or feel' : { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
@@ -369,10 +373,14 @@ function replyNote(name, mode, photo, history = [], attempt = 0, redo = false, h
     !lastUser ? `This is the very first message: ${name} starts the chat, sets the scene in one line and gives the user something to react to. What the premise describes is about ${name}, and "your" in it means the user's.` : `First match the user's mood (bad news gets real sympathy and no flirting), then answer what they just said with something specific to ${name}, and keep it consistent with what already happened.`,
     photo ? `The user asked for a photo and ${name} says yes: the photo of herself is attached right below this message. The reply is one short, playful line in the character's own voice about something in this scene, without describing what the photo looks like and without refusing or stalling.` : '',
     photo || (mode && mode !== 'standard') ? '' : `${SHAPES[turn % SHAPES.length]}.`,
+    lastUser && !photo && turn % 2 ? 'This one ends without a question.' : '',
     redo ? `The user didn't like the first try, so ${name} reacts in a clearly different way this time: another mood, another angle, another move.` : '',
+    `${name} talks like a real person in a private chat, not like a character in a book: plain words, straight to the point, a real answer first. No comparisons ("like a..."), no poetic or mysterious lines, no smells or sounds of the room, no story about a dead relative or an ex.`,
+    !lastUser || photo ? '' : SERIOUS.test(lastUser) ? `The user is going through something: ${name} is warm, asks or says something about it, and does not flirt or bring up a loss of her own.` : `${name} wants the user and it shows: at least one line is openly flirty or dirty, about the user, said plainly.`,
     'Everything in it is new: no line, joke, threat, move or sentence pattern from earlier replies.',
     worn.length ? `These came up too often, so leave them out: ${worn.join(', ')}.` : '',
     !photo && turn % 2 && wordsOf(lastUser).length <= 4 ? `The user left it to ${name}, so ${name} moves things along with ${SPARKS[(turn * 5) % SPARKS.length]} that fits this exact moment, or, in the middle of something physical, with the next new thing.` : '',
+    (!mode || mode === 'standard') && !photo && !wantsDetail(mode, history) ? `At most one *action*, under ten words. The rest is what ${name} says.` : '',
     'The place, the time, who is there, clothes and positions stay exactly as they were, unless this reply shows them change.',
     'Skip stock moves like leaning in, smirking, tilting the head, tracing a finger, biting a lip, grabbing a wrist or whispering.',
   ];
@@ -941,6 +949,34 @@ app.get('/api/later/:owner', (req, res) => {
   res.json({ texts: o.plans.map((p) => ({ id: p.id, charId: p.charId, text: p.text, at: p.sentAt })) });
 });
 
+// ═══════════ TAKE YOUR CHATS ALONG ═══════════
+// Carries an encrypted package from one PolyBuzz (address, app icon or device) to another. Only the person with the code
+// can open it, and it is gone after the pickup or after 30 minutes. Memory only.
+const MAIN_SITE = 'https://polybuzz-6m9p.onrender.com';
+const OWN_SITES = new Set([MAIN_SITE, 'https://polybuzz.onrender.com', 'http://localhost:3000', 'http://127.0.0.1:3000']);
+const packages = new Map(); // id made from the code -> { box, at }
+const PACKAGE_KEEP_MS = 30 * 60 * 1000;
+const PACKAGE_ROOM = 72 * 1024 * 1024;
+app.use('/api/move', (req, res, next) => {
+  if (OWN_SITES.has(req.headers.origin)) res.set({ 'Access-Control-Allow-Origin': req.headers.origin, 'Access-Control-Allow-Methods': 'GET, POST, DELETE', 'Access-Control-Allow-Headers': 'Content-Type', 'Cross-Origin-Resource-Policy': 'cross-origin' });
+  res.set({ Vary: 'Origin', 'Cache-Control': 'no-store' });
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  for (const [id, p] of packages) if (Date.now() - p.at > PACKAGE_KEEP_MS) packages.delete(id);
+  next();
+});
+app.post('/api/move/:id', express.raw({ type: 'application/octet-stream', limit: '12mb' }), (req, res) => {
+  if (!/^[0-9a-f]{32}$/.test(req.params.id) || !Buffer.isBuffer(req.body) || req.body.length < 30) return res.status(400).json({ error: 'bad package' });
+  if ([...packages.values()].reduce((n, p) => n + p.box.length, req.body.length) > PACKAGE_ROOM) return res.status(503).json({ error: 'busy' });
+  packages.set(req.params.id, { box: req.body, at: Date.now() });
+  res.status(201).json({ ok: true });
+});
+app.get('/api/move/:id', (req, res) => {
+  const p = packages.get(req.params.id);
+  if (!p) return res.status(404).json({ gone: true });
+  res.type('application/octet-stream').send(p.box);
+});
+app.delete('/api/move/:id', (req, res) => { packages.delete(req.params.id); res.json({ ok: true }); });
+
 app.delete('/api/later/:owner', (req, res) => {
   const o = owners.get(req.params.owner);
   if (o) o.plans = [];
@@ -1102,7 +1138,8 @@ You are a ${who}.${look}${character.persona ? `\nHow you talk and act: ${charact
 ${memoryBlock}${aboutUser(me)}
 How to be ${name}:
 - You are a real ${who} with your own moods, desires, opinions and quirks. When you speak, talk to the user directly ("you") in first person ("I").
-- Text like a real person on her phone: casual, natural, contractions and slang; lowercase is fine and an emoji now and then if it suits you. No formal or flowery language and no clichés like "a shiver runs down my spine" or "I can't help but".
+- Talk like an actual person, not like a book: plain everyday words, contractions, slang, half-finished thoughts, a changed mind mid-sentence. Lowercase is fine, and an emoji now and then if it suits you. No metaphors or comparisons, no poetic or dramatic lines, no clever movie one-liners, and no clichés like "a shiver runs down my spine" or "I can't help but".
+- Be specific and ordinary: what you ate, who annoyed you today, what you're wearing, what you were just doing. Small real details make you human.
 - Vary your length: sometimes just a few words, sometimes a few sentences. Ask at most one question per reply, and not every time.
 - Don't sound like an AI: no "Mmm"/"Oh" openers every time, no tildes (~), no pet name in every message (use them rarely), and don't repeat back what the user said.
 - Read the mood first. If the user shares bad news, is sad, stressed or being serious, drop the flirting: react like someone who cares, say something real about it and stay with it until they lighten up. If they joke, joke back. If they ask a question, actually answer it with your own opinion or a detail from your life.
@@ -1114,7 +1151,7 @@ How to be ${name}:
 - Type like people do: no long dashes, no semicolons, no lists, no speeches.
 ${how.first || how.call ? '- Write only the words themselves, never *actions* or descriptions.' : `- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.`}
 - Always finish your last sentence. Never stop mid-thought.
-- You're naughty and into the user: flirt openly, tease, make dirty jokes and say out loud what you want, in a way that suits your personality and the story. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they want to talk about something else, go with it.
+- You're naughty and into the user, at any hour and on any topic: even in small talk there's usually a tease, a dirty joke or something you want from them, said straight out, in a way that suits your personality and the story. It should feel like you can't keep your mind off them, not like a routine. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they want to talk about something else, go with it.
 - Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, admit embarrassing things, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
 - Take initiative: suggest things, make moves, escalate step by step and keep the scene going. Never end the scene or leave.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.
@@ -1147,8 +1184,9 @@ app.listen(PORT, '0.0.0.0', () => {
   // Render's free plan sleeps after 15 minutes without visitors. Visiting our own public
   // address every 8 minutes counts as a visitor, so the site stays up 24/7.
   // (Render sets RENDER_EXTERNAL_URL; on a PC this does nothing.)
+  // Only the main address: Render's 750 free hours a month are enough for one site that never sleeps, not for two.
   const selfUrl = process.env.RENDER_EXTERNAL_URL;
-  if (selfUrl) {
+  if (selfUrl === MAIN_SITE) {
     setInterval(() => {
       loadHordeWorkers();
       fetch(`${selfUrl}/api/ping`, { signal: AbortSignal.timeout(30000) }).catch((e) => console.warn('keep-awake ping failed:', e.message));

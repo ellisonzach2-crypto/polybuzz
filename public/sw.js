@@ -1,7 +1,7 @@
-const CACHE = 'polybuzz-v32';
+const CACHE = 'polybuzz-v33';
 const PORTRAITS = 'polybuzz-portraits-v2';
 const ASSETS = [
-  '/', '/index.html', '/styles.css', '/saves.js', '/app.js', '/replies.js', '/voice.js', '/voice-worker.js', '/about.js', '/texts.js', '/call.js', '/ear-worker.js', '/mic-worklet.js', '/lock.js',
+  '/', '/index.html', '/styles.css', '/saves.js', '/app.js', '/replies.js', '/voice.js', '/voice-worker.js', '/about.js', '/texts.js', '/call.js', '/ear-worker.js', '/mic-worklet.js', '/lock.js', '/move.js', '/old-characters.json',
   '/manifest.json', '/icon-192.svg', '/icon-512.svg', '/icon-192.png'
 ];
 
@@ -62,9 +62,14 @@ self.addEventListener('fetch', e => {
   }
 
   // App shell: network-first so new deploys show up immediately; cache for offline.
-  e.respondWith(
-    fetch(req).then(resp => store(CACHE, req, resp)).catch(() =>
-      caches.match(req).then(hit => hit || caches.match('/index.html'))
-    )
-  );
+  const page = req.mode === 'navigate';
+  // While the free host wakes up it answers with its own waiting page. That one must never replace the app.
+  const fresh = fetch(req).then(resp => {
+    if (page && !resp.headers.has('cross-origin-embedder-policy')) throw new Error('host is waking up');
+    return store(CACHE, req, resp);
+  });
+  const saved = () => (page ? caches.match('/index.html') : caches.match(req).then(hit => hit || caches.match(req, { ignoreSearch: true })));
+  // The saved app opens after 4 seconds without an answer, so a slow start never shows an empty screen.
+  const late = page ? new Promise(resolve => setTimeout(resolve, 4000)).then(saved).then(hit => hit || fresh) : new Promise(() => {});
+  e.respondWith(Promise.race([fresh, late]).catch(() => saved().then(hit => hit || fetch(req))));
 });

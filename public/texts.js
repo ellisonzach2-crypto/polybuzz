@@ -10,7 +10,7 @@ const herTexts = {
 
   // The ones you have really talked with, latest first.
   people() {
-    const known = new Set(getAllCharacters().map(c => c.id));
+    const known = new Set(getAllCharacters().filter(c => !c.readOnly).map(c => c.id));
     return Object.entries(state.chats)
       .filter(([id, list]) => known.has(id) && list?.some(m => m.role === 'user') && !list.some(m => m.content?.startsWith(TOO_YOUNG)))
       .sort((a, b) => (b[1].at(-1).ts || 0) - (a[1].at(-1).ts || 0)).map(([id]) => id);

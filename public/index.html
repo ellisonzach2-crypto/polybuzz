@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolyBuzz | AI Character Chat</title>
 <script>try { if (localStorage.getItem('polybuzz-lock')) document.documentElement.classList.add('locked'); } catch {}</script>
-<link rel="stylesheet" href="styles.css?v=32">
+<link rel="stylesheet" href="styles.css?v=33">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -144,6 +144,7 @@
         </button>
       </div>
       <div class="chat-messages" id="chat-messages"></div>
+      <div class="read-only-note">This character isn't in the app anymore. You can still read your chat.</div>
       <div class="chat-input-area">
         <div class="chat-input-wrapper">
           <button class="chat-img-btn" id="chat-img-btn" title="Generate image of this scene">
@@ -241,6 +242,7 @@
     <div id="page-messages" class="page">
       <div class="messages-container">
         <h2>Messages</h2>
+        <button type="button" class="messages-move" id="messages-move">Missing old chats? Get them back</button>
         <div class="messages-list" id="messages-list">
           <div class="empty-state">No conversations yet. Start chatting with a character!</div>
         </div>
@@ -403,7 +405,7 @@
           <div class="engine-help">
             <p><b>PC AI</b>: appears when you run the PolyBuzz PC app. A 12B uncensored roleplay model runs on your own graphics card: the most human-like option, unlimited and private.</p>
             <p><b>Cloud</b>: free, uncensored and fast (usually a few seconds), on any device with nothing to download. It runs a large open model on a community network of volunteer GPUs.</p>
-            <p><b>On-device</b>: runs the uncensored Hermes 3 model inside your browser. Free and unlimited with no filters, and your chats stay private. She only answers while the app is open. Needs Chrome/Edge on a PC, or a recent iPhone; the model downloads once.</p>
+            <p id="help-device"><b>On-device</b>: runs the uncensored Hermes 3 model inside your browser. Free and unlimited with no filters, and your chats stay private. She only answers while the app is open. Needs Chrome or Edge on a PC with a good graphics card; the model downloads once.</p>
           </div>
           <div id="device-options" class="device-options">
             <label for="device-model" class="settings-desc">On-device model</label>
@@ -441,6 +443,16 @@
           <p class="settings-desc">Send a message and close the app or browser: she still answers, and it's there when you come back. The reply waits on the server for up to a day and is deleted as soon as you get it.</p>
           <label class="voice-auto"><input type="checkbox" id="notify-toggle" /> Send me a notification when she answers</label>
           <p class="settings-desc" style="margin-top:8px">It only shows her name, never the message, and with a lock not even that. On iPhone it works after you add PolyBuzz to your Home Screen.</p>
+        </div>
+        <div class="settings-section" id="move-section">
+          <h3>Get your old chats back</h3>
+          <p class="settings-desc">Phones keep separate chats for every web address and every Home Screen icon. This one is <b id="move-here"></b>. If your chats are in another one, open that one, tap <b>Send my chats</b> there, and type its code here. It also works between your phone and PC.</p>
+          <p class="settings-desc" id="move-old-site" hidden><b>This is your older address.</b> It falls asleep when nobody uses it and then takes up to a minute to open. Your main one is polybuzz-6m9p.onrender.com, so take your chats there.</p>
+          <form class="move-form" id="move-form"><input id="move-typed" placeholder="Code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code" /><button type="submit" class="save-btn" id="move-get">Get my chats</button></form>
+          <button type="button" class="save-btn" id="move-send">Send my chats</button>
+          <div class="move-code" id="move-code" hidden></div>
+          <p class="settings-desc" id="move-note" role="status"></p>
+          <p class="settings-desc">Nothing gets overwritten. Everything is encrypted before it leaves this device, nobody else can read it, and it's deleted after you get it or after 30 minutes. Only share the code with yourself.</p>
         </div>
         <div class="settings-section">
           <h3>Your chats</h3>
@@ -523,14 +535,15 @@
   <button type="button" class="lock-link" id="lock-forgot">Forgot your code?</button>
 </div>
 
-<script src="saves.js?v=32"></script>
-<script src="app.js?v=32"></script>
-<script src="replies.js?v=32"></script>
-<script src="voice.js?v=32"></script>
-<script src="about.js?v=32"></script>
-<script src="texts.js?v=32"></script>
-<script src="call.js?v=32"></script>
-<script src="lock.js?v=32"></script>
+<script src="saves.js?v=33"></script>
+<script src="app.js?v=33"></script>
+<script src="replies.js?v=33"></script>
+<script src="voice.js?v=33"></script>
+<script src="about.js?v=33"></script>
+<script src="texts.js?v=33"></script>
+<script src="call.js?v=33"></script>
+<script src="lock.js?v=33"></script>
+<script src="move.js?v=33"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>

@@ -92,10 +92,11 @@ function groupRequest(gcId) {
 
 const requestFor = (key, p) => (key.startsWith('group:') ? groupRequest(key.slice(6)) : chatRequest(key, p));
 
-async function sendJob(key, id, body, signal) {
+async function sendJob(key, id, body, signal, again) {
   const json = JSON.stringify({ ...body, id, key, engine: aiEngine() === 'local' ? 'local' : 'cloud', push: notifications.subscription || undefined, hideName: hideNames() || undefined });
   // keepalive lets the message out even if the app is closed this very second (browsers allow that up to 64 KB).
-  const res = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: new Blob([json]).size < 60000, signal });
+  // Some phone browsers can't always do that, so a second try is sent the normal way.
+  const res = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: !again && new Blob([json]).size < 60000, signal });
   if (!res.ok) throw new Error(`server error ${res.status}`);
 }
 
@@ -111,7 +112,7 @@ async function collectReply(key) {
   const me = { since: Date.now(), status: '', wake() { this.woken = true; this.ctl?.abort(); this.nap?.(); } };
   collecting.set(key, me);
   const ticker = setInterval(() => showTyping(), 5000);
-  let trouble = 0;
+  let trouble = 0, dropped = 0;
   try {
     while (state.pending[key]) {
       const p = state.pending[key];
@@ -121,7 +122,7 @@ async function collectReply(key) {
       const timer = setTimeout(() => me.ctl.abort(), 35000);
       try {
         if (!p.sent) {
-          const req = requestFor(key, p);
+          const req = getAllCharacters().find(c => c.id === key)?.readOnly ? null : requestFor(key, p);
           if (!req) { delete state.pending[key]; saveState(); break; }
           await checkServerAI();
           if (aiEngine() === 'device' && !p.cloud) {
@@ -133,11 +134,14 @@ async function collectReply(key) {
             else p.cloud = true;
             continue;
           }
-          await sendJob(key, p.id, req.body, me.ctl.signal);
+          await sendJob(key, p.id, req.body, me.ctl.signal, trouble > 0);
+          trouble = 0;
           if (mine()) { p.sent = true; saveState(); }
           continue;
         }
-        const res = await fetch(`/api/reply/${p.id}?have=${p.have || 0}${collecting.size > 3 ? '&quick=1' : ''}`, { signal: me.ctl.signal });
+        // A connection that drops while waiting gets short questions instead of one long one.
+        const quick = collecting.size > 3 || dropped > 1;
+        const res = await fetch(`/api/reply/${p.id}?have=${p.have || 0}${quick ? '&quick=1' : ''}`, { signal: me.ctl.signal });
         if (!mine()) continue;
         const again = () => Object.assign(p, { id: newJobId(), sent: false, have: 0 });
         if (res.status === 404) {
@@ -157,10 +161,11 @@ async function collectReply(key) {
           again();
           saveState();
           if (requestFor(key, p)) await nap(me, 4000);
-        } else if (!data.replies.length && collecting.size > 3) await nap(me, 2500);
+        } else if (!data.replies.length && quick) await nap(me, collecting.size > 3 ? 2500 : 1200);
       } catch (err) {
         if (me.woken) continue;
         trouble++;
+        if (state.pending[key]?.sent) dropped++;
         console.warn('Reply not here yet:', err.message);
         me.status = navigator.onLine === false ? "You're offline. Your reply comes in as soon as you're back." : trouble > 1 ? 'Reconnecting…' : '';
         showTyping();

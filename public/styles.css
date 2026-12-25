@@ -919,3 +919,20 @@ html.locked #lock { position: fixed; inset: 0; z-index: 10000; display: flex; fl
   .chat-header .chat-mode-select { width: 34px; min-width: 0; padding: 8px 0; color: transparent; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a0a0b8' stroke-width='2'%3E%3Cpath d='M3 5h14M3 10h14M3 15h8'/%3E%3C/svg%3E") center / 20px no-repeat; border-color: transparent; appearance: none; -webkit-appearance: none; }
   .chat-header .chat-mode-select option { color: var(--text-primary); background: var(--bg-card); }
 }
+
+/* ═══════════ OLD CHATS ═══════════ */
+.messages-move { margin: -8px 0 16px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 14px; cursor: pointer; }
+.messages-move:hover { color: var(--text-primary); }
+.read-only-note { display: none; }
+#page-chat.read-only .read-only-note { display: block; position: relative; z-index: 2; padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; color: var(--text-secondary); background: rgba(14, 14, 26, 0.9); border-top: 1px solid var(--border); }
+#page-chat.read-only .chat-input-area, #page-chat.read-only #chat-new-btn, #page-chat.read-only #chat-call-btn, #page-chat.read-only #chat-mode { display: none; }
+.move-form { display: flex; gap: 10px; margin: 0 0 12px; }
+.move-form input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; }
+.move-form input::placeholder { letter-spacing: 0; text-transform: none; }
+.move-code { margin: 14px 0 4px; padding: 16px; border-radius: var(--radius); background: var(--bg-input); text-align: center; font-size: 28px; font-weight: 800; letter-spacing: 3px; user-select: all; -webkit-user-select: all; }
+.move-code[hidden] { display: none; }
+#move-note { min-height: 1.4em; margin: 10px 0; color: var(--text-primary); }
+.save-btn:disabled { opacity: 0.55; cursor: default; }
+.move-form .save-btn { flex: none; padding-left: 16px; padding-right: 16px; white-space: nowrap; }
+.settings-section { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .move-form { flex-wrap: wrap; } .move-form input { flex: 1 1 100%; box-sizing: border-box; } .move-code { font-size: 24px; letter-spacing: 2px; } }

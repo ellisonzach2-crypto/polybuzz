@@ -88,7 +88,7 @@ function syncFromOtherTab() {
   if (!saved?.savedAt || saved.savedAt <= (state.savedAt || 0)) return;
   loadState();
   loadCustomCharacters();
-  updateMessagesPage();
+  findOldCharacters().then(updateMessagesPage);
   updateBadge();
   if (!document.querySelector('#chat-messages .editing')) {
     if (state.currentPage === 'chat' && state.currentCharacter) renderMessages(true);

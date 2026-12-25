@@ -1113,6 +1113,7 @@ let state = {
   searchQuery: '',
   chatMode: 'standard',
   favorites: [],
+  oldCharacters: [],
   pending: {}, // replies still being written, see replies.js
   unread: {},
   memories: {},
@@ -1125,16 +1126,32 @@ async function init() {
   await recoverSaves();
   loadState();
   loadCustomCharacters();
-  renderTagTabs();
-  renderCharacterGrid();
-  bindEvents();
-  initAISettings();
-  updateMessagesPage();
-  updateBadge();
-  syncAboutMe();
-  herTexts.sync();
-  place.reopen();
-  initReplies();
+  // Usually takes no time: only chats with characters that left the app need the list of old ones.
+  const old = findOldCharacters();
+  await Promise.race([old, sleep(2500)]);
+  // One damaged chat must never stop the whole app, so every part starts on its own.
+  for (const part of [renderTagTabs, renderCharacterGrid, bindEvents, recoverFromDeviceAI, initAISettings, updateMessagesPage, updateBadge, syncAboutMe, () => herTexts.sync(), () => place.reopen(), initReplies]) {
+    try { part(); } catch (err) { console.error('Could not start one part:', err); }
+  }
+  old.then(updateMessagesPage);
+}
+
+// Chats with characters that are no longer in the app: they keep their name here, so the chat can still be found and read.
+async function findOldCharacters() {
+  const known = new Set([...CHARACTERS, ...state.customCharacters].map(c => c.id));
+  const ids = Object.keys(state.chats).filter(id => state.chats[id].length && !known.has(id));
+  if (!ids.length) { state.oldCharacters = []; return; }
+  const all = await fetch('/old-characters.json', { signal: AbortSignal.timeout(15000) }).then(r => r.json()).catch(() => ({}));
+  state.oldCharacters = ids.map(id => {
+    const [name, description, gender] = all[id] || [/^custom-/.test(id) ? 'A character you made' : id.replace(/^(pb|rx|new)-/, '').replace(/-\w{1,6}$/, '').replace(/-/g, ' ')];
+    return { id, name, description: description || 'From one of your older chats.', gender: gender || '', tags: ['Old chats'], color: '#7c3aed', image: '', old: true, readOnly: description === undefined };
+  });
+}
+
+// Saves from older versions can hold broken entries: those are skipped instead of breaking the chat.
+function tidyMessages(list) {
+  return (Array.isArray(list) ? list : []).filter(m => m && typeof m === 'object' && (m.role === 'user' || m.role === 'assistant'))
+    .map(m => (typeof m.content === 'string' ? m : { ...m, content: '' })).filter(m => (m.content.trim() || m.image) && !/groq/i.test(m.content));
 }
 
 function loadState() {
@@ -1153,10 +1170,11 @@ function loadState() {
       state.me = parsed.me || {};
       state.pending = parsed.pending || {};
       state.unread = parsed.unread || {};
-      for (const key of Object.keys(state.chats)) {
-        state.chats[key] = state.chats[key].filter(m =>
-          !m.content.includes('Groq') && !m.content.includes('groq') && !m.content.includes('console.groq')
-        );
+      for (const key of Object.keys(state.chats)) state.chats[key] = tidyMessages(state.chats[key]);
+      for (const [key, gc] of Object.entries(state.groupChats)) {
+        if (!gc || !Array.isArray(gc.characters)) { delete state.groupChats[key]; continue; }
+        gc.messages = tidyMessages(gc.messages);
+        gc.title = String(gc.title || gc.characters.map(c => c.name).join(', '));
       }
     }
   } catch {}
@@ -1223,10 +1241,11 @@ function shrinkImage(dataUrl, max = 640) {
   });
 }
 
-function getAllCharacters() { return [...CHARACTERS, ...state.customCharacters]; }
+const currentCharacters = () => [...CHARACTERS, ...state.customCharacters];
+function getAllCharacters() { return [...currentCharacters(), ...state.oldCharacters]; }
 
 function getFilteredCharacters() {
-  let chars = getAllCharacters();
+  let chars = currentCharacters();
   if (state.activeCategoryGender === 'favorites') {
     chars = chars.filter(c => state.favorites.includes(c.id));
   } else if (state.activeCategoryGender !== 'all' && state.activeCategoryGender !== 'all-all') {
@@ -1265,7 +1284,7 @@ function renderTagTabs() {
   const el = document.getElementById('tag-tabs');
   if (!el) return;
   const counts = {};
-  getAllCharacters().forEach(c => (c.tags || []).forEach(t => {
+  currentCharacters().forEach(c => (c.tags || []).forEach(t => {
     if (!HIDDEN_TAGS.has(t.toLowerCase())) counts[t] = (counts[t] || 0) + 1;
   }));
   const PINNED = ['Naughty', 'Stepmom', 'Nurse', 'Stepsister', 'MILF'];
@@ -1525,6 +1544,7 @@ function openChat(characterId) {
   }
 
   avatarEl.onclick = () => openProfile(characterId);
+  document.getElementById('page-chat').classList.toggle('read-only', !!char.readOnly);
 
   const chatBg = document.getElementById('chat-bg');
   if (char.image) {
@@ -1554,7 +1574,7 @@ function openChat(characterId) {
   scrollToBottom();
   updateMemoryIndicator();
   place.putDraft(document.getElementById('chat-input'), characterId);
-  document.getElementById('chat-input').focus();
+  if (!char.readOnly) document.getElementById('chat-input').focus();
   checkServerAI().then(() => postJSON('/api/warm', { engine: aiEngine() })).catch(() => {});
   // A character without a written opener (most custom ones) starts the chat herself.
   if (!state.chats[characterId].length && !isWaiting(characterId)) generateCharacterReply(characterId);
@@ -1586,7 +1606,7 @@ function renderMessages(still = false) {
 
 // ═══════════ REDO, EDIT AND LISTEN ═══════════
 const isPhotoMessage = m => !!m.image || /^\*(\[Scene image generated\]|sends you a photo)/.test(m.content);
-const canRedo = (m, i, all) => i === all.length - 1 && m.role === 'assistant' && !m.opener && !isPhotoMessage(m)
+const canRedo = (m, i, all) => !state.currentCharacter?.readOnly && i === all.length - 1 && m.role === 'assistant' && !m.opener && !isPhotoMessage(m)
   && !(i === 0 && m.content === openingLine(state.currentCharacter || {}));
 
 // Puts the right buttons under every message: listen on hers, edit on yours, redo and older versions on the last one.
@@ -1596,7 +1616,7 @@ function refreshMessageTools() {
     const i = Number(bubble.dataset.i), m = messages[i], box = bubble.querySelector('.msg-tools');
     if (!m || !box) return;
     const tool = (act, icon, label, off) => `<button type="button" class="msg-tool" data-act="${act}" title="${label}" aria-label="${label}"${off ? ' disabled' : ''}>${icon}</button>`;
-    if (m.role === 'user') { box.innerHTML = tool('edit', '✎ Edit', 'Edit this message'); return; }
+    if (m.role === 'user') { box.innerHTML = state.currentCharacter?.readOnly ? '' : tool('edit', '✎ Edit', 'Edit this message'); return; }
     if (isPhotoMessage(m)) { box.innerHTML = ''; return; }
     const redo = canRedo(m, i, messages);
     const total = m.alts?.length || 1, at = m.alts ? m.alts.indexOf(m.content) : 0;
@@ -1701,6 +1721,7 @@ function playNotifSound() {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.3);
+    osc.onended = () => ctx.close(); // phones allow only a few of these at a time
   } catch {}
 }
 
@@ -1791,9 +1812,20 @@ function checkServerAI() {
 }
 function aiEngine() {
   const saved = state.settings.aiEngine;
-  if (saved === 'local' && !serverAI.local) return 'device';
-  return saved || (serverAI.local ? 'local' : 'cloud');
+  if (serverAI.local && (!saved || saved === 'local')) return 'local';
+  // The on-device AI is about 2 GB: on a phone loading it freezes or closes the app, so phones always use the cloud.
+  return saved === 'device' && !isMobileDevice() ? 'device' : 'cloud';
 }
+// The app closed while the big AI was loading: this device can't hold it, so from now on the cloud AI answers.
+function recoverFromDeviceAI() {
+  if (!localStorage.getItem('polybuzz-device-loading')) return;
+  localStorage.removeItem('polybuzz-device-loading');
+  if (state.settings.aiEngine !== 'device') return;
+  state.settings.aiEngine = 'cloud';
+  saveState();
+  showToast('The on-device AI was too big for this device, so the free cloud AI answers now.');
+}
+window.addEventListener('pagehide', () => { try { localStorage.removeItem('polybuzz-device-loading'); } catch {} });
 function deviceModelId() {
   const chosen = state.settings.deviceModel;
   if (chosen && DEVICE_MODELS[chosen]) return chosen;
@@ -1820,6 +1852,7 @@ async function loadDeviceAI(onStatus) {
       saveState();
     }
     if (deviceAI.engine) { try { await deviceAI.engine.unload(); } catch {} deviceAI.engine = null; }
+    localStorage.setItem('polybuzz-device-loading', '1');
     const engine = await deviceAI.webllm.CreateMLCEngine(modelId, {
       initProgressCallback: p => {
         const pct = Math.round((p.progress || 0) * 100);
@@ -1832,7 +1865,7 @@ async function loadDeviceAI(onStatus) {
     return engine;
   })();
   deviceAI.modelId = modelId;
-  try { return await deviceAI.loading; } finally { deviceAI.loading = null; }
+  try { return await deviceAI.loading; } finally { deviceAI.loading = null; localStorage.removeItem('polybuzz-device-loading'); }
 }
 
 function mergeRoles(messages) {
@@ -1961,6 +1994,7 @@ async function initAISettings() {
   await checkServerAI();
   const localBtn = document.getElementById('engine-local');
   if (localBtn) localBtn.hidden = !serverAI.local;
+  document.querySelectorAll('[data-engine="device"], #help-device').forEach(el => { el.hidden = isMobileDevice(); });
   syncEngineButtons();
   const gpu = await hasWebGPU();
   const engine = aiEngine();
@@ -1976,7 +2010,7 @@ async function initAISettings() {
 async function sendMessage() {
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
-  if (!text || !state.currentCharacter) return;
+  if (!text || !state.currentCharacter || state.currentCharacter.readOnly) return;
 
   const charId = state.currentCharacter.id;
   // Texting again while she's typing: she answers both messages at once.
@@ -2155,7 +2189,7 @@ function renderGroupCharacterPicker() {
   if (!grid) return;
   const q = (document.getElementById('group-search')?.value || '').trim().toLowerCase();
   const picked = new Set([...document.querySelectorAll('.group-char-pick.selected')].map(el => el.dataset.id));
-  const allChars = getAllCharacters().filter(c => !q || picked.has(c.id) || `${c.name} ${(c.tags || []).join(' ')} ${c.description || ''}`.toLowerCase().includes(q));
+  const allChars = currentCharacters().filter(c => !q || picked.has(c.id) || `${c.name} ${(c.tags || []).join(' ')} ${c.description || ''}`.toLowerCase().includes(q));
   grid.innerHTML = allChars.map(c => `
     <div class="group-char-pick${picked.has(c.id) ? ' selected' : ''}" data-id="${c.id}">
       <div class="group-char-avatar">
@@ -2637,7 +2671,21 @@ async function saveBackup() {
   showToast('Backup saved. Load it on your other device in Settings.');
 }
 
-// Adds a backup to what is already here. If a chat exists in both, the one with the newest message wins.
+// The same chat from two places. Returns nothing if there is nothing new in `theirs`.
+// One is a later state of the other: the newest wins. Two separate chats with the same character: both, in order of time.
+function joinChats(mine, theirs) {
+  const talked = list => list.some(m => m.role === 'user');
+  if (!talked(theirs) && mine.length) return null;
+  if (!talked(mine)) return theirs;
+  const sign = m => `${m.ts || 0}|${m.role}|${m.content}`;
+  const start = list => sign(list.find(m => m.role === 'user'));
+  if (start(mine) === start(theirs)) return (theirs[theirs.length - 1].ts || 0) > (mine[mine.length - 1].ts || 0) ? theirs : null;
+  const have = new Set(mine.map(sign)), extra = theirs.filter(m => !have.has(sign(m)));
+  if (!extra.some(m => m.role === 'user')) return null;
+  return [...mine, ...extra].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+}
+
+// Adds a backup to what is already here. Nothing that is already here gets lost.
 async function mergeBackup(data) {
   const plain = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
   const okMessage = m => m && typeof m.content === 'string' && (m.role === 'user' || m.role === 'assistant');
@@ -2648,7 +2696,8 @@ async function mergeBackup(data) {
   for (const [id, list] of Object.entries(plain(data.chats))) {
     if (!/^[\w-]+$/.test(id)) continue;
     const messages = Array.isArray(list) ? list.filter(okMessage) : [];
-    if (!messages.length || lastTs(messages) <= lastTs(state.chats[id])) continue;
+    const mine = state.chats[id] || [];
+    if (!messages.length || (messages.length <= 1 && mine.length)) continue;
     messages.forEach(m => { if (m.image && !okImage(m.image)) delete m.image; });
     for (const m of messages) {
       const photo = /^photo-/.test(m.image || '') && plain(data.photos)[m.image];
@@ -2657,9 +2706,13 @@ async function mergeBackup(data) {
         await photoStore.run('readwrite', store => store.put(blob, m.image));
       }
     }
-    state.chats[id] = messages;
-    if (typeof plain(data.memories)[id] === 'string') state.memories[id] = data.memories[id];
-    state.memoryMsgCount[id] = Number(plain(data.memoryMsgCount)[id]) || messages.length;
+    const all = joinChats(mine, messages);
+    if (!all) continue;
+    cancelReply(id);
+    state.chats[id] = all;
+    const theirs = plain(data.memories)[id];
+    if (typeof theirs === 'string' && theirs && theirs !== state.memories[id]) state.memories[id] = [theirs, state.memories[id]].filter(Boolean).join('\n').slice(0, 4000);
+    state.memoryMsgCount[id] = all === messages ? Number(plain(data.memoryMsgCount)[id]) || all.length : all.length;
     chats++;
   }
   const have = new Set(state.customCharacters.map(c => c.id));
@@ -2680,15 +2733,22 @@ async function mergeBackup(data) {
   return { chats, characters: made.length };
 }
 
+async function showLoadedChats() {
+  await findOldCharacters();
+  updateBadge();
+  updateMessagesPage();
+  renderCharacterGrid();
+  herTexts.sync();
+  if (state.currentCharacter && state.currentPage === 'chat') renderMessages(true);
+}
+
 async function loadBackup(file) {
   let data = null;
   try { data = JSON.parse(await file.text()); } catch {}
   if (data?.app !== 'polybuzz-backup') { showToast("That isn't a PolyBuzz backup file."); return; }
   try {
     const { chats, characters } = await mergeBackup(data);
-    updateBadge();
-    updateMessagesPage();
-    renderCharacterGrid();
+    await showLoadedChats();
     showToast(chats || characters ? `Loaded ${chats} chat${chats === 1 ? '' : 's'} and ${characters} character${characters === 1 ? '' : 's'} you made.` : 'Everything in that backup is already here.');
   } catch (err) {
     console.warn('Backup failed to load:', err);

@@ -93,7 +93,7 @@ const voiceCall = {
   },
 
   async start(char) {
-    if (this.active || !char) return;
+    if (this.active || !char || char.readOnly) return;
     const voice = characterVoice.settings();
     if (!state.settings.callsAgreed) {
       const size = (voice.engine === 'ai' && !voice.agreed ? 263 : 0) + 65;
