@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PolyBuzz | AI Character Chat</title>
-<link rel="stylesheet" href="styles.css?v=31">
+<script>try { if (localStorage.getItem('polybuzz-lock')) document.documentElement.classList.add('locked'); } catch {}</script>
+<link rel="stylesheet" href="styles.css?v=32">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -127,7 +128,10 @@
             </span>
           </div>
         </div>
-        <select class="chat-mode-select" id="chat-mode">
+        <button class="chat-menu-btn chat-call-btn" id="chat-call-btn" title="Call her" aria-label="Call her">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </button>
+        <select class="chat-mode-select" id="chat-mode" title="Reply length" aria-label="Reply length">
           <option value="standard">Standard</option>
           <option value="immersive">Immersive</option>
           <option value="story">Story Mode</option>
@@ -350,6 +354,45 @@
       <div class="settings-container">
         <h2>Settings</h2>
         <div class="settings-section">
+          <h3>About you</h3>
+          <p class="settings-desc">Fill in what you like, once. Every character knows it, so you never start from zero. It is saved on this device and sent only with your messages, so she can use it.</p>
+          <div class="me-form">
+            <label>Name, or what she should call you<input id="me-name" maxlength="40" autocomplete="off" /></label>
+            <label>Age<input id="me-age" type="number" inputmode="numeric" min="18" max="120" autocomplete="off" /></label>
+            <label>Gender<input id="me-gender" maxlength="30" autocomplete="off" placeholder="man, woman, or anything else" /></label>
+            <label>How you look<textarea id="me-looks" rows="2" maxlength="300" placeholder="Height, hair, build, style"></textarea></label>
+            <label>What you're into<textarea id="me-likes" rows="3" maxlength="400" placeholder="Hobbies, music, games, turn-ons"></textarea></label>
+            <label>Your life<textarea id="me-life" rows="3" maxlength="400" placeholder="Job, city, pets, friends, plans"></textarea></label>
+          </div>
+          <p class="settings-desc me-note" id="me-note" role="status"></p>
+        </div>
+        <div class="settings-section">
+          <h3>She texts you first</h3>
+          <p class="settings-desc">Characters you've chatted with text you on their own while you're away. For that, the last part of those chats and your "About you" wait on the server until she has written, a few days at most, and are deleted when you open the app.</p>
+          <label class="voice-auto"><input type="checkbox" id="texts-on" /> Let them text me first</label>
+          <div id="texts-options" hidden>
+            <div class="mode-selector" style="margin-top:14px">
+              <button class="mode-btn often-btn" data-often="some">Once a day</button>
+              <button class="mode-btn often-btn" data-often="lots">Three times a day</button>
+            </div>
+            <div class="texts-hours">Only between <input type="time" id="texts-from" aria-label="From" /> and <input type="time" id="texts-to" aria-label="To" /></div>
+            <p class="settings-desc" style="margin:14px 0 8px">Who may text you (tap to turn someone off):</p>
+            <div class="who-list" id="texts-who"></div>
+            <p class="settings-desc" style="margin-top:12px">If you don't open the app for 2 or 3 days, they stop until you're back.</p>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Lock</h3>
+          <p class="settings-desc">PolyBuzz asks for a 4-digit code when it opens, and notifications no longer show who wrote. It keeps people who pick up your phone out of your chats. The code can't be recovered, so remember it.</p>
+          <div class="backup-actions">
+            <button class="save-btn" id="lock-set">Set a code</button>
+            <button class="save-btn" id="lock-off" hidden>Turn off</button>
+          </div>
+          <label class="texts-hours" id="lock-after-row" hidden>Ask again after I leave for
+            <select id="lock-after"><option value="0">any time</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option></select>
+          </label>
+        </div>
+        <div class="settings-section">
           <h3>AI Engine</h3>
           <p class="settings-desc">Every reply is written live by an AI. No canned or predefined messages.</p>
           <div class="mode-selector" id="engine-selector">
@@ -397,7 +440,7 @@
           <h3>Replies while you're away</h3>
           <p class="settings-desc">Send a message and close the app or browser: she still answers, and it's there when you come back. The reply waits on the server for up to a day and is deleted as soon as you get it.</p>
           <label class="voice-auto"><input type="checkbox" id="notify-toggle" /> Send me a notification when she answers</label>
-          <p class="settings-desc" style="margin-top:8px">It only shows her name, never the message. On iPhone it works after you add PolyBuzz to your Home Screen.</p>
+          <p class="settings-desc" style="margin-top:8px">It only shows her name, never the message, and with a lock not even that. On iPhone it works after you add PolyBuzz to your Home Screen.</p>
         </div>
         <div class="settings-section">
           <h3>Your chats</h3>
@@ -456,10 +499,38 @@
   </div>
 </div>
 
-<script src="saves.js?v=31"></script>
-<script src="app.js?v=31"></script>
-<script src="replies.js?v=31"></script>
-<script src="voice.js?v=31"></script>
+<div id="call" data-phase="calling" role="dialog" aria-label="Voice call" hidden>
+  <div class="call-top"><div class="call-name" id="call-name"></div><div class="call-time" id="call-time"></div></div>
+  <button type="button" class="call-picture" id="call-picture" aria-label="Interrupt her"></button>
+  <div class="call-status" id="call-status" role="status"></div>
+  <div class="call-words"><p id="call-yours"></p><p id="call-hers"></p></div>
+  <form class="call-type" id="call-type" hidden><input id="call-input" placeholder="Type instead of talking" autocomplete="off" /><button type="submit">Say</button></form>
+  <div class="call-buttons">
+    <button type="button" id="call-mute" aria-label="Microphone on or off"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><path d="M12 19v4M8 23h8"/><path class="slash" d="M3 3l18 18"/></svg></button>
+    <button type="button" id="call-end" aria-label="Hang up"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(135deg)"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></button>
+    <button type="button" id="call-keys" aria-label="Type instead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></svg></button>
+  </div>
+</div>
+
+<div id="lock" role="dialog" aria-label="Locked">
+  <div class="lock-title">PolyBuzz</div>
+  <div class="lock-text" id="lock-text" role="status">Enter your code</div>
+  <div class="lock-dots" id="lock-dots"><i></i><i></i><i></i><i></i></div>
+  <div class="lock-pad" id="lock-pad">
+    <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><span></span><button type="button" data-key="0">0</button><button type="button" data-key="back" aria-label="Delete">⌫</button>
+  </div>
+  <button type="button" class="lock-link" id="lock-cancel" hidden>Cancel</button>
+  <button type="button" class="lock-link" id="lock-forgot">Forgot your code?</button>
+</div>
+
+<script src="saves.js?v=32"></script>
+<script src="app.js?v=32"></script>
+<script src="replies.js?v=32"></script>
+<script src="voice.js?v=32"></script>
+<script src="about.js?v=32"></script>
+<script src="texts.js?v=32"></script>
+<script src="call.js?v=32"></script>
+<script src="lock.js?v=32"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>

@@ -94,6 +94,10 @@ const characterVoice = {
     this.sources = [];
     window.speechSynthesis?.cancel();
     this.show('', '');
+    // Tells a call that she's done talking.
+    const quiet = this.onQuiet;
+    this.onQuiet = null;
+    quiet?.();
   },
 
   toggle(char, text) {
@@ -103,13 +107,13 @@ const characterVoice = {
     return this.say(char, text);
   },
 
-  auto(char, text) { if (this.settings().auto && !document.hidden) this.say(char, text, true); },
+  auto(char, text) { if (this.settings().auto && !document.hidden && !document.documentElement.classList.contains('locked')) this.say(char, text, true); },
 
   ask(piece, voice) {
     if (!this.worker) {
       this.worker = new Worker('/voice-worker.js', { type: 'module' });
       this.worker.onmessage = ({ data }) => {
-        if (data.type === 'progress') { if (!this.loaded && this.text) this.show(this.text, `Loading voice ${data.percent}%`); return; }
+        if (data.type === 'progress') { this.percent = data.percent; if (!this.loaded && this.text) this.show(this.text, `Loading voice ${data.percent}%`); return; }
         const job = this.jobs.get(data.id);
         this.jobs.delete(data.id);
         if (data.type === 'audio') { this.loaded = true; localStorage.removeItem('polybuzz-voice-loading'); job?.resolve(data); } else job?.reject(new Error(data.error));
@@ -224,6 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('pagehide', () => localStorage.removeItem('polybuzz-voice-loading'));
   document.getElementById('send-btn')?.addEventListener('click', () => characterVoice.unlock());
   document.getElementById('chat-input')?.addEventListener('keydown', () => characterVoice.unlock());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { localStorage.removeItem('polybuzz-voice-loading'); characterVoice.stop(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { localStorage.removeItem('polybuzz-voice-loading'); if (!voiceCall.active) characterVoice.stop(); } });
   syncVoiceSettings();
 });

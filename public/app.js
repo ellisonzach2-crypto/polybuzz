@@ -1131,6 +1131,8 @@ async function init() {
   initAISettings();
   updateMessagesPage();
   updateBadge();
+  syncAboutMe();
+  herTexts.sync();
   place.reopen();
   initReplies();
 }
@@ -1148,6 +1150,7 @@ function loadState() {
       state.memoryMsgCount = parsed.memoryMsgCount || {};
       state.groupChats = parsed.groupChats || {};
       state.savedAt = parsed.savedAt || 0;
+      state.me = parsed.me || {};
       state.pending = parsed.pending || {};
       state.unread = parsed.unread || {};
       for (const key of Object.keys(state.chats)) {
@@ -1172,6 +1175,7 @@ function saveState() {
   keepSave('polybuzz-state', JSON.stringify({
     savedAt: state.savedAt,
     chats: state.chats,
+    me: state.me,
     chatMode: state.chatMode,
     settings: state.settings,
     favorites: state.favorites,
@@ -1467,6 +1471,7 @@ function navigateTo(page) {
   document.body.dataset.page = page;
   setDrawer(false);
   state.currentPage = page;
+  if (page === 'settings') herTexts.sync();
   place.remember(page);
 }
 
@@ -1569,7 +1574,7 @@ function renderMessages(still = false) {
       <div class="bubble-content">
         <div class="sender">${m.role === 'user' ? 'You' : escapeHtml(charName)}</div>
         ${m.image ? `<img class="chat-scene-img" ${photoSrc(m.image)} alt="Photo" loading="lazy" />` : `<div class="bubble-text">${formatMessage(m.content.trim())}</div>`}
-        <div class="bubble-time">${formatTime(m.ts)}</div>
+        <div class="bubble-time">${m.call ? '📞 ' : ''}${formatTime(m.ts)}</div>
         <div class="msg-tools"></div>
       </div>
     </div>
@@ -1989,7 +1994,7 @@ async function sendMessage() {
 }
 
 function generateCharacterReply(charId, redoOf = null) {
-  askForReply(charId, redoOf ? { redoOf } : {});
+  askForReply(charId, redoOf ? { redoOf, first: redoOf.first, call: redoOf.call } : {});
 }
 
 async function triggerMemoryExtraction(charId) {
@@ -2612,7 +2617,7 @@ async function makeBackup() {
     if (blob) photos[m.image] = await toDataUrl(blob);
   }
   return {
-    app: 'polybuzz-backup', version: 1, savedAt: Date.now(),
+    app: 'polybuzz-backup', version: 1, savedAt: Date.now(), me: state.me,
     chats: state.chats, groupChats: state.groupChats, memories: state.memories, memoryMsgCount: state.memoryMsgCount,
     favorites: state.favorites, customCharacters: state.customCharacters, photos
   };
@@ -2668,6 +2673,8 @@ async function mergeBackup(data) {
     chats++;
   }
   state.favorites = [...new Set([...state.favorites, ...(Array.isArray(data.favorites) ? data.favorites.filter(f => typeof f === 'string') : [])])];
+  for (const f of ME_FIELDS) if (typeof plain(data.me)[f] === 'string' && !state.me?.[f]) state.me = { ...(state.me || {}), [f]: data.me[f].slice(0, 400) };
+  syncAboutMe();
   if (made.length) saveCustomCharacters();
   saveState();
   return { chats, characters: made.length };

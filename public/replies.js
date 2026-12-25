@@ -45,6 +45,7 @@ function chatRequest(charId, p) {
   const isOpener = (m, i) => m.opener || (i === 0 && m.role === 'assistant' && m.content === openerText);
   const isScene = (m, i) => isOpener(m, i) && (!!char.scenario || m.content !== (char.greeting || '').trim());
   const oldPhoto = m => /^\*(\[Scene image generated\]|sends you a photo)\*$/.test(m.content);
+  const alone = p.first || p.call;
   return {
     endpoint: '/api/chat',
     char,
@@ -53,7 +54,10 @@ function chatRequest(charId, p) {
       character: forServer(history.some(isScene) && !char.scenario ? { ...char, scenario: history.find(isScene).content } : char),
       mode: state.chatMode,
       memories: state.memories[charId] || '',
-      photo: asksForPhoto(history),
+      me: aboutMe(),
+      first: p.first ? { lastAt: history.at(-1)?.ts, tz: new Date().getTimezoneOffset() } : undefined,
+      call: p.call, pickup: p.pickup, nudge: p.nudge,
+      photo: !alone && asksForPhoto(history),
       avoid: p.redoOf ? (p.redoOf.alts || [p.redoOf.content]) : undefined,
     },
   };
@@ -79,6 +83,7 @@ function groupRequest(gcId) {
       speakers: speakers.map(c => c.id),
       currentCharacter: forServer(speakers[0]),
       mode: state.chatMode,
+      me: aboutMe(),
       memories: state.memories[speakers[0].id] || '',
       memoriesById: Object.fromEntries(speakers.map(c => [c.id, state.memories[c.id] || ''])),
     },
@@ -88,7 +93,7 @@ function groupRequest(gcId) {
 const requestFor = (key, p) => (key.startsWith('group:') ? groupRequest(key.slice(6)) : chatRequest(key, p));
 
 async function sendJob(key, id, body, signal) {
-  const json = JSON.stringify({ ...body, id, key, engine: aiEngine() === 'local' ? 'local' : 'cloud', push: notifications.subscription || undefined });
+  const json = JSON.stringify({ ...body, id, key, engine: aiEngine() === 'local' ? 'local' : 'cloud', push: notifications.subscription || undefined, hideName: hideNames() || undefined });
   // keepalive lets the message out even if the app is closed this very second (browsers allow that up to 64 KB).
   const res = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: new Blob([json]).size < 60000, signal });
   if (!res.ok) throw new Error(`server error ${res.status}`);
@@ -213,17 +218,23 @@ function deliver(key, p, reply) {
   const text = cleanAIText(reply.text, char?.name);
   if (!char || !text) return;
   const messages = state.chats[key] = state.chats[key] || [];
-  const wantsPhoto = asksForPhoto(messages);
+  const onCall = p.call && voiceCall.active && voiceCall.char.id === key;
+  const wantsPhoto = !p.first && !p.call && asksForPhoto(messages);
   const message = { role: 'assistant', content: text, ts: replyTime(messages, reply.at) };
+  if (p.first) message.first = true;
+  if (p.call) message.call = true;
   if (p.redoOf) message.alts = [...new Set([...(p.redoOf.alts || [p.redoOf.content]), text])].slice(-8);
   messages.push(message);
   delete state.pending[key];
   if (!onChat(key)) state.unread[key] = true;
   saveState();
   if (p.sent) dropJob(p.id);
-  playNotifSound();
+  if (!onCall) playNotifSound();
   updateBadge();
-  if (onChat(key)) {
+  if (onCall) {
+    voiceCall.answer(text);
+    if (onChat(key)) redrawChat(key);
+  } else if (onChat(key)) {
     showTyping();
     const typed = typewriterEffect(document.getElementById('chat-messages'), text, char.image, char.name, () => {
       if (!typed.isConnected || !onChat(key)) return;
@@ -236,7 +247,7 @@ function deliver(key, p, reply) {
     refreshMessageTools();
   } else {
     updateMessagesPage();
-    showToast(`${char.name} texted you back`);
+    showToast(`${char.name} texted you${p.first ? '' : ' back'}`);
   }
   updateMemoryIndicator();
   triggerMemoryExtraction(key);
@@ -350,6 +361,7 @@ function initReplies() {
     box.checked = !!state.settings.notify;
     box.addEventListener('change', () => notifications.turn(box.checked));
   }
+  herTexts.back();
   notifications.connect().catch(err => console.warn('Notifications:', err.message)).finally(resumeReplies);
   navigator.serviceWorker?.addEventListener('message', e => openWaiting(e.data?.open));
   // A tapped notification opens the app at that chat.

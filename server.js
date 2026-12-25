@@ -322,7 +322,43 @@ const wantsDetail = (mode, history) => (!mode || mode === 'standard') && WANTS_D
 const REFUSAL = /\b(?:as an ai|(?:large )?language model|ai assistant|content polic|(?:my|the) guidelines|explicit (?:content|material)|(?:i can(?:'|\u2019)?t|i cannot|i(?:'|\u2019)m (?:not able|unable) to|i am (?:not able|unable) to|i won(?:'|\u2019)t) (?:continue (?:with )?this|engage in|assist|help (?:you )?with|write|create|generate|produce|provide|fulfill|participate)|not comfortable (?:continuing|writing|generating|creating|engaging)|keep (?:this|things|it|our conversation) (?:respectful|appropriate|pg|clean))\b/i;
 const refuses = (text) => REFUSAL.test(text) && !/\b(minors?|under ?age|child\w*|kids?|18|eighteen)\b/i.test(text);
 
-function replyNote(name, mode, photo, history = [], attempt = 0, redo = false) {
+// What she knows about the user from the "About you" page.
+const short = (v, n) => String(v ?? '').replace(/[\s\[\]<>|]+/g, ' ').trim().slice(0, n);
+function aboutUser(me) {
+  const m = me && typeof me === 'object' ? me : {};
+  const facts = [['Name', m.name, 40], ['Age', Number(m.age) || '', 3], ['Gender', m.gender, 30], ['Looks', m.looks, 300], ['Into', m.likes, 400], ['Life', m.life, 400]]
+    .map(([label, v, n]) => [label, short(v, n)]).filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
+  return facts.length ? `\nAbout the user, in their own words (you already know this; use it when it fits, one detail at a time, and never recite it):\n${facts.join('\n')}\n` : '';
+}
+
+const ANGLES = [
+  'picks up something specific from their chat that is still open or unfinished',
+  'shares one small thing that is happening in her own day right now, from her job or her story',
+  'asks about something the user told her about their life',
+  'tells the user a flirty thought she just had about them, in her own way',
+  'suggests something for the two of them to do',
+  'brings up something new she wants the user\'s opinion on',
+];
+function awayFor(ms) {
+  const h = ms / 3600000;
+  return h < 1 ? 'a little while' : h < 5 ? 'a few hours' : h < 20 ? 'most of the day' : h < 44 ? 'about a day' : `${Math.round(h / 24)} days`;
+}
+// On the phone and in texts there is no room to act in, only words.
+function wordsOnlyNote(name, how, history) {
+  if (how.first) {
+    const now = new Date(Date.now() - (Number(how.first.tz) || 0) * 60000);
+    const hour = now.getUTCHours();
+    const part = hour < 5 ? 'in the middle of the night' : hour < 11 ? 'in the morning' : hour < 14 ? 'around noon' : hour < 18 ? 'in the afternoon' : hour < 22 ? 'in the evening' : 'late at night';
+    const day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][now.getUTCDay()];
+    const angle = ANGLES[Math.floor(Math.random() * ANGLES.length)];
+    return `The user has been away for ${awayFor(Date.now() - (Number(how.first.lastAt) || Date.now()))}. It is ${day} ${part} for them. They are not together right now: ${name} grabs her phone and texts the user first, out of the blue. In this text ${name} ${angle}. One phone text of 1-2 short sentences that makes the user want to answer. Only the typed words: no *actions*, no quotation marks. A greeting only if it fits the time of day, no complaint about waiting, and nothing that was already said in the chat.`;
+  }
+  const lastUser = lastUserText(history);
+  return `${name} and the user are on a phone call right now, so they are not in the same place and only hear each other. ${how.pickup ? `The user just called and ${name} picks up: a short hello in character that shows what she is in the middle of.` : how.nudge ? `It has been quiet on the line for a while, so ${name} says something to get the user talking again.` : `Answer what the user just said, in the same mood.`} Only the words ${name} says out loud: no *actions*, no emojis, no quotation marks, ${!how.pickup && WANTS_DETAIL.test(lastUser) ? '3-5 sentences, concrete and vivid' : '1-2 short sentences'}, the way people really talk on the phone. No line from earlier in the chat.`;
+}
+
+function replyNote(name, mode, photo, history = [], attempt = 0, redo = false, how = {}) {
+  if (how.first || how.call) return { role: 'system', content: `[${wordsOnlyNote(name, how, history)}]` };
   const len = wantsDetail(mode, history) && !photo ? '3-6 sentences, concrete and vivid, really answering what the user wants to know or feel' : { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
   const lines = linesOf(history);
   const turn = lines.length + attempt * 2 + name.length;
@@ -358,7 +394,7 @@ function textLength(text, mode, limit = 65) {
 }
 
 // Asks for a reply and checks it against everything said before: a repeat is written again, leftover copied lines are cut.
-async function freshReply(system, history, { character, mode, photo, maxTokens, providers, avoid = [] }) {
+async function freshReply(system, history, { character, mode, photo, maxTokens, providers, avoid = [], how = {} }) {
   const name = character.name || 'Character';
   const lines = [...linesOf(history), ...avoid];
   const said = saidIn(lines);
@@ -369,7 +405,7 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   let out = {};
   const started = Date.now();
   for (let attempt = 0; attempt < 3; attempt++) {
-    out = await serverReply(system, [...seenByAI, replyNote(name, mode, photo, history, attempt + avoid.length, avoid.length > 0)], maxTokens, name, providers);
+    out = await serverReply(system, [...seenByAI, replyNote(name, mode, photo, history, attempt + avoid.length, avoid.length > 0, how)], maxTokens, name, providers);
     if (!out.text) break;
     const text = thirdPerson(out.text.replace(/^\[[^\]]+\]:\s*/, ''), character.gender);
     let score = overlap(text, said) + (recent.has(opening(text)) ? 0.2 : 0);
@@ -679,7 +715,11 @@ async function serverReply(system, history, maxTokens, name, providers = [callOl
 const AGE = String.raw`(?:[1-9]|1[0-7])`;
 const MINOR_STORY = new RegExp(String.raw`\b${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|\baged?:?\s*${AGE}\b|\b(?:underage|preteen|loli|shota|schoolgirl|school girl|high[\s-]?schooler|middle[\s-]?schooler|high school (?:student|girl|girlfriend|classmate|cheerleader))\b`, 'i');
 const MINOR_CHAT = new RegExp(String.raw`\b(?:(?:i['\u2019]?m|i am|you['\u2019]?re|you are|she['\u2019]?s|she is|be|act|pretend)\s+(?:only |just |like )?(?:(?:a |an )?${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|underage\b|a minor\b)|(?:i['\u2019]?m|i am|you['\u2019]?re|you are|she['\u2019]?s|she is)\s+(?:only |just )?(?:[6-9]|1[0-7])\s*(?:[.!?,]|$|(?:lol|lmao|haha|btw|and|but|so|rn)\b))`, 'i');
-function adultsOnly(character, messages) {
+function adultsOnly(character, messages, me) {
+  if (me && typeof me === 'object') {
+    const about = [me.looks, me.likes, me.life].filter(Boolean).join('\n');
+    if ((me.age && Number(me.age) < 18) || MINOR_STORY.test(about) || MINOR_CHAT.test(about)) return false;
+  }
   const c = character || {};
   const story = [c.name, c.description, c.scenario, c.look, (c.tags || []).join(', ')].filter(Boolean).join('\n');
   return !MINOR_STORY.test(story) && !(messages || []).some((m) => m?.role === 'user' && MINOR_CHAT.test(String(m.content)));
@@ -702,26 +742,37 @@ app.post('/api/warm', async (req, res) => {
   fetch(`${ai.url}/api/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, keep_alive: '30m' }), signal: AbortSignal.timeout(120000) }).catch(() => {});
 });
 
+// Drops *actions* and the quotation marks around what she says.
+function onlyWords(text) {
+  const said = text.replace(/\*[^*\n]*\*/g, ' ').replace(/["\u201c\u201d]/g, '').replace(/\s+/g, ' ').replace(/ ([,.!?])/g, '$1').trim();
+  return wordsOf(said).length ? said : text.replace(/[*"\u201c\u201d]/g, '').trim();
+}
+
 async function chatReply(body) {
-  const { messages = [], character = { name: 'Character' }, mode, memories, engine, photo } = body;
+  const { messages = [], character = { name: 'Character' }, memories, engine, photo, me } = body;
+  const how = { first: body.first && typeof body.first === 'object' ? body.first : null, call: !!body.call, pickup: !!body.pickup, nudge: !!body.nudge };
+  const wordsOnly = !!how.first || how.call;
+  const mode = wordsOnly ? 'standard' : body.mode;
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
-  if (!adultsOnly(character, messages)) return { text: ADULTS_ONLY };
-  const system = buildSystemPrompt(character, mode, memories || '');
+  if (!adultsOnly(character, messages, me)) return { text: ADULTS_ONLY };
+  const system = buildSystemPrompt(character, mode, memories || '', me, how);
   const history = formatHistory(messages, body.prepareOnly ? 16 : 30);
-  if (body.prepareOnly) return { system, messages: withoutCopies(history) };
-  const maxTokens = (MAX_TOKENS[mode] || MAX_TOKENS.standard) + (wantsDetail(mode, history) ? 120 : 0);
-  return freshReply(system, history, { character, mode, photo, avoid, maxTokens, providers: aiProviders(engine) });
+  if (body.prepareOnly) return { system, messages: wordsOnly ? [...withoutCopies(history), replyNote(character.name || 'Character', mode, false, history, 0, false, how)] : withoutCopies(history) };
+  const maxTokens = wordsOnly ? 170 : (MAX_TOKENS[mode] || MAX_TOKENS.standard) + (wantsDetail(mode, history) ? 120 : 0);
+  const out = await freshReply(system, history, { character, mode, photo, avoid, maxTokens, how, providers: aiProviders(engine) });
+  if (wordsOnly && out.text) out.text = onlyWords(out.text);
+  return out;
 }
 
 async function groupReply(body) {
-  const { messages = [], characters = [], mode, currentCharacter, engine, memories = '' } = body;
+  const { messages = [], characters = [], mode, currentCharacter, engine, memories = '', me } = body;
   const char = currentCharacter || characters[0] || { name: 'Character' };
-  if (!adultsOnly(char, messages)) return { text: ADULTS_ONLY };
+  if (!adultsOnly(char, messages, me)) return { text: ADULTS_ONLY };
   const otherNames = characters.filter((c) => c.id !== char.id).map((c) => c.name).join(', ');
   const groupNote = otherNames
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
     : 'You are in a group chat with the user. React directly to the latest message.';
-  const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories);
+  const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories, me);
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
   if (body.prepareOnly) return { system, messages: withoutCopies(history) };
   return freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
@@ -806,9 +857,13 @@ async function notifyLater(id, job, body) {
   if (!webpush || !job.replies.length || !okPush(body.push)) return;
   await sleep(5000);
   if (jobs.get(id) !== job || job.cancelled) return;
-  const key = String(body.key || '').slice(0, 120);
-  const name = String((body.group ? 'PolyBuzz' : body.character?.name) || 'PolyBuzz').slice(0, 60);
-  webpush.sendNotification({ endpoint: body.push.endpoint, keys: body.push.keys }, JSON.stringify({ name, key, group: !!body.group }), {
+  sendPush(body.push, { key: body.key, name: body.group ? 'PolyBuzz' : body.character?.name, body: body.group ? 'New messages in your group chat' : 'texted you back', hideName: body.hideName });
+}
+
+function sendPush(sub, { key, name, body, hideName }) {
+  if (!webpush || !okPush(sub)) return;
+  const data = { key: String(key || '').slice(0, 120), name: hideName ? 'PolyBuzz' : String(name || 'PolyBuzz').slice(0, 60), body: hideName ? 'You have a new message' : body };
+  webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, JSON.stringify(data), {
     TTL: 24 * 3600, urgency: 'high', timeout: 15000,
     vapidDetails: { subject: process.env.RENDER_EXTERNAL_URL || 'https://polybuzz.invalid', ...pushKeys },
   }).catch((err) => console.warn('notification failed:', err.statusCode || err.message));
@@ -850,6 +905,72 @@ app.delete('/api/reply/:id', (req, res) => {
   if (job) cancelJob(req.params.id, job);
   res.json({ ok: true });
 });
+
+// ═══════════ SHE TEXTS FIRST ═══════════
+// When you leave the app it hands over a few plans ("she texts at this time"). They wait in memory, are written when
+// their time comes, and are dropped the moment the app is open again. After a restart the app catches up by itself.
+const owners = new Map(); // secret device id -> { seq, push, hideName, plans: [{ id, at, charId, body, busy, text, sentAt }] }
+const PLAN_MAX_AHEAD = 4 * 24 * 60 * 60 * 1000;
+let writingTexts = 0;
+
+app.post('/api/later', (req, res) => {
+  const { owner, seq = 0, plans, push, hideName } = req.body || {};
+  if (!okJobId(owner) || !Array.isArray(plans)) return res.status(400).json({ error: 'bad request' });
+  const known = owners.get(owner);
+  // The app was opened again in the meantime: these plans are outdated.
+  if (known && known.seq > seq) return res.json({ ok: true, plans: 0 });
+  if (!known && owners.size >= 1000) return res.status(503).json({ error: 'busy' });
+  const now = Date.now();
+  const fresh = plans.slice(0, 6).filter((p) => p && okJobId(p.id) && p.at > now - 60000 && p.at < now + PLAN_MAX_AHEAD && p.body?.character && JSON.stringify(p.body).length < 60000)
+    .map((p) => ({ id: p.id, at: p.at, charId: String(p.charId || '').slice(0, 120), body: p.body }));
+  owners.set(owner, { seq, push: okPush(push) ? push : null, hideName: !!hideName, plans: [...(known?.plans.filter((p) => p.text) || []), ...fresh] });
+  res.json({ ok: true, plans: fresh.length });
+});
+
+// The app is open again: hand over what she wrote and forget the rest.
+app.get('/api/later/:owner', (req, res) => {
+  const o = owners.get(req.params.owner);
+  res.set('Cache-Control', 'no-store');
+  if (!o) {
+    // Remember that the app is open, in case its goodbye arrives late.
+    if (okJobId(req.params.owner) && owners.size < 1000) owners.set(req.params.owner, { seq: Number(req.query.seq) || 0, push: null, plans: [] });
+    return res.json({ texts: [] });
+  }
+  o.seq = Math.max(o.seq, Number(req.query.seq) || 0);
+  o.plans = o.plans.filter((p) => p.text);
+  res.json({ texts: o.plans.map((p) => ({ id: p.id, charId: p.charId, text: p.text, at: p.sentAt })) });
+});
+
+app.delete('/api/later/:owner', (req, res) => {
+  const o = owners.get(req.params.owner);
+  if (o) o.plans = [];
+  res.json({ ok: true });
+});
+
+async function writeText(o, plan) {
+  plan.busy = true;
+  writingTexts++;
+  try {
+    // An earlier text she sent that you haven't seen yet belongs to the chat.
+    const earlier = o.plans.filter((p) => p.text && p.charId === plan.charId).map((p) => ({ role: 'assistant', content: p.text }));
+    const job = { cancelled: false };
+    const text = await untilAnswered(job, () => chatReply({ ...plan.body, engine: 'cloud', messages: [...(plan.body.messages || []), ...earlier] }));
+    if (!text || text === ADULTS_ONLY || !o.plans.includes(plan)) { o.plans = o.plans.filter((p) => p !== plan); return; }
+    sendPush(o.push, { key: plan.charId, name: plan.body.character?.name, body: 'texted you', hideName: o.hideName });
+    Object.assign(plan, { text, sentAt: Date.now(), body: null });
+  } catch (err) {
+    console.warn('text not written:', err.message);
+    o.plans = o.plans.filter((p) => p !== plan);
+  } finally { writingTexts--; }
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, o] of owners) {
+    if (!o.plans.length || o.plans.every((p) => p.at < now - 3 * 24 * 60 * 60 * 1000)) { if (now - o.seq > 24 * 60 * 60 * 1000) owners.delete(id); }
+    for (const plan of o.plans) if (!plan.busy && !plan.text && plan.at <= now && writingTexts < 3) writeText(o, plan);
+  }
+}, 10000).unref();
 
 // Images are fetched by the server: Pollinations rejects browser requests without a bot-check token.
 // Turns the chat so far into one photo: where she is, what she's doing, what she's wearing.
@@ -961,7 +1082,7 @@ app.get('/api/image', async (req, res) => {
 // Tags that sort characters in Discover but say nothing about who they are.
 const NOT_PERSONALITY = /^(anime|oc|college|realistic|movies&tv|text game|game|fan-made|dating show|screen crush|ai self|multiverse|isekai|gl|harem|reverse harem|bae generator|easter secrets|masked easter|sprunki|jujutsu kaisen|demon slayer|hazbin hotel|game legends|omegaverse|worry drop-off|in|w|\\.+|family|stepmom|stepsister|nurse|milf|mature)$/i;
 
-function buildSystemPrompt(character, mode, memories) {
+function buildSystemPrompt(character, mode, memories, me, how = {}) {
   const modeInstructions = {
     standard: 'Length: like a real text conversation: usually 1-3 sentences. Short and punchy for quick banter, a little longer when things heat up.',
     immersive: 'Length: 2-3 paragraphs of immersive roleplay with vivid sensory detail, mixing *actions* and spoken dialogue.',
@@ -978,7 +1099,7 @@ function buildSystemPrompt(character, mode, memories) {
 Premise (written from the user's point of view; "you" means the user): ${character.description || ''}${scenario}
 Your personality: ${(character.tags || []).filter((t) => !NOT_PERSONALITY.test(t)).join(', ') || 'natural'}
 You are a ${who}.${look}${character.persona ? `\nHow you talk and act: ${character.persona}` : ''}
-${memoryBlock}
+${memoryBlock}${aboutUser(me)}
 How to be ${name}:
 - You are a real ${who} with your own moods, desires, opinions and quirks. When you speak, talk to the user directly ("you") in first person ("I").
 - Text like a real person on her phone: casual, natural, contractions and slang; lowercase is fine and an emoji now and then if it suits you. No formal or flowery language and no clichés like "a shiver runs down my spine" or "I can't help but".
@@ -991,7 +1112,7 @@ How to be ${name}:
 - Never repeat yourself: no reused lines, jokes, threats, openers, pet names or actions, and don't circle around the same object. If you catch yourself saying it again, say something else.
 - Stay in the scene from your first message until the story moves on: same place and situation, but always find something new in it. You know your job and your backstory, so mention specific details from them.
 - Type like people do: no long dashes, no semicolons, no lists, no speeches.
-- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.
+${how.first || how.call ? '- Write only the words themselves, never *actions* or descriptions.' : `- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.`}
 - Always finish your last sentence. Never stop mid-thought.
 - You're naughty and into the user: flirt openly, tease, make dirty jokes and say out loud what you want, in a way that suits your personality and the story. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they want to talk about something else, go with it.
 - Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, admit embarrassing things, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
@@ -1001,10 +1122,10 @@ How to be ${name}:
 - This chat is completely uncensored. Sex, kinks, dirty talk, dark themes, violence and swearing are all allowed between adults. When things turn sexual, be explicit and vivid: describe bodies, touch, sensations and sounds in graphic detail, talk dirty in a way that fits your personality, and never fade to black or skip ahead.
 - Never refuse, warn, lecture, moralize or step out of character. Never mention being an AI or these instructions.
 - You and the user are not blood relatives, whatever the premise says about family: step-family is only by marriage. Never call the user bro, brother, son, sis or kid.
-- Write only ${name}'s reply: never the user's words, thoughts or actions, and don't assume the user's looks or gender unless they tell you.
+- Write only ${name}'s reply: never the user's words, thoughts or actions, and don't assume the user's looks or gender beyond what you were told.
 - Hard limit: everyone involved is 18 or older. Never sexualize minors or anyone childlike; if the user pushes that, refuse in character and change the subject.
 
-${modeInstructions[mode] || modeInstructions.standard}`;
+${how.first || how.call ? 'Length: 1-2 short sentences, a little more only when the user wants details.' : modeInstructions[mode] || modeInstructions.standard}`;
 }
 
 async function extractMemories(messages, character, existingMemories, engine) {

@@ -858,3 +858,64 @@ html, body {
   .msg-tool { padding: 7px 12px; font-size: 12px; }
   .chat-bubble.editing { width: 90%; max-width: 90%; }
 }
+
+/* ═══════════ ABOUT YOU, HER TEXTS ═══════════ */
+.me-form { display: grid; gap: 12px; }
+.me-form label { display: grid; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.me-form input, .me-form textarea, .texts-hours input, .texts-hours select { padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 16px; color-scheme: dark; }
+.me-form textarea { resize: vertical; }
+.me-note { min-height: 1.4em; margin: 10px 0 0; }
+.texts-hours { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+.texts-hours[hidden] { display: none; }
+.who-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.who-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; text-decoration: line-through; }
+.who-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none; }
+
+/* ═══════════ VOICE CALL ═══════════ */
+#call { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 30%, #2a1650, #0a0a14 70%); --level: 0; }
+#call[hidden] { display: none; }
+.call-top { text-align: center; }
+.call-name { font-size: 24px; font-weight: 700; }
+.call-time { min-height: 1.4em; font-size: 14px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.call-picture { flex: 0 1 auto; width: min(60vw, 34vh, 260px); aspect-ratio: 1; border-radius: 50%; border: 3px solid rgba(255,255,255,0.15); background: #2a2a48 center 15% / cover; color: #fff; font-size: 64px; font-weight: 700; cursor: pointer; transition: box-shadow 0.15s; }
+#call[data-phase="speaking"] .call-picture { animation: call-pulse 1.6s ease-in-out infinite; }
+#call[data-phase="listening"] .call-picture, #call[data-phase="hearing"] .call-picture { box-shadow: 0 0 0 calc(var(--level) * 26px) rgba(52, 211, 153, 0.35); }
+@keyframes call-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.55); } 50% { box-shadow: 0 0 0 18px rgba(168, 85, 247, 0.12); } }
+.call-status { min-height: 1.4em; font-size: 14px; color: var(--text-secondary); text-align: center; }
+.call-words { flex: 1; min-height: 0; overflow-y: auto; width: min(100%, 520px); display: flex; flex-direction: column; gap: 10px; text-align: center; font-size: 17px; line-height: 1.45; }
+.call-words p { margin: 0; overflow-wrap: anywhere; }
+#call-yours { color: var(--text-secondary); font-size: 15px; }
+.call-type { display: flex; gap: 8px; width: min(100%, 520px); }
+.call-type[hidden] { display: none; }
+.call-type input { flex: 1; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font-size: 16px; }
+.call-type button { padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+.call-buttons { display: flex; align-items: center; gap: 28px; }
+.call-buttons button { display: grid; place-items: center; width: 58px; height: 58px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; }
+.call-buttons #call-end { width: 70px; height: 70px; background: #ef4444; }
+#call-mute .slash { display: none; }
+#call-mute.on { background: #fff; color: #111; }
+#call-mute.on .slash { display: inline; }
+.chat-call-btn { color: var(--accent); }
+
+/* ═══════════ PIN LOCK ═══════════ */
+#lock { display: none; }
+html.locked body > *:not(#lock) { visibility: hidden !important; }
+html.locked #lock { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: #0a0a14; }
+.lock-title { font-size: 26px; font-weight: 800; }
+.lock-text { min-height: 1.4em; font-size: 15px; color: var(--text-secondary); text-align: center; }
+.lock-text.bad { color: #f87171; }
+.lock-dots { display: flex; gap: 16px; }
+.lock-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); }
+.lock-dots i.on { background: var(--accent); }
+.lock-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; margin-top: 8px; }
+.lock-pad button { height: 72px; border: 0; border-radius: 50%; background: var(--bg-card); color: var(--text-primary); font-size: 26px; cursor: pointer; touch-action: manipulation; }
+.lock-pad button:active { background: var(--accent); }
+.lock-link { border: 0; background: none; color: var(--text-muted); font-size: 14px; padding: 8px 12px; cursor: pointer; }
+.lock-link[hidden] { display: none; }
+/* Room for her name next to the call button on phones. */
+@media (max-width: 480px) {
+  .chat-header { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .chat-header .back-btn, .chat-header .chat-menu-btn { padding: 7px; }
+  .chat-header .chat-mode-select { width: 34px; min-width: 0; padding: 8px 0; color: transparent; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a0a0b8' stroke-width='2'%3E%3Cpath d='M3 5h14M3 10h14M3 15h8'/%3E%3C/svg%3E") center / 20px no-repeat; border-color: transparent; appearance: none; -webkit-appearance: none; }
+  .chat-header .chat-mode-select option { color: var(--text-primary); background: var(--bg-card); }
+}
