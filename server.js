@@ -1071,6 +1071,7 @@ app.post('/api/safe/:id', express.raw({ type: 'application/octet-stream', limit:
     // From the server before this one. A device may have been here first: if its copy was made without this one, both stay.
     if (!c) keepCopy(id, { box: req.body, rev: handed, known: [] });
     else if (c.rev !== handed && !c.known.includes(handed)) keepCopy(id, { ...c, extra: req.body, rev: crypto.randomUUID() });
+    Object.assign(handover, { got: handover.got + 1, how: req.query.how === 'signal' ? 'signal' : 'switch', at: Math.round(process.uptime()) });
     return res.json({ instance: INSTANCE });
   }
   if (c && c.rev !== base) return res.status(409).json({ error: 'newer copy' });
@@ -1098,20 +1099,42 @@ app.get('/api/safe-code/manifest.json', async (req, res) => {
   res.set('Cache-Control', 'no-store').type('application/manifest+json').send(JSON.stringify(manifest));
 });
 
-// Render stops the old server a moment after the new one has taken over: that is the time to hand over the copies.
-process.on('SIGTERM', async () => {
-  const url = process.env.RENDER_EXTERNAL_URL, stop = Date.now() + 25000, left = [...copies].reverse();
+// ---- an update of the site must not lose the copies
+// The new server announces itself at our public address, which still leads to the old one. From then on the old one looks
+// who answers there, and hands everything over as soon as it's the new one. The stop signal is only the second chance.
+const PUBLIC_URL = process.env.RENDER_EXTERNAL_URL;
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const handover = { got: 0, how: '', at: 0, watching: false };
+app.get('/api/handover', (req, res) => res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), got: handover.got, how: handover.how, after: handover.at }));
+app.post('/api/handover', (req, res) => {
+  res.json({ instance: INSTANCE });
+  if (PUBLIC_URL && req.query.from !== INSTANCE) watchForSwitch();
+});
+async function watchForSwitch() {
+  if (handover.watching) return;
+  handover.watching = true;
+  for (const stop = Date.now() + 5 * 60 * 1000; Date.now() < stop; await pause(1000)) {
+    const there = await fetch(`${PUBLIC_URL}/api/handover`, { signal: AbortSignal.timeout(5000) }).then((r) => r.json()).catch(() => ({}));
+    if (there.instance && there.instance !== INSTANCE) { await handOver('switch', Date.now() + 60000); break; }
+  }
+  handover.watching = false;
+}
+async function handOver(how, stop) {
+  const left = [...copies].reverse(); // the ones used last go first
   const hand = async () => {
     for (let next; (next = left.shift());) {
       const [id, c] = next;
-      while (Date.now() < stop) {
-        const taker = await fetch(`${url}/api/safe/${id}?handed=${c.rev}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: c.box, signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));
-        if (taker.instance && taker.instance !== INSTANCE) break;
-        await new Promise((r) => setTimeout(r, 1500));
+      while (Date.now() < stop && copies.get(id) === c) {
+        const taker = await fetch(`${PUBLIC_URL}/api/safe/${id}?handed=${c.rev}&how=${how}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: c.box, signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));
+        if (taker.instance && taker.instance !== INSTANCE) { if (copies.get(id) === c) dropCopy(id); break; }
+        await pause(1000);
       }
     }
   };
-  if (url && left.length) { console.log(`Handing over ${left.length} safe copies`); await Promise.all([hand(), hand(), hand(), hand()]); }
+  if (left.length) { console.log(`Handing over ${left.length} safe copies (${how})`); await Promise.all([hand(), hand(), hand(), hand()]); }
+}
+process.on('SIGTERM', async () => {
+  if (PUBLIC_URL) await handOver('signal', Date.now() + 25000);
   process.exit(0);
 });
 
@@ -1317,7 +1340,12 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+// Before this server takes over (and once more, in case the first call came too early), so the old one gets ready.
+const announce = () => PUBLIC_URL && fetch(`${PUBLIC_URL}/api/handover?from=${INSTANCE}`, { method: 'POST', signal: AbortSignal.timeout(8000) }).catch(() => {});
+announce();
+
 app.listen(PORT, '0.0.0.0', () => {
+  setTimeout(announce, 3000);
   console.log(`PolyBuzz server listening on http://0.0.0.0:${PORT}`);
   // Render's free plan sleeps after 15 minutes without visitors. Visiting our own public
   // address every 8 minutes counts as a visitor, so the site stays up 24/7.
