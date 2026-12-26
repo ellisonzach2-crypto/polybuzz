@@ -1838,7 +1838,10 @@ function isMobileDevice() {
 const serverAI = { local: false, localModel: null, keyed: false, checked: null };
 function checkServerAI() {
   if (!serverAI.checked) {
-    serverAI.checked = fetch('/api/ai-status').then(r => r.json()).then(st => Object.assign(serverAI, { local: !!st.local, localModel: st.localModel, keyed: !!st.keyed })).catch(() => {});
+    const asked = fetch('/api/ai-status').then(r => r.json()).then(st => Object.assign(serverAI, { local: !!st.local, localModel: st.localModel, keyed: !!st.keyed }));
+    // A phone that went to sleep during this question never gets the answer. Your message doesn't wait for it.
+    const late = new Promise((_, reject) => setTimeout(() => reject(new Error('no answer')), 5000));
+    serverAI.checked = Promise.race([asked, late]).catch(() => { serverAI.checked = null; });
   }
   return serverAI.checked;
 }
@@ -2066,7 +2069,7 @@ function generateCharacterReply(charId, redoOf = null) {
 async function triggerMemoryExtraction(charId) {
   const msgs = state.chats[charId] || [];
   const lastCount = state.memoryMsgCount[charId] || 0;
-  if (msgs.length - lastCount < 4) return;
+  if (msgs.length - lastCount < 8) return;
 
   state.memoryMsgCount[charId] = msgs.length;
   saveState();
@@ -2078,8 +2081,8 @@ async function triggerMemoryExtraction(charId) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         characterId: charId,
-        messages: msgs,
-        character: char,
+        messages: msgs.slice(-20).map(({ role, content }) => ({ role, content })),
+        character: char && forServer(char),
         existingMemories: state.memories[charId] || '',
         engine: aiEngine()
       })

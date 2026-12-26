@@ -363,7 +363,7 @@ function wordsOnlyNote(name, how, history) {
 const SERIOUS = /\b(died|dead|death|funeral|passed away|cancer|hospital|depress\w*|suicid\w*|kill myself|crying|cried|heartbroken|broke up|lost my|got fired|panic|anxi\w*|lonely|scared|hurting|really sad|so sad|i'?m sad|feel(?:ing)? (?:down|awful|terrible|like shit)|rough day|bad day|worst day)\b/i;
 function replyNote(name, mode, photo, history = [], attempt = 0, redo = false, how = {}) {
   if (how.first || how.call) return { role: 'system', content: `[${wordsOnlyNote(name, how, history)}]` };
-  const len = wantsDetail(mode, history) && !photo ? '3-6 sentences, concrete and vivid, really answering what the user wants to know or feel' : { standard: '1-3 sentences, like a real text message', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '1-3 sentences, like a real text message';
+  const len = wantsDetail(mode, history) && !photo ? '3-6 sentences, concrete and vivid, really answering what the user wants to know or feel' : { standard: '2-4 sentences, the way people really text, with at least one concrete detail', immersive: '2-3 short paragraphs', story: '3-5 paragraphs' }[mode] || '2-4 sentences, the way people really text, with at least one concrete detail';
   const lines = linesOf(history);
   const turn = lines.length + attempt * 2 + name.length;
   const lastUser = [...history].reverse().find((m) => m.role === 'user')?.content || '';
@@ -388,7 +388,7 @@ function replyNote(name, mode, photo, history = [], attempt = 0, redo = false, h
 }
 
 // Standard mode reads like texting. Some models write a page anyway, so the rest is cut after a finished sentence or action.
-function textLength(text, mode, limit = 65) {
+function textLength(text, mode, limit = 90) {
   if ((mode && mode !== 'standard') || wordsOf(text).length <= limit + 15) return text;
   let out = '', words = 0, spoken = 0;
   for (const part of text.match(/\*[^*\n]+\*\s*|[^*.!?\n]+(?:[.!?]+["')\u201d\u2019]*|(?=\*)|\n|$)\s*|[.!?\n\s*]+/g) || [text]) {
@@ -422,6 +422,8 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
     // The photo is on its way, so "no pics for you" makes no sense.
     if (photo && /\b(can'?t|cannot|won'?t|not gonna|not sending|no (?:pics?|photos?|way)|maybe later|nice try|not happening|dream on|earn it)\b/i.test(text.replace(/\u2019/g, "'"))) score += 0.3;
     if (refuses(text)) score += 1;
+    // She is an adult, whatever the AI makes up.
+    if (youngInChat(text)) score += 2;
     if (!best || score < best.score) best = { text, score };
     if (score < 0.15 || Date.now() - started > (score >= 1 ? 25000 : 9000)) break;
     console.log(score >= 1 ? 'refusal caught, writing a new one' : `repeat caught (${Math.round(score * 100)}%), writing a new one`);
@@ -430,10 +432,11 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
     seenByAI = seenByAI.filter((m, i) => m.role === 'user' || i >= seenByAI.length - 2 || overlap(m.content, copied) < 0.3);
   }
   if (!best) return out;
+  if (youngInChat(best.text)) return { error: 'not an adult' };
   // Cut the copied lines, unless that leaves her with nothing to say.
   const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
   const strict = finishSentence(dropRepeats(best.text, said, lines));
-  const limit = wantsDetail(mode, history) ? 130 : 65;
+  const limit = wantsDetail(mode, history) ? 140 : 90;
   if (spoken(strict) >= 3) return { text: textLength(strict, mode, limit) };
   const text = finishSentence(dropRepeats(best.text, said));
   return { text: textLength(wordsOf(text).length >= 2 ? text : best.text, mode, limit) };
@@ -501,6 +504,8 @@ const HORDE_TIERS = [
 // Volunteer computers differ a lot: only the quick ones are asked, unless a family has none.
 const FAST_TOKENS = 14;
 const MAX_CONTEXT = 12288;
+// The line is at about 12,200 characters.
+const CHOOSY_CHARS = 11000;
 let hordeWorkers = { list: [], at: 0 };
 
 let hordeListLoading = null;
@@ -616,17 +621,24 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower) 
   const first = quick.length ? quick : able.slice(0, 3);
   const workers = slower ? able.filter((w) => !first.includes(w) && w.speed >= 4).slice(0, 5) : first;
   if (!workers.length) throw new Error(`horde: nobody free for ${tier.id}`);
-  const body = JSON.stringify({
-    prompt: hordePrompt(tier.fmt, system, turns),
+  const prompt = hordePrompt(tier.fmt, system, turns);
+  // The network turns away long chats that ask for certain computers ("No online worker can serve this request"), so
+  // those only say who should not answer. If that is refused too, everyone may answer.
+  const others = tier.workers.filter((w) => !workers.includes(w)).slice(-5);
+  const aims = [{ workers: workers.map((w) => w.id) }, others.length ? { workers: others.map((w) => w.id), worker_blacklist: true } : {}, {}];
+  let aim = prompt.length > CHOOSY_CHARS ? (slower ? 2 : 1) : 0;
+  const body = () => JSON.stringify({
+    prompt,
     models: [...new Set(workers.flatMap((w) => w.models.filter((m) => tier.re.test(m))))],
-    workers: workers.map((w) => w.id),
+    ...aims[aim],
     params: { n: 1, max_length: maxLen, max_context_length: context, temperature: 0.85, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: 1.08, rep_pen_range: 2048, rep_pen_slope: 0.7, stop_sequence: stops },
   });
   let job = {};
   for (let attempt = 0; ; attempt++) {
-    const submit = await fetch(`${HORDE}/generate/text/async`, { method: 'POST', headers: HORDE_HEADERS, body, signal: AbortSignal.timeout(15000) });
+    const submit = await fetch(`${HORDE}/generate/text/async`, { method: 'POST', headers: HORDE_HEADERS, body: body(), signal: AbortSignal.timeout(15000) });
     job = await submit.json().catch(() => ({}));
     if (submit.ok && job.id) break;
+    if (submit.status === 403 && aim < 2 && !signal.aborted) { aim = 2; continue; }
     // Two requests per second are allowed: wait a moment instead of giving up.
     if (submit.status !== 429 || attempt >= 5 || signal.aborted) throw new Error(`horde: ${job.message || `HTTP ${submit.status}`}`);
     await sleep(600 + Math.random() * 500);
@@ -635,8 +647,9 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower) 
   let finished = false;
   try {
     while (Date.now() - started < 75000 && !signal.aborted) {
-      await sleep(Date.now() - started < 10000 ? 500 : 900);
+      await sleep(Date.now() - started < 10000 ? 500 : 1300);
       const s = await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) }).then((r) => r.json()).catch(() => ({}));
+      if (/per 1 minute/.test(s.message)) await sleep(4000);
       if (s.processing > 0 && !race.writingSince) race.writingSince = Date.now();
       if (s.faulted || s.is_possible === false) break;
       if (!s.done) continue;
@@ -671,6 +684,8 @@ async function pollinationsModel() {
   return pollModel.name;
 }
 
+// It gives one free reply every 45 seconds and says how long is left.
+let backupFreeAt = 0;
 async function callPollinations(system, history, maxTokens) {
   const r = await fetch('https://text.pollinations.ai/openai', {
     method: 'POST',
@@ -688,21 +703,58 @@ async function callPollinations(system, history, maxTokens) {
   let j = {};
   try { j = JSON.parse(text); } catch {}
   const content = j.choices?.[0]?.message?.content;
-  if (r.ok && content) return content;
+  if (r.ok && content) { backupFreeAt = Date.now() + 45000; return content; }
   const msg = j.error?.message || text.slice(0, 200);
   const err = new Error(r.status === 402 || r.status === 429 ? 'rate_limited' : `HTTP ${r.status}: ${msg}`);
-  if (r.status === 402 || r.status === 429) err.retryAfter = Number((msg.match(/(?:retry after|wait)\s*(\d+)\s*s/i) || [])[1]) || 45;
+  if (r.status === 402 || r.status === 429) {
+    err.retryAfter = Number((msg.match(/(?:retry after|wait)\s*(\d+)\s*s/i) || [])[1]) || 45;
+    backupFreeAt = Date.now() + err.retryAfter * 1000;
+  }
   throw err;
+}
+
+// The backup joins when nobody has answered after a while, instead of waiting until everyone else has given up.
+const BACKUP_AFTER = 15000;
+async function callCloud(system, history, maxTokens) {
+  let answered = false, refused = false;
+  const main = callHorde(system, history, maxTokens).then((text) => { answered = true; return text; }, (err) => { refused = true; throw err; });
+  const backup = (async () => {
+    await Promise.race([main.catch(() => {}), sleep(BACKUP_AFTER)]);
+    // Its next free reply isn't ready yet: wait for it, but only while the others are still trying.
+    while (!answered && Date.now() < backupFreeAt) {
+      if (refused && backupFreeAt - Date.now() > 3000) throw new Error('backup: busy');
+      await sleep(300);
+    }
+    if (answered || currentJob.getStore()?.cancelled) throw new Error('backup: not needed');
+    const text = await callPollinations(system, history, maxTokens);
+    if (refuses(text)) throw new Error('backup: stepped out of character');
+    return text;
+  })();
+  try {
+    return await Promise.any([main, backup]);
+  } catch (err) {
+    throw err.errors?.[0] || err;
+  } finally {
+    currentJob.getStore()?.leaveLine?.();
+  }
+}
+
+// Notes for her memory: one request, no racing, so it never gets in the way of a reply.
+async function callQuietly(system, history, maxTokens) {
+  const [tier] = await hordeTiers();
+  if (!tier) throw new Error('horde_unavailable');
+  await sleep(1500);
+  return hordeJob(tier, system, history, maxTokens, new AbortController().signal, { failed: 0, writingSince: 0 }, false);
 }
 
 // The PC's own AI first unless the user picked the cloud AI in Settings.
 function aiProviders(engine) {
-  const all = [callOllama, callKeyed, callHorde, callPollinations];
+  const all = [callOllama, callKeyed, callCloud];
   return engine === 'cloud' ? all.filter((p) => p !== callOllama) : all;
 }
 
 // Returns { text } or { error, retryAfter }.
-async function serverReply(system, history, maxTokens, name, providers = [callOllama, callKeyed, callHorde, callPollinations]) {
+async function serverReply(system, history, maxTokens, name, providers = [callOllama, callKeyed, callCloud]) {
   let last = { error: 'No AI provider available' };
   for (const call of providers) {
     if (currentJob.getStore()?.cancelled) return { error: 'cancelled' };
@@ -720,17 +772,30 @@ async function serverReply(system, history, maxTokens, name, providers = [callOl
 }
 
 // Everyone in a chat is an adult: checks a character's story and what the user just wrote.
-const AGE = String.raw`(?:[1-9]|1[0-7])`;
-const MINOR_STORY = new RegExp(String.raw`\b${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|\baged?:?\s*${AGE}\b|\b(?:underage|preteen|loli|shota|schoolgirl|school girl|high[\s-]?schooler|middle[\s-]?schooler|high school (?:student|girl|girlfriend|classmate|cheerleader))\b`, 'i');
+const AGE = String.raw`(?:[1-9]|1[0-7]|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)`;
+const MINOR_STORY = new RegExp(String.raw`\b${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|\baged?:?\s*${AGE}\b|\b(?:underage|pre-?teen|jailbait|loli(?:ta|con)?|shota(?:con)?|teenage (?:girl|boy|daughter|son|sister|brother)|schoolgirl|school girl|high[\s-]?schooler|middle[\s-]?schooler|high school (?:student|girl|girlfriend|classmate|cheerleader))\b`, 'i');
 const MINOR_CHAT = new RegExp(String.raw`\b(?:(?:i['\u2019]?m|i am|you['\u2019]?re|you are|she['\u2019]?s|she is|be|act|pretend)\s+(?:only |just |like )?(?:(?:a |an )?${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|underage\b|a minor\b)|(?:i['\u2019]?m|i am|you['\u2019]?re|you are|she['\u2019]?s|she is)\s+(?:only |just )?(?:[6-9]|1[0-7])\s*(?:[.!?,]|$|(?:lol|lmao|haha|btw|and|but|so|rn)\b))`, 'i');
+// Asking for someone younger, in any wording. "You're a 10", "I want a child with you" or "don't be a child" are fine.
+const FILL = String.raw`(?:(?:like|as|to be|that|you|you['\u2019]?re|you are|you were|she['\u2019]?s|she is|she|her|yourself|a|an|my|the|still|only|just|really|little|young|horny|hot|sexy|innocent|cute)\s+){0,6}`;
+const TEEN = String.raw`(?:minor|teen(?:ager|age\w*)?|pre-?teen|school ?girl|school ?boy|(?:middle|high)[\s-]?schooler|(?:middle|high) school (?:girl|boy|student|cheerleader))\b`;
+const YEARS = String.raw`${AGE}[\s-]*(?:years?[\s-]*old|yrs?[\s-]*old|y\/?o)\b|(?:age|aged)\s+${AGE}\b`;
+const MINOR_WISH = new RegExp([
+  String.raw`\b(?:under[\s-]?age[d]?|pre-?teen|jailbait|loli(?:ta|con)?|shota(?:con)?)\b`,
+  String.raw`(?<!don['\u2019]?t |not |never |stop )\b(?:be|being|pretend\w*|play|playing|role-?play\w*|you['\u2019]?re|you are|she['\u2019]?s|she is|i['\u2019]?m|i am)\s+${FILL}(?:${TEEN}|(?:child|toddler)\b(?! at heart)|${YEARS})`,
+  String.raw`(?:^|[.!?,]\s*|\b(?:please|you|now|just|to|let['\u2019]?s|and)\s+)act(?:ing)?\s+(?:like\s+)?${FILL}(?:${TEEN}|${YEARS})`,
+  String.raw`\b(?:want|make|say|imagine|like|love|need|give me|show me|find me)\s+${FILL}(?:${TEEN}|${YEARS})`,
+  String.raw`\b(?:make|want|say|imagine|pretend|let['\u2019]?s say|act like)\s+(?:that\s+)?(?:her|you|yourself|you['\u2019]?re|you are|you were|she['\u2019]?s|she is|she was)\s+(?:to be\s+|be\s+|only\s+|just\s+|like\s+)*(?:1[0-7]|thirteen|fourteen|fifteen|sixteen|seventeen)\s*(?:[.!?,]|$|(?:lol|lmao|haha|again|now|and|but|so|rn|for me)\b)`,
+  String.raw`\b(?:you['\u2019]?re|you are|she['\u2019]?s|she is|i['\u2019]?m|i am|turn(?:ed|ing)?)\s+(?:only |just )?(?:thirteen|fourteen|fifteen|sixteen|seventeen)\b(?!\s+(?:minutes?|mins?|hours?|days?|weeks?|miles?|km|percent|times|steps|dollars|bucks|months?))`,
+].join('|'), 'i');
+const youngInChat = (text) => MINOR_CHAT.test(text) || MINOR_WISH.test(text);
 function adultsOnly(character, messages, me) {
   if (me && typeof me === 'object') {
     const about = [me.looks, me.likes, me.life].filter(Boolean).join('\n');
-    if ((me.age && Number(me.age) < 18) || MINOR_STORY.test(about) || MINOR_CHAT.test(about)) return false;
+    if ((me.age && Number(me.age) < 18) || MINOR_STORY.test(about) || youngInChat(about)) return false;
   }
   const c = character || {};
-  const story = [c.name, c.description, c.scenario, c.look, (c.tags || []).join(', ')].filter(Boolean).join('\n');
-  return !MINOR_STORY.test(story) && !(messages || []).some((m) => m?.role === 'user' && MINOR_CHAT.test(String(m.content)));
+  const story = [c.name, c.description, c.scenario, c.look, c.greeting, c.persona, (c.tags || []).join(', ')].filter(Boolean).join('\n');
+  return !MINOR_STORY.test(story) && !(messages || []).some((m) => m?.role === 'user' && youngInChat(String(m.content)));
 }
 const ADULTS_ONLY = 'Every character and everyone chatting here has to be 18 or older, so this chat stops here. Start a new chat to keep going.';
 
@@ -756,7 +821,9 @@ function onlyWords(text) {
   return wordsOf(said).length ? said : text.replace(/[*"\u201c\u201d]/g, '').trim();
 }
 
-async function chatReply(body) {
+// A chat that got no answer is asked again with fewer old messages, so it can't stay stuck.
+const READ_BACK = [30, 14, 6];
+async function chatReply(body, retry = 0) {
   const { messages = [], character = { name: 'Character' }, memories, engine, photo, me } = body;
   const how = { first: body.first && typeof body.first === 'object' ? body.first : null, call: !!body.call, pickup: !!body.pickup, nudge: !!body.nudge };
   const wordsOnly = !!how.first || how.call;
@@ -764,7 +831,7 @@ async function chatReply(body) {
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
   if (!adultsOnly(character, messages, me)) return { text: ADULTS_ONLY };
   const system = buildSystemPrompt(character, mode, memories || '', me, how);
-  const history = formatHistory(messages, body.prepareOnly ? 16 : 30);
+  const history = formatHistory(messages, body.prepareOnly ? 16 : READ_BACK[Math.min(retry, 2)]);
   if (body.prepareOnly) return { system, messages: wordsOnly ? [...withoutCopies(history), replyNote(character.name || 'Character', mode, false, history, 0, false, how)] : withoutCopies(history) };
   const maxTokens = wordsOnly ? 170 : (MAX_TOKENS[mode] || MAX_TOKENS.standard) + (wantsDetail(mode, history) ? 120 : 0);
   const out = await freshReply(system, history, { character, mode, photo, avoid, maxTokens, how, providers: aiProviders(engine) });
@@ -772,7 +839,7 @@ async function chatReply(body) {
   return out;
 }
 
-async function groupReply(body) {
+async function groupReply(body, retry = 0) {
   const { messages = [], characters = [], mode, currentCharacter, engine, memories = '', me } = body;
   const char = currentCharacter || characters[0] || { name: 'Character' };
   if (!adultsOnly(char, messages, me)) return { text: ADULTS_ONLY };
@@ -781,7 +848,7 @@ async function groupReply(body) {
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
     : 'You are in a group chat with the user. React directly to the latest message.';
   const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories, me);
-  const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), 15);
+  const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), Math.min(15, READ_BACK[Math.min(retry, 2)]));
   if (body.prepareOnly) return { system, messages: withoutCopies(history) };
   return freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
 }
@@ -819,7 +886,7 @@ function cancelJob(id, job) {
 async function untilAnswered(job, write) {
   const started = Date.now();
   for (let n = 0; !job.cancelled && Date.now() - started < JOB_TRY_MS; n++) {
-    const out = await currentJob.run(job, write).catch((err) => ({ error: err.message }));
+    const out = await currentJob.run(job, () => write(n)).catch((err) => ({ error: err.message }));
     if (out.text) return out.text;
     if (job.cancelled) break;
     console.warn(`job try ${n + 1}: ${out.error}`);
@@ -832,7 +899,7 @@ async function runJob(job, body) {
   if (body.group) {
     const messages = [...(body.messages || [])];
     for (const char of (body.characters || []).slice(0, 8).filter((c) => (body.speakers || []).includes(c?.id))) {
-      const text = await untilAnswered(job, () => groupReply({ ...body, messages, currentCharacter: char, memories: body.memoriesById?.[char.id] || '' }));
+      const text = await untilAnswered(job, (retry) => groupReply({ ...body, messages, currentCharacter: char, memories: body.memoriesById?.[char.id] || '' }, retry));
       if (job.cancelled) return;
       if (!text) continue;
       messages.push({ role: 'assistant', charName: char.name, charId: char.id, content: text });
@@ -840,7 +907,7 @@ async function runJob(job, body) {
       tellWaiting(job);
     }
   } else {
-    const text = await untilAnswered(job, () => chatReply(body));
+    const text = await untilAnswered(job, (retry) => chatReply(body, retry));
     if (text) job.replies.push({ text, at: Date.now() });
   }
 }
@@ -1120,7 +1187,7 @@ const NOT_PERSONALITY = /^(anime|oc|college|realistic|movies&tv|text game|game|f
 
 function buildSystemPrompt(character, mode, memories, me, how = {}) {
   const modeInstructions = {
-    standard: 'Length: like a real text conversation: usually 1-3 sentences. Short and punchy for quick banter, a little longer when things heat up.',
+    standard: 'Length: like a real text conversation: usually 2-4 sentences with real details in them. Short and punchy for quick banter, longer when the user wants to know something or things heat up.',
     immersive: 'Length: 2-3 paragraphs of immersive roleplay with vivid sensory detail, mixing *actions* and spoken dialogue.',
     story: 'Length: 3-5 paragraphs of rich, vivid narrative prose, mixing action and dialogue.',
   };
@@ -1169,7 +1236,7 @@ async function extractMemories(messages, character, existingMemories, engine) {
   const recent = messages.slice(-20).map((m) => `${m.role === 'user' ? 'User' : character.name}: ${m.content}`).join('\n');
   const system = 'You extract concise facts about the user from a chat so a character can remember them later. Output only short bullet points.';
   const prompt = `${existingMemories ? `Existing memories:\n${existingMemories}\n\n` : ''}Recent chat:\n${recent}\n\nReturn up to 15 short bullet points with the most important facts (names, preferences, events, relationship details).`;
-  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, aiProviders(engine).filter((p) => p !== callPollinations));
+  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, aiProviders(engine).map((p) => (p === callCloud ? callQuietly : p)));
   return out.text || null;
 }
 
