@@ -1114,6 +1114,10 @@ let state = {
   chatMode: 'standard',
   favorites: [],
   oldCharacters: [],
+  foundCharacters: [], // characters from older versions that came up in the search
+  past: [], // cleared and deleted chats that can be brought back, see saves.js
+  gone: {},
+  safeCode: '', // see safe.js
   pending: {}, // replies still being written, see replies.js
   unread: {},
   memories: {},
@@ -1134,18 +1138,47 @@ async function init() {
     try { part(); } catch (err) { console.error('Could not start one part:', err); }
   }
   old.then(updateMessagesPage);
+  // Everything that is still somewhere else comes back: this device's second copy, the PC app's old files, the online copy.
+  await Promise.race([compareCopies(), sleep(15000)]);
+  await oldPcChats().catch(() => {});
+  tidyPast();
+  await safe.start();
+}
+
+// The first versions of the PC app kept chats in a file next to the app. They come over once.
+async function oldPcChats() {
+  if (!['localhost', '127.0.0.1'].includes(location.hostname) || state.settings.oldPcChats) return;
+  if (localStorage.getItem(SAFE_LEFT)) { state.settings.oldPcChats = true; saveState(); return; }
+  const res = await fetch('/api/old-chats');
+  if (!res.ok) return;
+  const { chats, memories } = await res.json();
+  const { changed } = unite({ chats: Object.fromEntries(Object.entries(chats).filter(([, list]) => talked(list))), memories }, { sync: true });
+  state.settings.oldPcChats = true;
+  saveState();
+  if (changed) await showLoadedChats();
 }
 
 // Chats with characters that are no longer in the app: they keep their name here, so the chat can still be found and read.
+let oldList = null;
+const loadOldList = () => oldList = oldList || fetch('/old-characters.json', { signal: AbortSignal.timeout(15000) }).then(r => r.json()).catch(() => { oldList = null; return {}; });
+const oldCharacter = (id, [name, description, gender]) => ({ id, name, description: description || 'From one of your older chats.', gender: gender || '', tags: ['Old chats'], color: '#7c3aed', image: '', old: true, readOnly: description === undefined });
 async function findOldCharacters() {
   const known = new Set([...CHARACTERS, ...state.customCharacters].map(c => c.id));
   const ids = Object.keys(state.chats).filter(id => state.chats[id].length && !known.has(id));
   if (!ids.length) { state.oldCharacters = []; return; }
-  const all = await fetch('/old-characters.json', { signal: AbortSignal.timeout(15000) }).then(r => r.json()).catch(() => ({}));
-  state.oldCharacters = ids.map(id => {
-    const [name, description, gender] = all[id] || [/^custom-/.test(id) ? 'A character you made' : id.replace(/^(pb|rx|new)-/, '').replace(/-\w{1,6}$/, '').replace(/-/g, ' ')];
-    return { id, name, description: description || 'From one of your older chats.', gender: gender || '', tags: ['Old chats'], color: '#7c3aed', image: '', old: true, readOnly: description === undefined };
-  });
+  const all = await loadOldList();
+  state.oldCharacters = ids.map(id => oldCharacter(id, all[id] || [/^custom-/.test(id) ? 'A character you made' : id.replace(/^(pb|rx|new)-/, '').replace(/-\w{1,6}$/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase())]));
+}
+
+// Characters that left the app can still be found by name.
+async function searchOldCharacters(query) {
+  const q = query.trim().toLowerCase();
+  if (q.length < 3) return;
+  const known = new Set(getAllCharacters().map(c => c.id));
+  const found = Object.entries(await loadOldList()).filter(([id, c]) => c.length > 1 && !known.has(id) && c[0].toLowerCase().includes(q)).slice(0, 30);
+  if (!found.length) return;
+  state.foundCharacters.push(...found.map(([id, c]) => oldCharacter(id, c)));
+  if (state.searchQuery === query) renderCharacterGrid();
 }
 
 // Saves from older versions can hold broken entries: those are skipped instead of breaking the chat.
@@ -1170,6 +1203,9 @@ function loadState() {
       state.me = parsed.me || {};
       state.pending = parsed.pending || {};
       state.unread = parsed.unread || {};
+      state.safeCode = parsed.safeCode || '';
+      state.gone = parsed.gone && typeof parsed.gone === 'object' ? parsed.gone : {};
+      state.past = (Array.isArray(parsed.past) ? parsed.past : []).filter(p => p?.id && p.key && Array.isArray(p.list)).map(p => ({ ...p, list: tidyMessages(p.list) }));
       for (const key of Object.keys(state.chats)) state.chats[key] = tidyMessages(state.chats[key]);
       for (const [key, gc] of Object.entries(state.groupChats)) {
         if (!gc || !Array.isArray(gc.characters)) { delete state.groupChats[key]; continue; }
@@ -1189,6 +1225,7 @@ function setChatMode(mode) {
 }
 
 function saveState() {
+  takeOtherTabFirst();
   state.savedAt = Date.now();
   keepSave('polybuzz-state', JSON.stringify({
     savedAt: state.savedAt,
@@ -1201,11 +1238,15 @@ function saveState() {
     memoryMsgCount: state.memoryMsgCount,
     groupChats: state.groupChats,
     pending: state.pending,
-    unread: state.unread
+    unread: state.unread,
+    past: state.past,
+    gone: state.gone,
+    safeCode: state.safeCode
   }), () => {
     if (!saveState.warned) showToast('This device is out of storage, so new messages can\'t be saved. Delete a few old chats.');
     saveState.warned = true;
   });
+  safe.later();
 }
 
 async function loadCustomCharacters() {
@@ -1215,14 +1256,17 @@ async function loadCustomCharacters() {
     try {
       const old = await (await fetch('/api/custom-characters')).json();
       const have = new Set(state.customCharacters.map(c => c.id));
-      const fresh = (Array.isArray(old) ? old : []).filter(c => c && c.id && !have.has(c.id));
+      const fresh = (Array.isArray(old) ? old : []).filter(c => c && c.id && !have.has(c.id) && !isGone(`char:${c.id}`));
       if (fresh.length) { state.customCharacters.push(...fresh); saveCustomCharacters(); }
     } catch {}
   }
 }
 
 function saveCustomCharacters() {
+  // Characters made in another tab stay.
+  try { unite({ customCharacters: JSON.parse(localStorage.getItem('polybuzz-custom')) }, { sync: true }); } catch {}
   keepSave('polybuzz-custom', JSON.stringify(state.customCharacters), () => showToast('This device is out of storage, so your character can\'t be saved. Delete some characters or chats.'));
+  safe.later();
 }
 
 function shrinkImage(dataUrl, max = 640) {
@@ -1242,7 +1286,7 @@ function shrinkImage(dataUrl, max = 640) {
 }
 
 const currentCharacters = () => [...CHARACTERS, ...state.customCharacters];
-function getAllCharacters() { return [...currentCharacters(), ...state.oldCharacters]; }
+function getAllCharacters() { return [...currentCharacters(), ...state.oldCharacters, ...state.foundCharacters]; }
 
 function getFilteredCharacters() {
   let chars = currentCharacters();
@@ -1257,6 +1301,7 @@ function getFilteredCharacters() {
   }
   if (state.searchQuery) {
     const q = state.searchQuery.toLowerCase();
+    if (state.activeCategoryGender === 'all' && state.activeTag === 'all') chars = [...chars, ...new Map([...state.oldCharacters, ...state.foundCharacters].filter(c => !c.readOnly).map(c => [c.id, c])).values()];
     chars = chars.filter(c =>
       c.name.toLowerCase().includes(q) ||
       (c.description || '').toLowerCase().includes(q) ||
@@ -1684,8 +1729,13 @@ async function saveEdit(i, value) {
   const text = value.trim();
   if (!text || takingPhoto || messages[i]?.role !== 'user') return;
   cancelReply(charId);
-  photoStore.remove(messages.splice(i + 1));
+  // Going far back would throw away a lot of the story, so the way it was is kept under "Earlier chats".
+  if (messages.slice(i + 1).filter(m => m.role === 'user').length > 1) state.past.unshift({ id: newJobId().slice(0, 14), key: charId, name: nameOf(charId), at: Date.now(), why: 'edit', list: [...messages], memory: state.memories[charId] });
+  else photoStore.remove(messages.slice(i + 1));
+  const before = chatKey(charId, messages);
+  messages.splice(i + 1);
   messages[i] = { role: 'user', content: text, ts: Date.now() };
+  if (chatKey(charId, messages) !== before) state.gone[before] = Date.now();
   // Memories are collected every few messages, counted from here again.
   state.memoryMsgCount[charId] = Math.min(state.memoryMsgCount[charId] || 0, messages.length);
   saveState();
@@ -2124,6 +2174,7 @@ function updateBadge() {
 }
 
 function updateMessagesPage() {
+  renderPast();
   const list = document.getElementById('messages-list');
   const allChars = getAllCharacters();
   const chatEntries = Object.entries(state.chats)
@@ -2205,6 +2256,7 @@ function toggleFavorite(charId) {
   const idx = state.favorites.indexOf(charId);
   if (idx >= 0) state.favorites.splice(idx, 1);
   else state.favorites.push(charId);
+  if (idx >= 0 || state.gone[`fav:${charId}`]) state.gone[`fav:${charId}`] = (idx >= 0 ? 1 : -1) * Date.now();
   saveState();
   renderCharacterGrid();
 }
@@ -2371,9 +2423,9 @@ function bindEvents() {
 
   document.getElementById('chat-new-btn').addEventListener('click', () => {
     if (!state.currentCharacter) return;
-    const charId = state.currentCharacter.id;
-    cancelReply(charId);
-    photoStore.remove(state.chats[charId]);
+    const charId = state.currentCharacter.id, keeps = talked(state.chats[charId]);
+    if (keeps && !confirm(`Start a new chat with ${state.currentCharacter.name}?\n\nThis one is kept: you can bring it back under Messages.`)) return;
+    setAside(charId, 'new');
     state.chats[charId] = [];
     const opener = openingLine(state.currentCharacter);
     if (opener) state.chats[charId].push({ role: 'assistant', content: opener, ts: Date.now(), opener: true });
@@ -2398,6 +2450,7 @@ function bindEvents() {
 
   document.getElementById('search-input').addEventListener('input', e => {
     state.searchQuery = e.target.value;
+    searchOldCharacters(state.searchQuery);
     renderCharacterGrid();
   });
 
@@ -2482,10 +2535,14 @@ function bindEvents() {
   });
 
   document.getElementById('clear-all-chats')?.addEventListener('click', () => {
-    if (!confirm('Delete every chat on this device? This can\'t be undone.')) return;
+    if (!confirm('Delete every chat, also the earlier ones and the online copy? This can\'t be undone.')) return;
     Object.keys(state.pending).filter(key => !key.startsWith('group:')).forEach(cancelReply);
-    Object.values(state.chats).forEach(chat => photoStore.remove(chat));
+    for (const [id, chat] of Object.entries(state.chats)) {
+      photoStore.remove(chat);
+      if (talked(chat)) state.gone[chatKey(id, chat)] = Math.max(Date.now(), lastTs(chat));
+    }
     state.chats = {};
+    [...state.past].forEach(p => dropPast(p.id));
     saveState();
     updateBadge();
     updateMessagesPage();
@@ -2511,11 +2568,12 @@ function bindEvents() {
 
   document.getElementById('delete-chat-btn')?.addEventListener('click', () => {
     if (!state.currentCharacter) return;
-    cancelReply(state.currentCharacter.id);
-    photoStore.remove(state.chats[state.currentCharacter.id]);
-    delete state.chats[state.currentCharacter.id];
+    const { id, name } = state.currentCharacter;
+    if (talked(state.chats[id]) && !confirm(`Delete this chat with ${name}?\n\nYou can still bring it back for 30 days, under Messages.`)) return;
+    setAside(id, 'deleted');
     saveState();
     updateBadge();
+    updateMessagesPage();
     navigateTo('discover');
   });
 
@@ -2682,7 +2740,7 @@ const toDataUrl = blob => new Promise((resolve, reject) => {
 
 async function makeBackup() {
   const photos = {};
-  for (const m of Object.values(state.chats).flat()) {
+  for (const m of [...Object.values(state.chats), ...state.past.map(p => p.list)].flat()) {
     if (!/^photo-/.test(m.image || '')) continue;
     const blob = await photoStore.run('readonly', store => store.get(m.image)).catch(() => null);
     if (blob) photos[m.image] = await toDataUrl(blob);
@@ -2690,7 +2748,7 @@ async function makeBackup() {
   return {
     app: 'polybuzz-backup', version: 1, savedAt: Date.now(), me: state.me,
     chats: state.chats, groupChats: state.groupChats, memories: state.memories, memoryMsgCount: state.memoryMsgCount,
-    favorites: state.favorites, customCharacters: state.customCharacters, photos
+    favorites: state.favorites, customCharacters: state.customCharacters, past: state.past, photos
   };
 }
 
@@ -2708,66 +2766,18 @@ async function saveBackup() {
   showToast('Backup saved. Load it on your other device in Settings.');
 }
 
-// The same chat from two places. Returns nothing if there is nothing new in `theirs`.
-// One is a later state of the other: the newest wins. Two separate chats with the same character: both, in order of time.
-function joinChats(mine, theirs) {
-  const talked = list => list.some(m => m.role === 'user');
-  if (!talked(theirs) && mine.length) return null;
-  if (!talked(mine)) return theirs;
-  const sign = m => `${m.ts || 0}|${m.role}|${m.content}`;
-  const start = list => sign(list.find(m => m.role === 'user'));
-  if (start(mine) === start(theirs)) return (theirs[theirs.length - 1].ts || 0) > (mine[mine.length - 1].ts || 0) ? theirs : null;
-  const have = new Set(mine.map(sign)), extra = theirs.filter(m => !have.has(sign(m)));
-  if (!extra.some(m => m.role === 'user')) return null;
-  return [...mine, ...extra].sort((a, b) => (a.ts || 0) - (b.ts || 0));
-}
-
 // Adds a backup to what is already here. Nothing that is already here gets lost.
 async function mergeBackup(data) {
-  const plain = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
-  const okMessage = m => m && typeof m.content === 'string' && (m.role === 'user' || m.role === 'assistant');
-  const lastTs = list => (list?.length ? list[list.length - 1].ts || 0 : 0);
-  const okImage = v => typeof v === 'string' && /^(data:image\/(png|jpe?g|webp|gif|avif);|\/(portraits|api)\/|photo-)[^"'<>\s]+$/i.test(v);
-  const okCharacter = c => ({ ...c, image: okImage(c.image) ? c.image : '', color: /^#[0-9a-f]{3,8}$/i.test(c.color || '') ? c.color : '#7c3aed' });
-  let chats = 0;
-  for (const [id, list] of Object.entries(plain(data.chats))) {
-    if (!/^[\w-]+$/.test(id)) continue;
-    const messages = Array.isArray(list) ? list.filter(okMessage) : [];
-    const mine = state.chats[id] || [];
-    if (!messages.length || (messages.length <= 1 && mine.length)) continue;
-    messages.forEach(m => { if (m.image && !okImage(m.image)) delete m.image; });
-    for (const m of messages) {
-      const photo = /^photo-/.test(m.image || '') && plain(data.photos)[m.image];
-      if (photo && /^data:image\//.test(photo)) {
-        const blob = await (await fetch(photo)).blob();
-        await photoStore.run('readwrite', store => store.put(blob, m.image));
-      }
-    }
-    const all = joinChats(mine, messages);
-    if (!all) continue;
-    cancelReply(id);
-    state.chats[id] = all;
-    const theirs = plain(data.memories)[id];
-    if (typeof theirs === 'string' && theirs && theirs !== state.memories[id]) state.memories[id] = [theirs, state.memories[id]].filter(Boolean).join('\n').slice(0, 4000);
-    state.memoryMsgCount[id] = all === messages ? Number(plain(data.memoryMsgCount)[id]) || all.length : all.length;
-    chats++;
+  for (const [id, photo] of Object.entries(data.photos || {})) {
+    if (!/^photo-[\w-]+$/.test(id) || !/^data:image\//.test(photo)) continue;
+    const blob = await (await fetch(photo)).blob();
+    await photoStore.run('readwrite', store => store.put(blob, id));
   }
-  const have = new Set(state.customCharacters.map(c => c.id));
-  const made = (Array.isArray(data.customCharacters) ? data.customCharacters : [])
-    .filter(c => c && typeof c.name === 'string' && /^[\w-]+$/.test(c.id || '') && !have.has(c.id))
-    .map(okCharacter);
-  state.customCharacters.push(...made);
-  for (const [id, g] of Object.entries(plain(data.groupChats))) {
-    if (!g || !/^[\w-]+$/.test(id) || !Array.isArray(g.messages) || !Array.isArray(g.characters) || lastTs(g.messages) <= lastTs(state.groupChats[id]?.messages)) continue;
-    state.groupChats[id] = { ...g, messages: g.messages.filter(okMessage), characters: g.characters.filter(c => c && typeof c.name === 'string').map(okCharacter) };
-    chats++;
-  }
-  state.favorites = [...new Set([...state.favorites, ...(Array.isArray(data.favorites) ? data.favorites.filter(f => typeof f === 'string') : [])])];
-  for (const f of ME_FIELDS) if (typeof plain(data.me)[f] === 'string' && !state.me?.[f]) state.me = { ...(state.me || {}), [f]: data.me[f].slice(0, 400) };
+  const result = unite(data);
   syncAboutMe();
-  if (made.length) saveCustomCharacters();
+  saveCustomCharacters();
   saveState();
-  return { chats, characters: made.length };
+  return result;
 }
 
 async function showLoadedChats() {
@@ -2775,6 +2785,8 @@ async function showLoadedChats() {
   updateBadge();
   updateMessagesPage();
   renderCharacterGrid();
+  renderMyCharacters();
+  syncAboutMe();
   herTexts.sync();
   if (state.currentCharacter && state.currentPage === 'chat') renderMessages(true);
 }
@@ -2926,12 +2938,12 @@ async function generateSceneImage() {
   }
 }
 
+let EMPTY_CHARACTERS = '';
 function renderMyCharacters() {
   const grid = document.getElementById('my-characters-grid');
-  const emptyEl = document.getElementById('mychar-empty');
+  EMPTY_CHARACTERS = EMPTY_CHARACTERS || document.getElementById('mychar-empty')?.outerHTML || '';
   if (state.customCharacters.length === 0) {
-    grid.innerHTML = '';
-    grid.appendChild(emptyEl || createEmptyState());
+    grid.innerHTML = EMPTY_CHARACTERS;
     return;
   }
   grid.innerHTML = state.customCharacters.map((c, i) => `
@@ -2953,15 +2965,16 @@ function renderMyCharacters() {
 }
 
 async function deleteCustomCharacter(charId) {
+  if (!confirm(`Delete ${nameOf(charId) || 'this character'} and your chat?\n\nYou can bring both back for 30 days, under Messages.`)) return;
   if (['localhost', '127.0.0.1'].includes(location.hostname)) {
     try { await fetch(`/api/custom-characters/${charId}`, { method: 'DELETE' }); } catch {}
   }
+  setAside(charId, 'character');
+  state.gone[`char:${charId}`] = Date.now();
   state.customCharacters = state.customCharacters.filter(c => c.id !== charId);
   saveCustomCharacters();
-  cancelReply(charId);
-  photoStore.remove(state.chats[charId]);
-  delete state.chats[charId];
   saveState();
+  updateMessagesPage();
   renderMyCharacters();
   renderCharacterGrid();
   updateBadge();

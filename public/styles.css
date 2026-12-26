@@ -477,7 +477,7 @@ html, body {
 
 /* ═══════════ CREATE / MESSAGES / SETTINGS ═══════════ */
 .create-container, .messages-container, .settings-container {
-  max-width: 600px; margin: 0 auto; padding: 32px 24px; overflow-y: auto; flex: 1;
+  width: 100%; box-sizing: border-box; max-width: 600px; margin: 0 auto; padding: 32px 24px; overflow-y: auto; flex: 1;
 }
 .create-container h2, .messages-container h2, .settings-container h2 {
   font-size: 24px; font-weight: 700; margin-bottom: 24px;
@@ -929,13 +929,24 @@ html.locked #lock { position: fixed; inset: 0; z-index: 10000; display: flex; fl
 .move-form { display: flex; gap: 10px; margin: 0 0 12px; }
 .move-form input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; }
 .move-form input::placeholder { letter-spacing: 0; text-transform: none; }
-.move-code { margin: 14px 0 4px; padding: 16px; border-radius: var(--radius); background: var(--bg-input); text-align: center; font-size: 28px; font-weight: 800; letter-spacing: 3px; user-select: all; -webkit-user-select: all; }
-.move-code[hidden] { display: none; }
-#move-note { min-height: 1.4em; margin: 10px 0; color: var(--text-primary); }
+.safe-code { margin: 4px 0 12px; padding: 16px 8px; border-radius: var(--radius); background: var(--bg-input); text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 1px; white-space: nowrap; user-select: all; -webkit-user-select: all; }
+.safe-row { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; cursor: pointer; }
+.safe-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+.safe-get-title { margin: 22px 0 6px; font-size: 15px; }
+#safe-status { color: var(--text-primary); }
+#safe-old-site a { color: var(--accent); }
+.keep-tip { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--radius); background: var(--bg-card); color: var(--text-secondary); font-size: 14px; line-height: 1.45; }
+.keep-tip[hidden] { display: none; }
+.past-title { margin: 28px 0 10px; font-size: 16px; }
+.past-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+.past-why { margin-top: 3px; font-size: 12px; color: var(--text-muted); }
+.past-back { flex: none; min-height: 40px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--text-primary); font: inherit; font-size: 14px; cursor: pointer; }
+.past-drop { flex: none; width: 40px; height: 40px; border: 0; background: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+#safe-note { min-height: 1.4em; margin: 10px 0; color: var(--text-primary); }
 .save-btn:disabled { opacity: 0.55; cursor: default; }
 .move-form .save-btn { flex: none; padding-left: 16px; padding-right: 16px; white-space: nowrap; }
 .settings-section { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 480px) { .move-form { flex-wrap: wrap; } .move-form input { flex: 1 1 100%; box-sizing: border-box; } .move-code { font-size: 24px; letter-spacing: 2px; } }
+@media (max-width: 480px) { .move-form { flex-wrap: wrap; } .move-form input { flex: 1 1 100%; box-sizing: border-box; } .safe-code { font-size: 19px; } }
 
 /* ═══════════ TYPING ON A PHONE ═══════════ */
 /* --app-height is set while the keyboard is open. The top and bottom strips of the screen belong to the phone. */

@@ -91,23 +91,26 @@ const appLock = {
 
   // Like a phone: without the code the only way in is to start over.
   async forgot() {
-    if (!confirm("There's no way to get the code back.\n\nYou can start over, but that deletes every chat, photo and character on this device. A backup you saved can be loaded afterwards.\n\nGo on?")) return;
+    if (!confirm("There's no way to get the code back.\n\nYou can start over, but that deletes every chat, photo and character on this device. Only your chat code or a backup you saved can bring them back.\n\nGo on?")) return;
     if (prompt('Type DELETE to erase everything on this device and remove the code.')?.trim().toUpperCase() !== 'DELETE') return;
     appLock.wiped = true;
     vault.off = true;
     vault.waiting.clear();
     herTexts.away = true;
     herTexts.cancel();
+    await safe.leave();
     await notifications.turn(false).catch(() => {});
     vault.waiting.clear();
     await vault.run('readwrite', store => store.clear()).catch(() => {});
     await photoStore.run('readwrite', store => store.clear()).catch(() => {});
     for (const key of Object.keys(localStorage)) if (key.startsWith('polybuzz-')) localStorage.removeItem(key);
+    localStorage.setItem(SAFE_LEFT, '1');
     location.reload();
   },
 
   sync() {
     const lock = this.saved();
+    safe.remember();
     document.getElementById('lock-set').textContent = lock ? 'Change code' : 'Set a code';
     document.getElementById('lock-off').hidden = !lock;
     document.getElementById('lock-after-row').hidden = !lock;

@@ -3,6 +3,7 @@ const path = require('path');
 const { AsyncLocalStorage } = require('async_hooks');
 const fs = require('fs');
 const fsp = require('fs/promises');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -105,6 +106,17 @@ const isLocalRequest = (req) => ['localhost', '127.0.0.1', '::1'].includes(req.h
 
 app.get('/api/custom-characters', async (req, res) => {
   res.json(isLocalRequest(req) ? await readJSON(getCustomCharsFile(), []) : []);
+});
+
+// Chats from the first versions of the PC app, which saved them in a file. Only for the PC app itself.
+app.get('/api/old-chats', async (req, res) => {
+  if (!isLocalRequest(req)) return res.status(404).end();
+  const file = path.join(DATA_DIR, 'chats.json');
+  const chats = await readJSON(file, {});
+  const saved = await fsp.stat(file).then((s) => s.mtimeMs, () => Date.now());
+  // Some of the oldest messages have no time.
+  for (const list of Object.values(chats)) if (Array.isArray(list)) list.forEach((m, i) => { if (m && !m.ts) m.ts = list[i - 1]?.ts ? list[i - 1].ts + 1 : Math.round(saved) - (list.length - i) * 1000; });
+  res.json({ chats, memories: await readJSON(path.join(DATA_DIR, 'memories.json'), {}) });
 });
 
 app.post('/api/custom-characters', async (req, res) => {
@@ -1016,33 +1028,92 @@ app.get('/api/later/:owner', (req, res) => {
   res.json({ texts: o.plans.map((p) => ({ id: p.id, charId: p.charId, text: p.text, at: p.sentAt })) });
 });
 
-// ═══════════ TAKE YOUR CHATS ALONG ═══════════
-// Carries an encrypted package from one PolyBuzz (address, app icon or device) to another. Only the person with the code
-// can open it, and it is gone after the pickup or after 30 minutes. Memory only.
+// ═══════════ A SAFE COPY OF YOUR CHATS ═══════════
+// Phones clear websites. So every device keeps an encrypted copy of its chats here and gets it back when its own is gone.
+// The copy is locked with the chat code, and it is filed under an id made from that code. See public/safe.js.
+// Memory only: before a restart the old server hands the copies to the new one, and every device brings its copy again.
 const MAIN_SITE = 'https://polybuzz-6m9p.onrender.com';
 const OWN_SITES = new Set([MAIN_SITE, 'https://polybuzz.onrender.com', 'http://localhost:3000', 'http://127.0.0.1:3000']);
-const packages = new Map(); // id made from the code -> { box, at }
-const PACKAGE_KEEP_MS = 30 * 60 * 1000;
-const PACKAGE_ROOM = 72 * 1024 * 1024;
-app.use('/api/move', (req, res, next) => {
-  if (OWN_SITES.has(req.headers.origin)) res.set({ 'Access-Control-Allow-Origin': req.headers.origin, 'Access-Control-Allow-Methods': 'GET, POST, DELETE', 'Access-Control-Allow-Headers': 'Content-Type', 'Cross-Origin-Resource-Policy': 'cross-origin' });
+const INSTANCE = crypto.randomUUID();
+const copies = new Map(); // id -> { box, rev, known: earlier versions this one contains, extra }, the longest unused first
+const COPIES_ROOM = Number(process.env.COPIES_ROOM) || 140 * 1024 * 1024;
+let copiesSize = 0;
+const sizeOf = (c) => c.box.length + (c.extra?.length || 0);
+const dropCopy = (id) => { const c = copies.get(id); if (c) { copiesSize -= sizeOf(c); copies.delete(id); } };
+function keepCopy(id, copy) {
+  dropCopy(id);
+  copies.set(id, copy);
+  copiesSize += sizeOf(copy);
+  for (const old of copies.keys()) { if (copiesSize <= COPIES_ROOM || old === id) break; dropCopy(old); }
+}
+app.use('/api/safe/', (req, res, next) => {
+  if (OWN_SITES.has(req.headers.origin)) res.set({ 'Access-Control-Allow-Origin': req.headers.origin, 'Access-Control-Allow-Methods': 'GET, POST, DELETE', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Expose-Headers': 'X-Rev, X-More', 'Access-Control-Max-Age': '3600', 'Cross-Origin-Resource-Policy': 'cross-origin' });
   res.set({ Vary: 'Origin', 'Cache-Control': 'no-store' });
   if (req.method === 'OPTIONS') return res.status(204).end();
-  for (const [id, p] of packages) if (Date.now() - p.at > PACKAGE_KEEP_MS) packages.delete(id);
+  if (!/^\/[0-9a-f]{32}$/.test(req.path)) return res.status(400).json({ error: 'bad id' });
   next();
 });
-app.post('/api/move/:id', express.raw({ type: 'application/octet-stream', limit: '12mb' }), (req, res) => {
-  if (!/^[0-9a-f]{32}$/.test(req.params.id) || !Buffer.isBuffer(req.body) || req.body.length < 30) return res.status(400).json({ error: 'bad package' });
-  if ([...packages.values()].reduce((n, p) => n + p.box.length, req.body.length) > PACKAGE_ROOM) return res.status(503).json({ error: 'busy' });
-  packages.set(req.params.id, { box: req.body, at: Date.now() });
-  res.status(201).json({ ok: true });
+app.get('/api/safe/:id', (req, res) => {
+  const { id } = req.params, c = copies.get(id);
+  if (!c) return res.status(404).json({ gone: true });
+  copies.delete(id);
+  copies.set(id, c);
+  if (req.query.more) return c.extra ? res.type('application/octet-stream').send(c.extra) : res.status(404).end();
+  if (req.query.have === c.rev) return res.status(204).end();
+  res.set('X-Rev', c.rev);
+  if (c.extra) res.set('X-More', '1');
+  res.type('application/octet-stream').send(c.box);
 });
-app.get('/api/move/:id', (req, res) => {
-  const p = packages.get(req.params.id);
-  if (!p) return res.status(404).json({ gone: true });
-  res.type('application/octet-stream').send(p.box);
+app.post('/api/safe/:id', express.raw({ type: 'application/octet-stream', limit: '10mb' }), (req, res) => {
+  const { id } = req.params, c = copies.get(id), base = String(req.query.base || ''), handed = String(req.query.handed || '');
+  if (!Buffer.isBuffer(req.body) || req.body.length < 30) return res.status(400).json({ error: 'bad copy' });
+  if (handed) {
+    // From the server before this one. A device may have been here first: if its copy was made without this one, both stay.
+    if (!c) keepCopy(id, { box: req.body, rev: handed, known: [] });
+    else if (c.rev !== handed && !c.known.includes(handed)) keepCopy(id, { ...c, extra: req.body, rev: crypto.randomUUID() });
+    return res.json({ instance: INSTANCE });
+  }
+  if (c && c.rev !== base) return res.status(409).json({ error: 'newer copy' });
+  const rev = crypto.randomUUID();
+  keepCopy(id, { box: req.body, rev, known: [...(c?.known || []), base].filter(Boolean).slice(-20) });
+  res.status(201).json({ rev });
 });
-app.delete('/api/move/:id', (req, res) => { packages.delete(req.params.id); res.json({ ok: true }); });
+app.delete('/api/safe/:id', (req, res) => { dropCopy(req.params.id); res.json({ ok: true }); });
+
+// The chat code (and screen lock) in a cookie from the server: unlike everything a page saves itself, phones keep it.
+const KEPT = /^[2-9A-HJKMNP-Z]{16}(\.[\w-]{1,400})?$/;
+const keptIn = (req) => { const v = /(?:^|;\s*)polybuzz-kept=([^;]+)/.exec(req.headers.cookie || '')?.[1] || ''; return KEPT.test(v) ? v : ''; };
+const keptCookie = (req, value, age) => `polybuzz-kept=${value}; Max-Age=${age}; Path=/api/safe-code; HttpOnly; SameSite=Strict${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`;
+app.get('/api/safe-code', (req, res) => res.set('Cache-Control', 'no-store').json({ kept: keptIn(req) }));
+app.post('/api/safe-code', (req, res) => {
+  if (!KEPT.test(req.body?.kept || '')) return res.status(400).json({ error: 'bad code' });
+  res.set('Set-Cookie', keptCookie(req, req.body.kept, 400 * 24 * 3600)).json({ ok: true });
+});
+app.delete('/api/safe-code', (req, res) => res.set('Set-Cookie', keptCookie(req, '', 0)).json({ ok: true }));
+// A Home Screen icon has its own empty storage. Its address carries the code, so it opens with the same chats.
+app.get('/api/safe-code/manifest.json', async (req, res) => {
+  const manifest = await readJSON(path.join(__dirname, 'public', 'manifest.json'), {});
+  const kept = keptIn(req);
+  if (kept) manifest.start_url = `/#k=${kept}`;
+  res.set('Cache-Control', 'no-store').type('application/manifest+json').send(JSON.stringify(manifest));
+});
+
+// Render stops the old server a moment after the new one has taken over: that is the time to hand over the copies.
+process.on('SIGTERM', async () => {
+  const url = process.env.RENDER_EXTERNAL_URL, stop = Date.now() + 25000, left = [...copies].reverse();
+  const hand = async () => {
+    for (let next; (next = left.shift());) {
+      const [id, c] = next;
+      while (Date.now() < stop) {
+        const taker = await fetch(`${url}/api/safe/${id}?handed=${c.rev}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: c.box, signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));
+        if (taker.instance && taker.instance !== INSTANCE) break;
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
+  };
+  if (url && left.length) { console.log(`Handing over ${left.length} safe copies`); await Promise.all([hand(), hand(), hand(), hand()]); }
+  process.exit(0);
+});
 
 app.delete('/api/later/:owner', (req, res) => {
   const o = owners.get(req.params.owner);

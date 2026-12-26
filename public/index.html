@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PolyBuzz | AI Character Chat</title>
 <script>try { if (localStorage.getItem('polybuzz-lock')) document.documentElement.classList.add('locked'); } catch {}</script>
-<link rel="stylesheet" href="styles.css?v=35">
-<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css?v=36">
+<link rel="manifest" href="/api/safe-code/manifest.json" crossorigin="use-credentials">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -243,8 +243,13 @@
       <div class="messages-container">
         <h2>Messages</h2>
         <button type="button" class="messages-move" id="messages-move">Missing old chats? Get them back</button>
+        <p class="keep-tip" id="keep-tip" hidden></p>
         <div class="messages-list" id="messages-list">
           <div class="empty-state">No conversations yet. Start chatting with a character!</div>
+        </div>
+        <div id="past-chats" hidden>
+          <h3 class="past-title">Earlier chats</h3>
+          <div class="messages-list" id="past-list"></div>
         </div>
       </div>
     </div>
@@ -444,19 +449,25 @@
           <label class="voice-auto"><input type="checkbox" id="notify-toggle" /> Send me a notification when she answers</label>
           <p class="settings-desc" style="margin-top:8px">It only shows her name, never the message, and with a lock not even that. On iPhone it works after you add PolyBuzz to your Home Screen.</p>
         </div>
-        <div class="settings-section" id="move-section">
-          <h3>Get your old chats back</h3>
-          <p class="settings-desc">Phones keep separate chats for every web address and every Home Screen icon. This one is <b id="move-here"></b>. If your chats are in another one, open that one, tap <b>Send my chats</b> there, and type its code here. It also works between your phone and PC.</p>
-          <p class="settings-desc" id="move-old-site" hidden><b>This is your older address.</b> It falls asleep when nobody uses it and then takes up to a minute to open. Your main one is polybuzz-6m9p.onrender.com, so take your chats there.</p>
-          <form class="move-form" id="move-form"><input id="move-typed" placeholder="Code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code" /><button type="submit" class="save-btn" id="move-get">Get my chats</button></form>
-          <button type="button" class="save-btn" id="move-send">Send my chats</button>
-          <div class="move-code" id="move-code" hidden></div>
-          <p class="settings-desc" id="move-note" role="status"></p>
-          <p class="settings-desc">Nothing gets overwritten. Everything is encrypted before it leaves this device, nobody else can read it, and it's deleted after you get it or after 30 minutes. Only share the code with yourself.</p>
+        <div class="settings-section" id="safe-section">
+          <h3>Your chats are kept safe</h3>
+          <label class="safe-row"><input type="checkbox" id="safe-toggle" checked /> <span>Keep a locked copy online</span></label>
+          <p class="settings-desc">If your phone clears PolyBuzz, or you add it to your Home Screen, your chats and the characters you made come back by themselves. The copy is encrypted with your chat code. Photos stay on this device.</p>
+          <p class="settings-desc" id="safe-status" role="status"></p>
+          <p class="settings-desc" id="safe-old-site" hidden><b>This is your older address.</b> It falls asleep when nobody uses it. <a id="safe-to-main" href="#">Open your main one with these chats</a></p>
+          <div id="safe-code-box" hidden>
+            <p class="settings-desc">Your chat code. Type it into PolyBuzz on your phone, PC or another browser to have the same chats there. Anyone with this code can read them, so keep it to yourself.</p>
+            <div class="safe-code" id="safe-code"></div>
+            <button type="button" class="save-btn" id="safe-copy">Copy code</button>
+          </div>
+          <h4 class="safe-get-title">Get chats from another PolyBuzz</h4>
+          <p class="settings-desc">Open Settings in the one that has them and type its code here. Nothing gets overwritten.</p>
+          <form class="move-form" id="safe-form"><input id="safe-typed" placeholder="Chat code" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Chat code" /><button type="submit" class="save-btn" id="safe-get">Get my chats</button></form>
+          <p class="settings-desc" id="safe-note" role="status"></p>
         </div>
         <div class="settings-section">
-          <h3>Your chats</h3>
-          <p class="settings-desc">Your chats and characters are saved on this device by themselves and are here again whenever you come back. On iPhone, add PolyBuzz to your Home Screen: Safari clears websites you haven't opened for a week. Save a backup to be extra safe, or to load them on your phone or PC. It holds your chats, photos and the characters you made, so only share it with yourself.</p>
+          <h3>Backup file</h3>
+          <p class="settings-desc">One file with everything: your chats, photos and the characters you made. Save one now and then to be extra safe, and only share it with yourself.</p>
           <div class="backup-actions">
             <button class="save-btn" id="save-backup">Save a backup</button>
             <button class="save-btn" id="load-backup">Load a backup</button>
@@ -535,15 +546,15 @@
   <button type="button" class="lock-link" id="lock-forgot">Forgot your code?</button>
 </div>
 
-<script src="saves.js?v=35"></script>
-<script src="app.js?v=35"></script>
-<script src="replies.js?v=35"></script>
-<script src="voice.js?v=35"></script>
-<script src="about.js?v=35"></script>
-<script src="texts.js?v=35"></script>
-<script src="call.js?v=35"></script>
-<script src="lock.js?v=35"></script>
-<script src="move.js?v=35"></script>
+<script src="saves.js?v=36"></script>
+<script src="app.js?v=36"></script>
+<script src="replies.js?v=36"></script>
+<script src="voice.js?v=36"></script>
+<script src="about.js?v=36"></script>
+<script src="texts.js?v=36"></script>
+<script src="call.js?v=36"></script>
+<script src="lock.js?v=36"></script>
+<script src="safe.js?v=36"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>
