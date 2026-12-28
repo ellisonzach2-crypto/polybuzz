@@ -1334,11 +1334,13 @@ app.get('/api/safe-code/manifest.json', async (req, res) => {
 // who answers there, and hands everything over as soon as it's the new one. The stop signal is only the second chance.
 const PUBLIC_URL = process.env.RENDER_EXTERNAL_URL;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-const handover = { got: 0, how: '', at: 0, watching: false };
-app.get('/api/handover', (req, res) => res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), got: handover.got, how: handover.how, after: handover.at }));
+const handover = { got: 0, how: '', at: 0, called: 0, watching: false };
+app.get('/api/handover', (req, res) => res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), got: handover.got, how: handover.how, after: handover.at, have: copies.size, called: handover.called }));
 app.post('/api/handover', (req, res) => {
   res.json({ instance: INSTANCE });
-  if (PUBLIC_URL && req.query.from !== INSTANCE) watchForSwitch();
+  if (!PUBLIC_URL || req.query.from === INSTANCE) return;
+  handover.called++;
+  watchForSwitch();
 });
 async function watchForSwitch() {
   if (handover.watching) return;
