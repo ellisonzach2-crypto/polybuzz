@@ -1267,13 +1267,14 @@ const OWN_SITES = new Set([MAIN_SITE, 'https://polybuzz.onrender.com', 'http://l
 const INSTANCE = crypto.randomUUID();
 const copies = new Map(); // id -> { box, rev, known: earlier versions this one contains, extra }, the longest unused first
 const COPIES_ROOM = Number(process.env.COPIES_ROOM) || 140 * 1024 * 1024;
-let copiesSize = 0;
+let copiesSize = 0, changes = 0;
 const sizeOf = (c) => c.box.length + (c.extra?.length || 0);
-const dropCopy = (id) => { const c = copies.get(id); if (c) { copiesSize -= sizeOf(c); copies.delete(id); } };
+const dropCopy = (id) => { const c = copies.get(id); if (c) { copiesSize -= sizeOf(c); copies.delete(id); changes++; } };
 function keepCopy(id, copy) {
   dropCopy(id);
   copies.set(id, copy);
   copiesSize += sizeOf(copy);
+  changes++;
   for (const old of copies.keys()) { if (copiesSize <= COPIES_ROOM || old === id) break; dropCopy(old); }
 }
 app.use('/api/safe/', (req, res, next) => {
@@ -1298,10 +1299,7 @@ app.post('/api/safe/:id', express.raw({ type: 'application/octet-stream', limit:
   const { id } = req.params, c = copies.get(id), base = String(req.query.base || ''), handed = String(req.query.handed || '');
   if (!Buffer.isBuffer(req.body) || req.body.length < 30) return res.status(400).json({ error: 'bad copy' });
   if (handed) {
-    // From the server before this one. A device may have been here first: if its copy was made without this one, both stay.
-    if (!c) keepCopy(id, { box: req.body, rev: handed, known: [] });
-    else if (c.rev !== handed && !c.known.includes(handed)) keepCopy(id, { ...c, extra: req.body, rev: crypto.randomUUID() });
-    Object.assign(handover, { got: handover.got + 1, how: req.query.how === 'signal' ? 'signal' : 'switch', at: Math.round(process.uptime()) });
+    takeOver(id, { box: req.body, rev: handed, known: [] }, req.query.how === 'signal' ? 'signal' : 'switch');
     return res.json({ instance: INSTANCE });
   }
   if (c && c.rev !== base) return res.status(409).json({ error: 'newer copy' });
@@ -1330,31 +1328,101 @@ app.get('/api/safe-code/manifest.json', async (req, res) => {
 });
 
 // ---- an update of the site must not lose the copies
-// The new server announces itself at our public address, which still leads to the old one. From then on the old one looks
-// who answers there, and hands everything over as soon as it's the new one. The stop signal is only the second chance.
+// Render stops the old server less than 0.2 seconds after the switch: too short to send them all. So the new one fetches
+// them before the switch, in a locked box. Anyone may fetch that box, but its key only ever goes to our own public address.
+// The old one keeps sending it there, so the new one gets the key the moment it takes over.
 const PUBLIC_URL = process.env.RENDER_EXTERNAL_URL;
+const BOX_ROOM = 60 * 1024 * 1024;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-// Render stops the old one within a second or two after the switch, so it asks and hands over without long pauses.
-const handover = { got: 0, how: '', at: 0, called: 0, watching: false, first: 0, last: 0 };
-app.get('/api/handover', (req, res) => {
-  // The old one is asking: how long does it get after the switch?
-  if (req.query.from && req.query.from !== INSTANCE) { handover.last = Date.now(); handover.first ||= handover.last; }
-  res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), got: handover.got, how: handover.how, after: handover.at, have: copies.size, called: handover.called, time: handover.last - handover.first });
-});
+const handover = { got: 0, how: '', at: 0, called: 0 };
+const giving = { key: crypto.randomBytes(32), box: null, stamp: '', until: 0, busy: false };
+const taking = { box: null, keys: [] };
+
+// From the server before this one. A device may have been here first: if its copy was made without this one, both stay.
+function takeOver(id, old, how) {
+  const c = copies.get(id);
+  if (!c || old.known.includes(c.rev)) keepCopy(id, old);
+  else if (c.rev !== old.rev && !c.known.includes(old.rev)) keepCopy(id, { ...c, extra: old.box, rev: crypto.randomUUID() });
+  Object.assign(handover, { got: handover.got + 1, how, at: Math.round(process.uptime()) });
+}
+function lockBox() {
+  const stamp = `${INSTANCE}.${changes}`;
+  if (giving.stamp !== stamp) {
+    const list = [], parts = [];
+    let room = BOX_ROOM;
+    for (const [id, c] of [...copies].reverse()) { // the ones used last matter most
+      if ((room -= sizeOf(c)) < 0) break;
+      list.push({ id, rev: c.rev, known: c.known, box: c.box.length, extra: c.extra?.length || 0 });
+      parts.push(c.box, c.extra || Buffer.alloc(0));
+    }
+    const head = Buffer.from(JSON.stringify(list)), size = Buffer.alloc(4), iv = crypto.randomBytes(12);
+    size.writeUInt32BE(head.length);
+    const lock = crypto.createCipheriv('aes-256-gcm', giving.key, iv);
+    const locked = [size, head, ...parts].map((p) => lock.update(p));
+    locked.push(lock.final());
+    Object.assign(giving, { stamp, box: Buffer.concat([iv, ...locked, lock.getAuthTag()]) });
+  }
+  return giving;
+}
+function openBox() {
+  for (const key of taking.box ? taking.keys : []) {
+    try {
+      const b = taking.box, lock = crypto.createDecipheriv('aes-256-gcm', Buffer.from(key, 'hex'), b.subarray(0, 12));
+      lock.setAuthTag(b.subarray(-16));
+      const all = Buffer.concat([lock.update(b.subarray(12, -16)), lock.final()]);
+      let at = 4 + all.readUInt32BE(0);
+      const cut = (n) => Buffer.from(all.subarray(at, (at += n)));
+      const list = JSON.parse(all.subarray(4, at)).map((c) => ({ id: c.id, old: { box: cut(c.box), rev: c.rev, known: c.known, ...(c.extra && { extra: cut(c.extra) }) } }));
+      for (const { id, old } of list.reverse()) takeOver(id, old, 'box');
+      taking.box = null;
+      return;
+    } catch { /* not the key of this box */ }
+  }
+}
+app.get('/api/handover', (req, res) => res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), ...handover, have: copies.size }));
 app.post('/api/handover', (req, res) => {
   res.json({ instance: INSTANCE });
   if (!PUBLIC_URL || req.query.from === INSTANCE) return;
-  handover.called++;
-  watchForSwitch();
+  const key = String(req.body?.key || '');
+  if (!key) { handover.called++; return giveKey(); }
+  if (/^[0-9a-f]{64}$/.test(key) && !taking.keys.includes(key)) { taking.keys = [...taking.keys, key].slice(-5); openBox(); }
 });
-async function watchForSwitch() {
-  if (handover.watching) return;
-  handover.watching = true;
-  for (const stop = Date.now() + 5 * 60 * 1000; Date.now() < stop; await pause(120)) {
-    const there = await fetch(`${PUBLIC_URL}/api/handover?from=${INSTANCE}`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => ({}));
-    if (there.instance && there.instance !== INSTANCE) await handOver('switch', Date.now() + 60000); // and on: a phone may still reach the old one
+app.get('/api/handover/box', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store', 'X-Instance': INSTANCE });
+  if (!PUBLIC_URL || req.query.from === INSTANCE) return res.status(204).end();
+  const { box, stamp } = lockBox();
+  if (req.query.have === stamp) return res.status(204).end();
+  res.set('X-Stamp', stamp).type('application/octet-stream').send(box);
+});
+// The old one: from the moment the new one calls.
+async function giveKey() {
+  giving.until = Date.now() + 45000;
+  if (giving.busy) return;
+  giving.busy = true;
+  const body = JSON.stringify({ key: giving.key.toString('hex') });
+  let open = 0, switched = false; // not inside the for: there every round would get its own
+  for (; Date.now() < giving.until; await pause(80)) {
+    if (open >= 4) continue;
+    open++;
+    fetch(`${PUBLIC_URL}/api/handover?from=${INSTANCE}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(3000) }).then((r) => r.json()).then((there) => {
+      if (switched || !there.instance || there.instance === INSTANCE) return;
+      switched = true;
+      handOver('switch', Date.now() + 60000); // for what changed in the last moment
+    }).catch(() => {}).finally(() => { open--; });
   }
-  handover.watching = false;
+  giving.busy = false;
+}
+// The new one: until our public address leads here. `ready` is called after the first try.
+async function fetchBox(ready) {
+  for (const stop = Date.now() + 60000, call = { have: '' }; Date.now() < stop; await pause(500)) {
+    const res = await fetch(`${PUBLIC_URL}/api/handover/box?from=${INSTANCE}&have=${call.have}`, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+    if (res?.headers.get('X-Instance') === INSTANCE) break;
+    const stamp = res?.ok && res.headers.get('X-Stamp'), box = stamp && await res.arrayBuffer().catch(() => null);
+    if (box) { taking.box = Buffer.from(box); call.have = stamp; openBox(); }
+    ready();
+  }
+  ready();
+  setTimeout(() => { taking.box = null; }, 60000).unref();
 }
 async function handOver(how, stop) {
   const left = [...copies].reverse(); // the ones used last go first
@@ -1837,8 +1905,10 @@ if (!PUBLIC_URL) readJSON(LINK_FILE, {}).then((saved) => { if (okLine(saved.line
 // Before this server takes over (and once more, in case the first call came too early), so the old one gets ready.
 const announce = () => PUBLIC_URL && fetch(`${PUBLIC_URL}/api/handover?from=${INSTANCE}`, { method: 'POST', signal: AbortSignal.timeout(8000) }).catch(() => {});
 announce();
+// Render only switches to this server once it listens, so the locked box is fetched first (after a sleep nobody answers there).
+const boxTried = PUBLIC_URL ? Promise.race([new Promise(fetchBox), pause(2500)]) : Promise.resolve();
 
-app.listen(PORT, '0.0.0.0', () => {
+boxTried.then(() => app.listen(PORT, '0.0.0.0', () => {
   setTimeout(announce, 3000);
   console.log(`PolyBuzz server listening on http://0.0.0.0:${PORT}`);
   // Render's free plan sleeps after 15 minutes without visitors. Visiting our own public
@@ -1853,4 +1923,4 @@ app.listen(PORT, '0.0.0.0', () => {
     }, 8 * 60 * 1000);
     console.log(`Keep-awake: pinging ${selfUrl} every 8 minutes`);
   }
-});
+}));
