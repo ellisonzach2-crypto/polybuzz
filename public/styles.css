@@ -357,9 +357,21 @@ html, body {
   display: inline-flex; align-items: center; gap: 3px;
   color: var(--accent); font-size: 11px; margin-left: 8px;
   background: var(--accent-soft); padding: 2px 8px; border-radius: 10px;
-  cursor: help;
+  cursor: pointer; border: none; font-family: inherit; line-height: 1.5; position: relative;
 }
-.memory-indicator svg { opacity: 0.8; }
+.memory-indicator[hidden] { display: none; }
+/* A finger needs more room than the small label shows. */
+.memory-indicator::after { content: ''; position: absolute; inset: -12px -6px; }
+.memory-modal { padding: 20px; }
+.memory-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.memory-head h3 { font-size: 18px; margin: 0; }
+.memory-x { width: 44px; height: 44px; margin: -8px -8px -8px 0; border: none; background: none; color: var(--text-secondary); font-size: 26px; cursor: pointer; }
+#memory-note:empty { display: none; }
+#memory-list h4 { font-size: 13px; color: var(--text-secondary); margin: 16px 0 6px; font-weight: 600; }
+.memory-line { display: flex; align-items: center; gap: 8px; padding: 4px 0 4px 12px; margin-bottom: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; line-height: 1.4; }
+.memory-line span { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 6px 0; }
+.memory-line button { flex: none; width: 44px; height: 40px; border: none; background: none; color: var(--text-secondary); font-size: 20px; cursor: pointer; }
+.memory-clear { margin-top: 14px; width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius); background: none; color: var(--text-secondary); font: inherit; font-size: 14px; cursor: pointer; }
 .chat-header-status::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
   background: var(--success); display: inline-block;

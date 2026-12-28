@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PolyBuzz | AI Character Chat</title>
 <script>try { if (localStorage.getItem('polybuzz-lock')) document.documentElement.classList.add('locked'); } catch {}</script>
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 <link rel="manifest" href="/api/safe-code/manifest.json" crossorigin="use-credentials">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -122,10 +122,7 @@
           <div class="chat-header-name" id="chat-header-name"></div>
           <div class="chat-header-status">
             Online
-            <span class="memory-indicator" id="memory-indicator" style="display:none" title="">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 6v6l4 2"/></svg>
-              <span>0 memories</span>
-            </span>
+            <button type="button" class="memory-indicator" id="memory-indicator" title="See what she remembers"><span>Memory</span></button>
           </div>
         </div>
         <button class="chat-menu-btn chat-call-btn" id="chat-call-btn" title="Call her" aria-label="Call her">
@@ -484,6 +481,21 @@
   </main>
 </div>
 
+<!-- What she remembers -->
+<div class="profile-overlay" id="memory-overlay">
+  <div class="profile-modal memory-modal" role="dialog" aria-labelledby="memory-title">
+    <div class="memory-head">
+      <h3 id="memory-title"></h3>
+      <button type="button" class="memory-x" id="memory-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="settings-desc">It fills up by itself while you chat. Something wrong? Remove it, or tell her the right thing below.</p>
+    <form class="move-form" id="memory-form"><input id="memory-new" placeholder="Add something she should know" maxlength="240" autocomplete="off" aria-label="Add something she should know" /><button type="submit" class="save-btn">Add</button></form>
+    <p class="settings-desc" id="memory-note" role="status"></p>
+    <div id="memory-list"></div>
+    <button type="button" class="memory-clear" id="memory-clear" hidden>Forget everything</button>
+  </div>
+</div>
+
 <!-- Profile Modal -->
 <div class="profile-overlay" id="profile-overlay">
   <div class="profile-modal" id="profile-modal">
@@ -546,15 +558,16 @@
   <button type="button" class="lock-link" id="lock-forgot">Forgot your code?</button>
 </div>
 
-<script src="saves.js?v=36"></script>
-<script src="app.js?v=36"></script>
-<script src="replies.js?v=36"></script>
-<script src="voice.js?v=36"></script>
-<script src="about.js?v=36"></script>
-<script src="texts.js?v=36"></script>
-<script src="call.js?v=36"></script>
-<script src="lock.js?v=36"></script>
-<script src="safe.js?v=36"></script>
+<script src="saves.js?v=37"></script>
+<script src="app.js?v=37"></script>
+<script src="memory.js?v=37"></script>
+<script src="replies.js?v=37"></script>
+<script src="voice.js?v=37"></script>
+<script src="about.js?v=37"></script>
+<script src="texts.js?v=37"></script>
+<script src="call.js?v=37"></script>
+<script src="lock.js?v=37"></script>
+<script src="safe.js?v=37"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>

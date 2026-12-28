@@ -32,8 +32,8 @@ const dropJob = id => fetch(`/api/reply/${id}`, { method: 'DELETE', keepalive: t
 
 // ---- what the server needs to write the reply
 const forServer = ({ image, ...char }) => (/^data:/.test(image || '') ? char : { ...char, image });
-// The AI reads the last 30 messages. Of older ones only yours are sent along, for the 18+ check.
-const recentMessages = list => list.filter((m, i) => m.role === 'user' || i >= list.length - 30);
+// The newest messages go along in full. Of older ones only yours are sent, for the 18+ check.
+const recentMessages = list => list.filter((m, i) => m.role === 'user' || i >= list.length - READ_BACK);
 
 function chatRequest(charId, p) {
   const char = getAllCharacters().find(c => c.id === charId);
@@ -46,14 +46,18 @@ function chatRequest(charId, p) {
   const isScene = (m, i) => isOpener(m, i) && (!!char.scenario || m.content !== (char.greeting || '').trim());
   const oldPhoto = m => /^\*(\[Scene image generated\]|sends you a photo)\*$/.test(m.content);
   const alone = p.first || p.call;
+  const real = history.filter((m, i) => !isScene(m, i) && !oldPhoto(m));
+  const about = real.slice(-4).map(m => m.content).join(' ');
   return {
     endpoint: '/api/chat',
     char,
     body: {
-      messages: recentMessages(history.filter((m, i) => !isScene(m, i) && !oldPhoto(m)).map(m => ({ role: m.role, content: m.content }))),
+      messages: recentMessages(real.map(m => ({ role: m.role, content: m.content }))),
       character: forServer(history.some(isScene) && !char.scenario ? { ...char, scenario: history.find(isScene).content } : char),
       mode: state.chatMode,
-      memories: state.memories[charId] || '',
+      memories: notesFor(charId, about, p.first ? 2500 : 7000),
+      moments: p.first ? undefined : momentsFor(real),
+      clock: clockFor(real),
       me: aboutMe(),
       first: p.first ? { lastAt: history.at(-1)?.ts, tz: new Date().getTimezoneOffset() } : undefined,
       call: p.call, pickup: p.pickup, nudge: p.nudge,
@@ -73,6 +77,9 @@ function groupRequest(gcId) {
   const gc = state.groupChats[gcId];
   const speakers = gc ? nextSpeakers(gc) : [];
   if (!speakers.length) return null;
+  const about = gc.messages.slice(-4).map(m => m.content).join(' ');
+  // What she knows from your own chat, and what happened in this group.
+  const knows = c => [notesFor(c.id, about, 4000), notesFor(groupKey(gcId), about, 3000)].filter(Boolean).join('\n');
   return {
     endpoint: '/api/group-chat',
     char: speakers[0],
@@ -84,8 +91,10 @@ function groupRequest(gcId) {
       currentCharacter: forServer(speakers[0]),
       mode: state.chatMode,
       me: aboutMe(),
-      memories: state.memories[speakers[0].id] || '',
-      memoriesById: Object.fromEntries(speakers.map(c => [c.id, state.memories[c.id] || ''])),
+      memories: knows(speakers[0]),
+      memoriesById: Object.fromEntries(speakers.map(c => [c.id, knows(c)])),
+      moments: momentsFor(gc.messages),
+      clock: clockFor(gc.messages),
     },
   };
 }
@@ -255,7 +264,7 @@ function deliver(key, p, reply) {
     showToast(`${char.name} texted you${p.first ? '' : ' back'}`);
   }
   updateMemoryIndicator();
-  triggerMemoryExtraction(key);
+  notebook.soon();
 }
 
 function deliverGroup(key, p, reply) {
@@ -270,6 +279,7 @@ function deliverGroup(key, p, reply) {
   if (!onChat(key)) state.unread[key] = true;
   saveState();
   if (finished && p.sent) dropJob(p.id);
+  if (finished) notebook.soon();
   playNotifSound();
   if (onChat(key)) redrawChat(key);
   else { updateMessagesPage(); if (finished) showToast('Your group chat has new messages'); }

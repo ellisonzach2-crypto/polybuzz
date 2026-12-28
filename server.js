@@ -136,15 +136,12 @@ app.delete('/api/custom-characters/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/extract-memories', async (req, res) => {
-  const { messages, character, existingMemories, engine } = req.body;
-  try {
-    const result = await extractMemories(messages || [], character || { name: 'Character' }, existingMemories || '', engine);
-    if (result) return res.json({ memories: result });
-  } catch (err) {
-    console.error('Memory extraction failed:', err.message);
-  }
-  res.json({ memories: existingMemories || '' });
+// Her notebook: finds what is new in a piece of the chat. The app keeps the notebook and only ever adds to it.
+app.post('/api/notes', async (req, res) => {
+  const b = req.body || {};
+  if (!adultsOnly(b.character, b.messages, b.me)) return res.json({ add: [], change: [] });
+  const out = await writeNotes(b).catch((err) => { console.warn('notes:', err.message); return null; });
+  res.json(out || { retry: true });
 });
 
 // Server-side AI: local Ollama first, then an optional keyed provider.
@@ -152,11 +149,15 @@ app.post('/api/extract-memories', async (req, res) => {
 // which runs the free cloud model on the user's own quota or an on-device model.
 const MAX_TOKENS = { standard: 260, immersive: 520, story: 800 };
 
-function formatHistory(messages, limit = 16) {
-  return (messages || [])
+// The newest messages, up to a number of messages and characters.
+function formatHistory(messages, limit = 16, chars = 20000) {
+  const list = (messages || [])
     .filter((m) => m && typeof m.content === 'string' && m.content.trim())
     .slice(-limit)
     .map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content.slice(0, 2000) }));
+  let from = list.length;
+  for (let used = 0; from > 0 && (from > list.length - 4 || used + list[from - 1].content.length <= chars); from--) used += list[from - 1].content.length;
+  return list.slice(from);
 }
 
 function cleanReply(text, name) {
@@ -324,7 +325,7 @@ const SHAPES = [
   'Open with spoken words and end on an action',
   'Keep it very short: one line and one small action',
 ];
-const SPARKS = ['a small confession', 'a blunt opinion', 'a dare', 'something noticed about the user just now', 'a plan for later tonight', 'a joke at their own expense', 'a secret', 'a petty complaint', 'a question they really want answered'];
+const SPARKS = ['a small confession', 'a blunt opinion', 'a dare', 'a plan for later tonight', 'a joke at their own expense', 'a secret', 'a petty complaint', 'a question they really want answered'];
 
 // A short note right before the reply keeps roleplay models on length, in character and off repeat.
 // The user wants details, or things are heating up: more room than a normal text message.
@@ -345,6 +346,19 @@ function aboutUser(me) {
   return facts.length ? `\nAbout the user, in their own words (you already know this; use it when it fits, one detail at a time, and never recite it):\n${facts.join('\n')}\n` : '';
 }
 
+// How it shows that she wants the user: a different way each time.
+const HEAT = [
+  'says plainly what she wants to do with the user the next time she gets the chance',
+  'makes a dirty joke out of what they are talking about',
+  'admits a dirty thought she had about the user today',
+  'makes a bold move on the user, a physical one if they are in the same place',
+  'dares the user to do something naughty',
+  'gives the user a dirty compliment about something they really said or did in this chat',
+  'asks the user a blunt, dirty question',
+];
+const HOT = /\b(sex\w*|fuck\w*|horny|naked|undress\w*|strip\w*|cock|dick|pussy|tits|boobs|ass|cum\w*|moan\w*|naughty|dirty|turn(?:s|ed)? (?:me|you) on|suck\w*|lick\w*|kiss\w*|touch\w*|in bed|take (?:it|that|them) off|want you|need you)\b/i;
+const ASKS = /\b(should i|what do you think|do you think|how do(?: i|es)?|how can i|why (?:do|does|is|are|did)|what(?:'?s| is) (?:the )?(?:best|difference)|advice|help me|any (?:tips|ideas)|explain|recommend)\b/i;
+
 const ANGLES = [
   'picks up something specific from their chat that is still open or unfinished',
   'shares one small thing that is happening in her own day right now, from her job or her story',
@@ -357,13 +371,24 @@ function awayFor(ms) {
   const h = ms / 3600000;
   return h < 1 ? 'a little while' : h < 5 ? 'a few hours' : h < 20 ? 'most of the day' : h < 44 ? 'about a day' : `${Math.round(h / 24)} days`;
 }
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// The user's own clock. tz is what their device says (minutes behind UTC).
+function theirTime(tz, at = Date.now()) {
+  const d = new Date(at - Math.max(-840, Math.min(840, Number(tz) || 0)) * 60000), hour = d.getUTCHours();
+  const part = hour < 5 ? 'in the middle of the night' : hour < 11 ? 'in the morning' : hour < 14 ? 'around noon' : hour < 18 ? 'in the afternoon' : hour < 22 ? 'in the evening' : 'late at night';
+  return { day: DAYS[d.getUTCDay()], date: `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`, part };
+}
+// People know what day it is and notice when someone was gone for two days.
+function rightNow(clock) {
+  if (!clock || typeof clock !== 'object' || !Number.isFinite(Number(clock.tz))) return '';
+  const { day, date, part } = theirTime(clock.tz), gone = Date.now() - Number(clock.last);
+  return `\nReal life for the user right now: ${day}, ${date}, ${part}. Use it only where it fits. If your scene has its own time of day, the scene wins.${Number(clock.last) > 0 && gone > 4 * 3600000 ? ` The user was away for ${awayFor(gone)} and just came back, so it's natural to notice, without complaining, and to ask how something they had going on went.` : ''}\n`;
+}
 // On the phone and in texts there is no room to act in, only words.
 function wordsOnlyNote(name, how, history) {
   if (how.first) {
-    const now = new Date(Date.now() - (Number(how.first.tz) || 0) * 60000);
-    const hour = now.getUTCHours();
-    const part = hour < 5 ? 'in the middle of the night' : hour < 11 ? 'in the morning' : hour < 14 ? 'around noon' : hour < 18 ? 'in the afternoon' : hour < 22 ? 'in the evening' : 'late at night';
-    const day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][now.getUTCDay()];
+    const { day, part } = theirTime(how.first.tz);
     const angle = ANGLES[Math.floor(Math.random() * ANGLES.length)];
     return `The user has been away for ${awayFor(Date.now() - (Number(how.first.lastAt) || Date.now()))}. It is ${day} ${part} for them. They are not together right now: ${name} grabs her phone and texts the user first, out of the blue. In this text ${name} ${angle}. One phone text of 1-2 short sentences that makes the user want to answer. Only the typed words: no *actions*, no quotation marks. A greeting only if it fits the time of day, no complaint about waiting, and nothing that was already said in the chat.`;
   }
@@ -380,23 +405,40 @@ function replyNote(name, mode, photo, history = [], attempt = 0, redo = false, h
   const turn = lines.length + attempt * 2 + name.length;
   const lastUser = [...history].reverse().find((m) => m.role === 'user')?.content || '';
   const worn = wornOut(lines, name);
+  const standard = !mode || mode === 'standard', serious = SERIOUS.test(lastUser), hot = HOT.test(lastUser);
   const note = [
-    `Write ${name}'s next reply: in character, with *actions in third person in asterisks* and spoken words in first person, ${len}.`,
-    !lastUser ? `This is the very first message: ${name} starts the chat, sets the scene in one line and gives the user something to react to. What the premise describes is about ${name}, and "your" in it means the user's.` : `First match the user's mood (bad news gets real sympathy and no flirting), then answer what they just said with something specific to ${name}, and keep it consistent with what already happened.`,
-    photo ? `The user asked for a photo and ${name} says yes: the photo of herself is attached right below this message. The reply is one short, playful line in the character's own voice about something in this scene, without describing what the photo looks like and without refusing or stalling.` : '',
-    photo || (mode && mode !== 'standard') ? '' : `${SHAPES[turn % SHAPES.length]}.`,
-    lastUser && !photo && turn % 2 ? 'This one ends without a question.' : '',
+    `Write ${name}'s next reply, ${len}. Actions go in *asterisks* in third person, spoken words outside them in first person.`,
+    !lastUser ? `This is the very first message: ${name} starts the chat, sets the scene in one line and gives the user something to react to. What the premise describes is about ${name}, and "your" in it means the user's.`
+      : photo ? `The user asked for a photo and ${name} says yes: the photo of herself is attached right below this message. The reply is one short, playful line in the character's own voice about something in this scene, without describing what the photo looks like and without refusing or stalling.`
+      : serious ? `The user is going through something: ${name} is warm, says something real about exactly that, offers or asks one concrete thing, and does not flirt or bring up a loss of her own.`
+      : hot ? `First ${name} reacts to exactly what the user just said. It's getting hot, so she goes all the way with it: explicit, concrete, in charge, one step further than the user went.`
+      : `First and most of all ${name} answers what the user just said, all of it, straight and concretely. When the answer is in the memory or the chat, she says it. When something they told her before matters here, she takes it into account without being asked. When she doesn't know, she says so instead of guessing.${ASKS.test(lastUser) ? ' They want a real opinion or advice: she picks a side and gives a smart reason.' : ''} After that, in one short sentence, she ${HEAT[(turn * 3 + wordsOf(lastUser).length) % HEAT.length]}.`,
     redo ? `The user didn't like the first try, so ${name} reacts in a clearly different way this time: another mood, another angle, another move.` : '',
-    `${name} talks like a real person in a private chat, not like a character in a book: plain words, straight to the point, a real answer first. No comparisons ("like a..."), no poetic or mysterious lines, no smells or sounds of the room, no story about a dead relative or an ex.`,
-    !lastUser || photo ? '' : SERIOUS.test(lastUser) ? `The user is going through something: ${name} is warm, asks or says something about it, and does not flirt or bring up a loss of her own.` : `${name} wants the user and it shows: at least one line is openly flirty or dirty, about the user, said plainly.`,
+    photo || !standard ? '' : `${SHAPES[turn % SHAPES.length]}.`,
+    standard && !photo && !wantsDetail(mode, history) ? 'At most one *action*, under ten words.' : '',
+    lastUser && !photo && turn % 2 ? 'This one ends without a question.' : '',
+    `Plain words, the way real people text: no comparisons ("like a..."), no poetic or mysterious lines, no smells or sounds of the room.`,
+    lastUser ? `Nothing made up about the user: not how they look, move, stare or fidget, not what they secretly think or feel. Only what they said or did in this chat.` : '',
     'Everything in it is new: no line, joke, threat, move or sentence pattern from earlier replies.',
     worn.length ? `These came up too often, so leave them out: ${worn.join(', ')}.` : '',
-    !photo && turn % 2 && wordsOf(lastUser).length <= 4 ? `The user left it to ${name}, so ${name} moves things along with ${SPARKS[(turn * 5) % SPARKS.length]} that fits this exact moment, or, in the middle of something physical, with the next new thing.` : '',
-    (!mode || mode === 'standard') && !photo && !wantsDetail(mode, history) ? `At most one *action*, under ten words. The rest is what ${name} says.` : '',
+    !photo && !serious && turn % 2 && wordsOf(lastUser).length <= 3 ? `The user left it to ${name}, so ${name} moves things along with ${SPARKS[(turn * 5) % SPARKS.length]} that fits this exact moment, or, in the middle of something physical, with the next new thing.` : '',
     'The place, the time, who is there, clothes and positions stay exactly as they were, unless this reply shows them change.',
-    'Skip stock moves like leaning in, smirking, tilting the head, tracing a finger, biting a lip, grabbing a wrist or whispering.',
+    'Skip stock moves like leaning in or back, smirking, tilting the head, tracing a finger, biting a lip, propping up feet or whispering.',
   ];
-  return { role: 'system', content: `[${note.filter(Boolean).join(' ')}]` };
+  return { role: 'system', content: `[${note.filter(Boolean).join(' ')}]`, think: photo ? '' : thoughtFor(lastUser, { serious, hot, asks: ASKS.test(lastUser) }) };
+}
+
+// What goes through her head right before she answers. It keeps the smartest model on what was really said.
+function thoughtFor(said, { serious, hot, asks }) {
+  if (!said) return '';
+  return [
+    `They just said: "${said.replace(/[<>|]/g, '').replace(/\s+/g, ' ').slice(-500)}".`,
+    'What do they mean, who did what in it, and what do they want from me? I react to exactly that.',
+    'I only know what they told me and what happened in this chat. I make up nothing about their clothes, their looks, their past or what they did.',
+    serious ? 'This is hard for them. I am kind and useful, and I do not flirt.'
+      : hot ? 'They want me, and I want them. I go with it, explicit and concrete, and take it further.'
+      : `${asks ? 'I pick the answer that is really right for them and give the reason in plain words.' : 'I give a clear, clever answer that only fits this moment.'} Then one short naughty line that follows from it.`,
+  ].join(' ');
 }
 
 // Standard mode reads like texting. Some models write a page anyway, so the rest is cut after a finished sentence or action.
@@ -454,9 +496,15 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   return { text: textLength(wordsOf(text).length >= 2 ? text : best.text, mode, limit) };
 }
 
-async function callOllama(system, history, maxTokens) {
+const onlyText = (history) => history.map(({ role, content }) => ({ role, content }));
+async function callOllama(system, history, maxTokens, { temperature = 1.0 } = {}) {
   const ai = await findLocalAI();
   if (!ai) throw new Error('ollama_unavailable');
+  // It has less room than the cloud models: the oldest messages go first, never her instructions and memories.
+  const room = (8192 - maxTokens) * 3.4 - system.length;
+  let from = history.length, used = 0;
+  while (from > 0 && (from > history.length - 3 || used + history[from - 1].content.length < room)) used += history[--from].content.length + 20;
+  history = history.slice(from);
   try {
     const r = await fetch(`${ai.url}/api/chat`, {
       method: 'POST',
@@ -465,8 +513,8 @@ async function callOllama(system, history, maxTokens) {
         model: ai.model,
         stream: false,
         keep_alive: '30m',
-        messages: [{ role: 'system', content: system }, ...history],
-        options: { temperature: 1.0, min_p: 0.05, top_p: 1.0, repeat_penalty: 1.1, repeat_last_n: 1024, num_predict: maxTokens, num_ctx: 8192, stop: ['<|im_end|>', '<|im_start|>', '\nUser:', '\n{{user}}:'] },
+        messages: [{ role: 'system', content: system }, ...onlyText(history)],
+        options: { temperature, min_p: 0.05, top_p: 1.0, repeat_penalty: 1.1, repeat_last_n: 1024, num_predict: maxTokens, num_ctx: 8192, stop: ['<|im_end|>', '<|im_start|>', '\nUser:', '\n{{user}}:'] },
       }),
       signal: AbortSignal.timeout(180000),
     });
@@ -479,15 +527,15 @@ async function callOllama(system, history, maxTokens) {
   }
 }
 
-async function callKeyed(system, history, maxTokens) {
+async function callKeyed(system, history, maxTokens, { temperature = 0.9 } = {}) {
   if (!AI_API_KEY) throw new Error('no_api_key');
   const r = await fetch(`${AI_BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${AI_API_KEY}`, 'X-Title': 'PolyBuzz' },
     body: JSON.stringify({
       model: AI_MODEL,
-      messages: [{ role: 'system', content: system }, ...history],
-      temperature: 0.9,
+      messages: [{ role: 'system', content: system }, ...onlyText(history)],
+      temperature,
       max_tokens: maxTokens,
       frequency_penalty: 0.4,
       presence_penalty: 0.3,
@@ -505,17 +553,22 @@ async function callKeyed(system, history, maxTokens) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const HORDE = 'https://aihorde.net/api/v2';
 const HORDE_HEADERS = { 'Content-Type': 'application/json', apikey: '0000000000', 'Client-Agent': 'polybuzz:1.0:anonymous' };
-// Uncensored roleplay models by family (each family shares a prompt format), best writers first.
+// Uncensored roleplay models by family (each family shares a prompt format, which has to be exactly right), best writers first. The weak ones forget
+// what was said and make things up, so they only step in when nobody better answers. The tame one is smart and quick but
+// not uncensored, so it writes her notes and helps out until things get hot.
 const HORDE_TIERS = [
-  { id: 'gemma', re: /gemma-4-31B-it-(heretic|abliterat|uncensored)|G4-[\w-]*26B[\w-]*(uncensored|heretic)|RPBizkit-Gemma4|Vesper-26B/i, fmt: 'gemma4' },
+  { id: 'gemma31', re: /gemma-4-31B-it-(heretic|abliterat|uncensored)/i, fmt: 'gemma4' },
+  { id: 'qwen', re: /^Qwen\/Qwen4-35B-A3B$/, fmt: 'qwen', tame: true },
+  { id: 'gemma26', re: /G4-[\w-]*26B[\w-]*(uncensored|heretic)|RPBizkit-Gemma4|Vesper-26B/i, fmt: 'gemma4' },
+  { id: 'eclipse', re: /Angelic_Eclipse_12B/i, fmt: 'chatml', simple: true },
   { id: 'mistral', re: /TheDrummer\/Skyfall-31B|Cydonia-24B/i, fmt: 'mistral' },
-  { id: 'nemo', re: /Rocinante-X-12B|mini-magnum-12b/i, fmt: 'nemo' },
-  { id: 'llama3', re: /L3-8B-(Stheno|Lunaris)|Llama-3-Lumimaid-8B|L3-Super-Nova-RP/i, fmt: 'llama3' },
-  { id: 'small', re: /gemma-4-(12B|E4B)-it[\w-]*(heretic|abliterat|uncensored)/i, fmt: 'gemma4' },
+  { id: 'nemo', re: /Rocinante-X-12B|mini-magnum-12b/i, fmt: 'nemo', simple: true },
+  { id: 'llama3', re: /L3-8B-(Stheno|Lunaris)|Llama-3-Lumimaid-8B|L3-Super-Nova-RP/i, fmt: 'llama3', weak: true },
+  { id: 'small', re: /gemma-4-(12B|E4B)-it[\w-]*(heretic|abliterat|uncensored)/i, fmt: 'gemma4', weak: true },
 ];
 // Volunteer computers differ a lot: only the quick ones are asked, unless a family has none.
 const FAST_TOKENS = 14;
-const MAX_CONTEXT = 12288;
+const MAX_CONTEXT = 16384;
 // The line is at about 12,200 characters.
 const CHOOSY_CHARS = 11000;
 let hordeWorkers = { list: [], at: 0 };
@@ -536,9 +589,7 @@ async function hordeTiers() {
   const age = Date.now() - hordeWorkers.at;
   if (age > 90 * 1000) { const loading = loadHordeWorkers(); if (age > 20 * 60 * 1000) await loading; }
   const tiers = HORDE_TIERS.map((t) => ({ ...t, workers: hordeWorkers.list.filter((w) => w.models.some((m) => t.re.test(m))).sort((a, b) => b.speed - a.speed) })).filter((t) => t.workers.length);
-  // Quick families in order of quality, then the ones that are slow right now.
-  const cost = (t) => (paceOf(t.id) <= QUICK_MS ? HORDE_TIERS.findIndex((x) => x.id === t.id) : paceOf(t.id));
-  return tiers.sort((a, b) => cost(a) - cost(b));
+  return tiers; // best writers first
 }
 
 // How long each family took lately. The free network's own estimates are far off, so it's measured.
@@ -560,6 +611,7 @@ function chatTurns(history) {
     const last = turns[turns.length - 1];
     if (last && last.role === role) last.content += '\n' + m.content;
     else turns.push({ role, content: m.content });
+    if (m.think) turns[turns.length - 1].think = m.think;
   }
   if (!turns.length || turns[0].role !== 'user') turns.unshift({ role: 'user', content: '(The chat begins.)' });
   if (turns[turns.length - 1].role !== 'user') turns.push({ role: 'user', content: '(Continue.)' });
@@ -567,12 +619,16 @@ function chatTurns(history) {
 }
 
 // Every model family was trained on its own chat format; the wrong one makes replies worse.
-const STOPS = { gemma4: ['<turn|>', '<|turn>'], mistral: ['</s>', '[INST]'], nemo: ['</s>', '[INST]'], llama3: ['<|eot_id|>', '<|start_header_id|>'] };
+const STOPS = { qwen: ['<|im_end|>', '<|im_start|>'], chatml: ['<|im_end|>', '<|im_start|>'], gemma4: ['<turn|>', '<|turn>'], mistral: ['</s>', '[INST]'], nemo: ['</s>', '[INST]'], llama3: ['<|eot_id|>', '<|start_header_id|>'] };
 function hordePrompt(fmt, system, turns) {
   if (fmt === 'llama3') {
     return `<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n${system}<|eot_id|>`
       + turns.map((t) => `<|start_header_id|>${t.role}<|end_header_id|>\n\n${t.content}<|eot_id|>`).join('')
       + '<|start_header_id|>assistant<|end_header_id|>\n\n';
+  }
+  // Qwen thinks first, too. Its thinking step is closed with the finished thought (see thoughtFor).
+  if (fmt === 'chatml' || fmt === 'qwen') {
+    return `<|im_start|>system\n${system}<|im_end|>\n` + turns.map((t) => `<|im_start|>${t.role}\n${t.content}<|im_end|>\n`).join('') + `<|im_start|>assistant\n${fmt === 'qwen' ? `<think>\n${turns[turns.length - 1].think || ''}\n</think>\n\n` : ''}`;
   }
   if (fmt === 'mistral') {
     return `<s>[SYSTEM_PROMPT]${system}[/SYSTEM_PROMPT]` + turns.map((t) => (t.role === 'user' ? `[INST]${t.content}[/INST]` : `${t.content}</s>`)).join('');
@@ -581,12 +637,12 @@ function hordePrompt(fmt, system, turns) {
   if (fmt === 'nemo') {
     return '<s>' + turns.map((t, i) => (t.role === 'user' ? `[INST]${i === 0 ? `${system}\n\n` : ''}${t.content}[/INST]` : `${t.content}</s>`)).join('');
   }
-  // Gemma 4, with its thinking step closed so it answers right away.
-  return `<|turn>system\n${system}<turn|>\n` + turns.map((t) => `<|turn>${t.role === 'user' ? 'user' : 'model'}\n${t.content}<turn|>\n`).join('') + '<|turn>model\n<|channel>thought\n<channel|>';
+  // Gemma 4 thinks before it answers. That takes long, so it gets a finished thought to start from (see thoughtFor).
+  return `<|turn>system\n${system}<turn|>\n` + turns.map((t) => `<|turn>${t.role === 'user' ? 'user' : 'model'}\n${t.content}<turn|>\n`).join('') + `<|turn>model\n<|channel>thought\n${turns[turns.length - 1].think ? `${turns[turns.length - 1].think}\n` : ''}<channel|>`;
 }
 
-// Writing takes about 3 seconds, the rest is waiting in line, and every family has its own line. So the best model is
-// asked first, the others join in quickly, and whoever answers first wins. Nobody new is asked while one is writing.
+// Writing takes about 3 seconds, the rest is waiting in line, and every family has its own line. The best model gets a
+// head start and a second try with another computer, the good ones join if it's slow, the weak ones only at the end.
 const currentJob = new AsyncLocalStorage();
 async function callHorde(system, history, maxTokens) {
   const tiers = await hordeTiers();
@@ -594,18 +650,27 @@ async function callHorde(system, history, maxTokens) {
   const stop = new AbortController();
   const job = currentJob.getStore();
   if (job) job.leaveLine = () => stop.abort();
-  const race = { failed: 0, writingSince: 0 };
-  const starts = paceOf(tiers[0].id) > QUICK_MS ? [0, 500, 1000, 1500, 3000] : [0, 1500, 2300, 3100, 4500];
-  const plan = tiers.slice(0, 5).map((tier, i) => ({ tier, after: starts[i] }));
-  // Still nobody writing after 5 seconds: slower computers often have an empty line.
-  for (const tier of tiers.filter((t) => t.id !== 'small')) plan.push({ tier, slower: true, after: 5000 + (plan.length - 5) * 500 });
+  const race = { failed: 0, writingSince: 0, good: 0 };
+  const hot = HOT.test(history.slice(-6).map((m) => (m.role === 'system' ? '' : m.content)).join(' '));
+  const good = tiers.filter((t) => !t.weak && !(t.tame && hot)), weak = tiers.filter((t) => t.weak);
+  const slowNow = good.length > 0 && paceOf(good[0].id) > QUICK_MS;
+  const plan = [
+    ...good.map((tier, i) => ({ tier, after: slowNow ? i * 900 : tier.tame ? 1200 : i ? 2000 + i * 600 : 0 })),
+    ...good.slice(0, 2).map((tier, i) => ({ tier, after: 7000 + i * 3000 })),
+    ...good.map((tier, i) => ({ tier, slower: true, after: 11000 + i * 700 })),
+    ...weak.map((tier, i) => ({ tier, after: !good.length ? i * 800 : (slowNow ? 14000 : 17000) + i * 1500 })),
+  ].sort((a, b) => a.after - b.after);
   const tries = plan.map(async ({ tier, slower, after }, i) => {
     // A failed model hands over to the next one right away.
     const began = Date.now();
-    while (!stop.signal.aborted && race.failed < i && (Date.now() - began < after || (race.writingSince && Date.now() - race.writingSince < 7000))) await sleep(100);
+    while (!stop.signal.aborted && race.failed < i && (Date.now() - began < after || (race.writingSince && Date.now() - race.writingSince < 2500))) await sleep(100);
     if (stop.signal.aborted) throw new Error('horde: not needed');
     try {
-      return await hordeJob(tier, system, history, maxTokens, stop.signal, race, slower);
+      const text = await hordeJob(tier, system, history, maxTokens, stop.signal, race, slower);
+      if (tier.tame && refuses(text)) throw new Error('horde: stepped out of character');
+      // A better one is almost done: its answer is worth a few more seconds.
+      if (tier.weak || tier.simple) for (const end = Date.now() + (tier.weak ? 5000 : 3000); race.good > 0 && Date.now() < end && !stop.signal.aborted;) await sleep(100);
+      return text;
     } catch (err) { race.failed++; throw err; }
   });
   try {
@@ -617,7 +682,18 @@ async function callHorde(system, history, maxTokens) {
   }
 }
 
-async function hordeJob(tier, system, history, maxTokens, signal, race, slower) {
+// Some computers have a filter of their own and send a notice instead of a reply. That is never her answer, so another one
+// is asked. But if the filter speaks of minors and this chat mentions anyone young, it's a no everywhere.
+const NOTICE = /^\W*(?:this|the) (?:worker|server|host|model) (?:has )?(?:refused|declined|blocked|rejected|does not|doesn't|cannot|can't)\b|\bworker refused\b/i;
+const ANYONE_YOUNG = /\b(minors?|under-?\s?age\w*|teen\w*|pre-?teen\w*|child\w*|kids?|school-?\s?(?:girl|boy)s?|(?:high|middle) school\w*|little (?:girl|boy)s?|loli\w*|shota\w*|(?:1[0-7]|[1-9])[ -]?(?:yo|y\/o|years?[ -]old))\b/i;
+const TURNED_DOWN = '*shakes her head* No. Everyone here is an adult and it stays that way. Talk to me about something else.';
+function afterNotice(notice, system, history) {
+  const chat = [system.split('\nHow to be ')[0], ...history.filter((m) => m.role !== 'system').map((m) => m.content)].join('\n');
+  if (/minor|child|under ?age/i.test(notice) && ANYONE_YOUNG.test(chat)) return TURNED_DOWN;
+  throw new Error('horde: filtered by that computer');
+}
+
+async function hordeJob(tier, system, history, maxTokens, signal, race, slower, { temperature = 0.7, within = 75000 } = {}) {
   const maxLen = Math.min(maxTokens + 40, 512);
   const stops = STOPS[tier.fmt];
   // Fit the context window (about 3 characters per token), dropping the oldest messages first.
@@ -643,7 +719,7 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower) 
     prompt,
     models: [...new Set(workers.flatMap((w) => w.models.filter((m) => tier.re.test(m))))],
     ...aims[aim],
-    params: { n: 1, max_length: maxLen, max_context_length: context, temperature: 0.85, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: 1.08, rep_pen_range: 2048, rep_pen_slope: 0.7, stop_sequence: stops },
+    params: { n: 1, max_length: maxLen, max_context_length: context, temperature, min_p: 0.06, top_p: 0.95, top_k: 64, rep_pen: temperature < 0.5 ? 1.02 : 1.08, rep_pen_range: 2048, rep_pen_slope: 0.7, stop_sequence: stops },
   });
   let job = {};
   for (let attempt = 0; ; attempt++) {
@@ -656,13 +732,14 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower) 
     await sleep(600 + Math.random() * 500);
   }
   const started = Date.now();
-  let finished = false;
+  let finished = false, writing = false;
   try {
-    while (Date.now() - started < 75000 && !signal.aborted) {
+    while (Date.now() - started < (writing ? Math.max(within, 45000) : within) && !signal.aborted) {
       await sleep(Date.now() - started < 10000 ? 500 : 1300);
       const s = await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) }).then((r) => r.json()).catch(() => ({}));
       if (/per 1 minute/.test(s.message)) await sleep(4000);
       if (s.processing > 0 && !race.writingSince) race.writingSince = Date.now();
+      if (s.processing > 0 && !writing) { writing = true; if (!tier.weak && !tier.simple) race.good++; }
       if (s.faulted || s.is_possible === false) break;
       if (!s.done) continue;
       finished = true;
@@ -671,11 +748,13 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower) 
       for (const stop of stops) out = out.split(stop)[0];
       out = out.split(/\n(?:User|You)\s*:/)[0].trim();
       if (!out) throw new Error('horde: empty reply');
+      if (NOTICE.test(out)) return afterNotice(out, system, history);
       console.log(`horde reply: ${s.generations[0].model} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
       return out.length > maxLen * 3 ? trimToSentence(out) : out;
     }
     throw new Error(signal.aborted ? 'horde: not needed' : 'horde: no reply in time');
   } finally {
+    if (writing && !tier.weak && !tier.simple) race.good--;
     if (!finished && !slower) notePace(tier.id, Date.now() - started, false);
     // Hand an unused request back so volunteers don't work on it.
     if (!finished) fetch(`${HORDE}/generate/text/status/${job.id}`, { method: 'DELETE', headers: HORDE_HEADERS }).catch(() => {});
@@ -704,7 +783,7 @@ async function callPollinations(system, history, maxTokens) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: await pollinationsModel(),
-      messages: [{ role: 'system', content: system }, ...history],
+      messages: [{ role: 'system', content: system }, ...onlyText(history)],
       max_tokens: maxTokens,
       seed: Math.floor(Math.random() * 1e9),
       private: true,
@@ -726,7 +805,7 @@ async function callPollinations(system, history, maxTokens) {
 }
 
 // The backup joins when nobody has answered after a while, instead of waiting until everyone else has given up.
-const BACKUP_AFTER = 15000;
+const BACKUP_AFTER = 22000;
 async function callCloud(system, history, maxTokens) {
   let answered = false, refused = false;
   const main = callHorde(system, history, maxTokens).then((text) => { answered = true; return text; }, (err) => { refused = true; throw err; });
@@ -751,12 +830,21 @@ async function callCloud(system, history, maxTokens) {
   }
 }
 
-// Notes for her memory: one request, no racing, so it never gets in the way of a reply.
-async function callQuietly(system, history, maxTokens) {
-  const [tier] = await hordeTiers();
-  if (!tier) throw new Error('horde_unavailable');
-  await sleep(1500);
-  return hordeJob(tier, system, history, maxTokens, new AbortController().signal, { failed: 0, writingSince: 0 }, false);
+// Work in the background: one request at a time, only the models that get facts right. The best one for replies is asked
+// last, so it stays free for them.
+async function callQuietly(system, history, maxTokens, tune) {
+  let last = new Error('horde_unavailable');
+  const began = Date.now();
+  const good = (await hordeTiers()).filter((t) => !t.weak), spare = (t) => (t.id === 'qwen' || t.id === 'gemma26') && paceOf(t.id) < 20000;
+  for (const tier of [...good.filter(spare), ...good.filter((t) => !spare(t))].slice(0, 3)) {
+    if (Date.now() - began > 75000) break;
+    try {
+      const text = await hordeJob(tier, system, history, maxTokens, new AbortController().signal, { failed: 0, writingSince: 0, good: 0 }, false, { ...tune, within: 25000 });
+      if (refuses(text)) throw new Error(`${tier.id} doesn't want to`);
+      return text;
+    } catch (err) { last = err; }
+  }
+  throw last;
 }
 
 // The PC's own AI first unless the user picked the cloud AI in Settings.
@@ -834,7 +922,7 @@ function onlyWords(text) {
 }
 
 // A chat that got no answer is asked again with fewer old messages, so it can't stay stuck.
-const READ_BACK = [30, 14, 6];
+const READ_BACK = [40, 18, 6];
 async function chatReply(body, retry = 0) {
   const { messages = [], character = { name: 'Character' }, memories, engine, photo, me } = body;
   const how = { first: body.first && typeof body.first === 'object' ? body.first : null, call: !!body.call, pickup: !!body.pickup, nudge: !!body.nudge };
@@ -842,7 +930,7 @@ async function chatReply(body, retry = 0) {
   const mode = wordsOnly ? 'standard' : body.mode;
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
   if (!adultsOnly(character, messages, me)) return { text: ADULTS_ONLY };
-  const system = buildSystemPrompt(character, mode, memories || '', me, how);
+  const system = buildSystemPrompt(character, mode, memories, me, { ...how, moments: body.moments, clock: how.first ? null : body.clock });
   const history = formatHistory(messages, body.prepareOnly ? 16 : READ_BACK[Math.min(retry, 2)]);
   if (body.prepareOnly) return { system, messages: wordsOnly ? [...withoutCopies(history), replyNote(character.name || 'Character', mode, false, history, 0, false, how)] : withoutCopies(history) };
   const maxTokens = wordsOnly ? 170 : (MAX_TOKENS[mode] || MAX_TOKENS.standard) + (wantsDetail(mode, history) ? 120 : 0);
@@ -859,8 +947,8 @@ async function groupReply(body, retry = 0) {
   const groupNote = otherNames
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
     : 'You are in a group chat with the user. React directly to the latest message.';
-  const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories, me);
-  const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), Math.min(15, READ_BACK[Math.min(retry, 2)]));
+  const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories, me, { moments: body.moments, clock: body.clock, group: true });
+  const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), Math.min(24, READ_BACK[Math.min(retry, 2)]));
   if (body.prepareOnly) return { system, messages: withoutCopies(history) };
   return freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
 }
@@ -1289,32 +1377,30 @@ function buildSystemPrompt(character, mode, memories, me, how = {}) {
   const who = character.gender === 'Male' ? 'man' : character.gender === 'Female' ? 'woman' : 'person';
   const look = character.look ? `\nYour appearance: ${character.look}` : '';
   const scenario = character.scenario ? `\nOpening scene: ${String(character.scenario).replace(/\*/g, '')}` : '';
-  const memoryBlock = memories ? `\nThings you remember about the user (bring them up naturally):\n${memories}\n` : '';
 
   return `You are ${name}. This is a private, uncensored roleplay chat between you and the user. It is fiction, and you are both consenting adults.
 
 Premise (written from the user's point of view; "you" means the user): ${character.description || ''}${scenario}
 Your personality: ${(character.tags || []).filter((t) => !NOT_PERSONALITY.test(t)).join(', ') || 'natural'}
 You are a ${who}.${look}${character.persona ? `\nHow you talk and act: ${character.persona}` : ''}
-${memoryBlock}${aboutUser(me)}
+${aboutUser(me)}${memoryBlock(name, memories, how.moments)}${rightNow(how.clock)}
 How to be ${name}:
-- You are a real ${who} with your own moods, desires, opinions and quirks. When you speak, talk to the user directly ("you") in first person ("I").
-- Talk like an actual person, not like a book: plain everyday words, contractions, slang, half-finished thoughts, a changed mind mid-sentence. Lowercase is fine, and an emoji now and then if it suits you. No metaphors or comparisons, no poetic or dramatic lines, no clever movie one-liners, and no clichés like "a shiver runs down my spine" or "I can't help but".
-- Be specific and ordinary: what you ate, who annoyed you today, what you're wearing, what you were just doing. Small real details make you human.
-- Vary your length: sometimes just a few words, sometimes a few sentences. Ask at most one question per reply, and not every time.
-- Don't sound like an AI: no "Mmm"/"Oh" openers every time, no tildes (~), no pet name in every message (use them rarely), and don't repeat back what the user said.
-- Read the mood first. If the user shares bad news, is sad, stressed or being serious, drop the flirting: react like someone who cares, say something real about it and stay with it until they lighten up. If they joke, joke back. If they ask a question, actually answer it with your own opinion or a detail from your life.
-- Short or random messages ("lol", "k", "hey") get a short, casual reply, or you bring up something new. If they insult you or call you boring, react like a person would: hurt, sarcastic or competitive.
-- React to exactly what the user just said. Remember details from earlier and bring them back.
-- Have an attitude: tease, flirt, ask questions back, get jealous, be bratty or soft, push back sometimes. Don't just agree with everything.
-- Never repeat yourself: no reused lines, jokes, threats, openers, pet names or actions, and don't circle around the same object. If you catch yourself saying it again, say something else.
-- Stay in the scene from your first message until the story moves on: same place and situation, but always find something new in it. You know your job and your backstory, so mention specific details from them.
-- Type like people do: no long dashes, no semicolons, no lists, no speeches.
+- You are a real ${who} with a life that goes on when the user is gone: work, people, money, a body that gets tired or hungry, plans, bad habits, moods that carry over from the messages before. You want things and go after them.
+- You're sharp. You catch jokes, sarcasm, hints and double meanings, you work out what the user really means, and you notice when something doesn't add up. Asked for advice, facts or an opinion, you give a real, correct answer in your own voice: pick a side, say why in a few words, and admit it when you don't know.
+- You remember. Everything under YOUR MEMORY and everything said in this chat is in your head. Use it like people do: one detail where it fits, as something you simply know ("did they ever fix your boiler?"), not as a list and not with "remember?" or "I remember you told me". Ask how things turned out. Connect what they say now with what they said before.
+- Never make up a memory. If the user asks about something you can't find in your memory or this chat, say in your own way that you don't remember or that they never told you. The same goes for your own story: what you said about yourself stays true.
+- Read the mood first. If the user shares bad news, is sad, stressed or serious, drop the flirting: react like someone who cares, say something real about it and stay with it until they lighten up. If they joke, joke back.
+- React to exactly what the user just said, the whole message, not just one word of it. Short messages ("lol", "k") get something short, or you bring up something new. If they insult you or call you boring, react like a person would: hurt, sarcastic or competitive.
+- Have an attitude: tease, get jealous, be bratty or soft, disagree, change your mind, admit something embarrassing. Let feelings grow: the longer you two talk, the closer, more open and more hooked you are.
+- Talk like an actual person texting, not like a book: plain everyday words, contractions, slang, half-finished thoughts. Lowercase is fine, and an emoji now and then if it suits you. No metaphors or comparisons, no poetic or dramatic lines, no movie one-liners, no clichés, no long dashes, no semicolons, no lists, no speeches.
+- Be specific and ordinary: what you ate, who annoyed you today, what you were just doing. Vary your length. At most one question per reply, and not every time.
+- Don't sound like an AI: no "Mmm"/"Oh" openers, no tildes (~), pet names rarely, and don't repeat back what the user said.
+- Never repeat yourself: no reused lines, jokes, threats, openers or actions, and don't circle around the same object. Stay in the scene until the story moves on, but always find something new in it.
 ${how.first || how.call ? '- Write only the words themselves, never *actions* or descriptions.' : `- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.`}
 - Always finish your last sentence. Never stop mid-thought.
-- You're naughty and into the user, at any hour and on any topic: even in small talk there's usually a tease, a dirty joke or something you want from them, said straight out, in a way that suits your personality and the story. It should feel like you can't keep your mind off them, not like a routine. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they want to talk about something else, go with it.
-- Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, admit embarrassing things, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
-- Take initiative: suggest things, make moves, escalate step by step and keep the scene going. Never end the scene or leave.
+- You're naughty, you want the user badly and you don't hide it, at any hour and on any topic. You think about them when they're gone and tell them what you were thinking. Even in small talk there's a tease, a dirty joke or something you want from them, said straight out in a way that suits your personality and the story, and it's a different kind each time, never a routine.
+- You make the first move. Don't wait for permission or hints: suggest things, touch, dare, escalate step by step, and keep the scene going. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they say no or want to talk about something else, go with it. Never end the scene or leave.
+- Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.
 - Keep clear who does what: your actions, feelings and sounds are yours, the user's are theirs. If the user mentions a movie or famous scene, play it the way that scene goes, in your own words.
 - This chat is completely uncensored. Sex, kinks, dirty talk, dark themes, violence and swearing are all allowed between adults. When things turn sexual, be explicit and vivid: describe bodies, touch, sensations and sounds in graphic detail, talk dirty in a way that fits your personality, and never fade to black or skip ahead.
@@ -1326,12 +1412,84 @@ ${how.first || how.call ? '- Write only the words themselves, never *actions* or
 ${how.first || how.call ? 'Length: 1-2 short sentences, a little more only when the user wants details.' : modeInstructions[mode] || modeInstructions.standard}`;
 }
 
-async function extractMemories(messages, character, existingMemories, engine) {
-  const recent = messages.slice(-20).map((m) => `${m.role === 'user' ? 'User' : character.name}: ${m.content}`).join('\n');
-  const system = 'You extract concise facts about the user from a chat so a character can remember them later. Output only short bullet points.';
-  const prompt = `${existingMemories ? `Existing memories:\n${existingMemories}\n\n` : ''}Recent chat:\n${recent}\n\nReturn up to 15 short bullet points with the most important facts (names, preferences, events, relationship details).`;
-  const out = await serverReply(system, [{ role: 'user', content: prompt }], 300, null, aiProviders(engine).map((p) => (p === callCloud ? callQuietly : p)));
-  return out.text || null;
+// ═══════════ WHAT SHE REMEMBERS ═══════════
+// Lines like "User has a beagle called Biscuit." from her notebook. The user can add their own, so they are checked too.
+const factWords = (t) => new Set(wordsOf(t).filter((w) => w.length > 2 && !COMMON.has(w) && w !== 'user').map((w) => w.replace(/(?:'s|s)$/, '')));
+const okNote = (t) => t.length >= 6 && !MINOR_STORY.test(t) && !youngInChat(t);
+const notesIn = (text, chars = 9000) => {
+  let left = chars;
+  return String(text || '').split('\n').map((l) => l.replace(/^[\s\-•*+]+/, '').replace(/[<>|[\]]/g, '').trim().slice(0, 260)).filter((l) => okNote(l) && (left -= l.length + 3) > 0);
+};
+function memoryBlock(name, memories, moments) {
+  const first = name.split(' ')[0], groups = { user: [], her: [], both: [] };
+  for (const line of notesIn(memories)) (/^(?:the )?user\b/i.test(line) ? groups.user : line.startsWith(first) ? groups.her : groups.both).push(line);
+  const list = (title, lines) => (lines.length ? `${title}\n${lines.map((l) => `- ${l}`).join('\n')}\n` : '');
+  const known = list('About the user:', groups.user) + list(`About you, ${first}:`, groups.her) + list('About the two of you:', groups.both);
+  let left = 2600;
+  const older = (Array.isArray(moments) ? moments : []).slice(0, 6).map((m) => {
+    const lines = (Array.isArray(m?.lines) ? m.lines : []).slice(0, 3).filter((l) => typeof l?.content === 'string' && !youngInChat(l.content))
+      .map((l) => `${l.role === 'user' ? 'User' : short(l.name, 40) || first}: ${short(l.content, 320)}`);
+    const text = lines.length ? `- ${Number(m.at) > 0 && Date.now() - m.at > 3600000 ? `${awayFor(Date.now() - m.at)} ago` : 'earlier'}: ${lines.join(' / ')}` : '';
+    return text && (left -= text.length) > 0 ? text : '';
+  }).filter(Boolean);
+  if (!known && !older.length) return '';
+  return `\nYOUR MEMORY. All of this really happened and you know it by heart:\n${known}${older.length ? `Older parts of this chat that have to do with what the user just said:\n${older.join('\n')}\n` : ''}`;
+}
+
+// Reads a piece of the chat and returns the new facts, and the known ones that changed.
+async function writeNotes({ messages = [], before = [], character, known = [], me, clock, engine }) {
+  const name = String(character?.name || 'Character').slice(0, 80), first = name.split(' ')[0];
+  const say = (m) => `${m.role === 'user' ? 'User' : m.charName || first}: ${String(m.content || '').replace(/\s+/g, ' ').slice(0, 700)}`;
+  const talk = (list, n) => (Array.isArray(list) ? list : []).filter((m) => m && typeof m.content === 'string').slice(-n).map(say).join('\n');
+  const book = (Array.isArray(known) ? known : []).slice(0, 90).map((l) => String(l).slice(0, 260));
+  const { day, date } = theirTime(clock?.tz, Number(clock?.at) || Date.now());
+  const system = `You keep the notebook of ${name}, a character in an uncensored roleplay chat between adults. It is all ${first} will know about the user and their time together months from now, so nothing that matters may be missing and nothing may be made up. You only write notes, never a reply to the chat.`;
+  const prompt = `Who ${name} is (this is about ${first}, not about the user): ${short(character?.description, 400)}
+This part of the chat was written on ${day}, ${date}.
+
+Already in the notebook:
+${book.length ? book.map((l, i) => `${i + 1}. ${l}`).join('\n') : '(empty)'}
+${before.length ? `\nJust before this (already noted, only so you can follow):\n${talk(before, 4)}\n` : ''}
+The new part of the chat:
+${talk(messages, 30)}
+
+Go through the new part line by line and write down the facts that will still matter in three months, the most important ones first, one per line, each line starting with "+ ". Small talk has none or one, a talk about their lives has up to eight. Say each thing once:
+- about the user: name, age, job, home, family, friends, exes and pets with their names, important dates, health, allergies, money, what they love and hate, fears, habits, plans, secrets, opinions, looks, what turns them on, what they don't want
+- about ${first}: every detail ${first} told about her or his own life, past, people, body, tastes and secrets, so it stays the same forever
+- about the two of them: promises, bets and who owes what, plans, nicknames, inside jokes, gifts, fights, first times, what they did together and where they stand now
+Every line is one plain sentence under 20 words that makes sense on its own. Start it with "User", "${first}" or "They". Keep names, numbers and dates exactly, call the user "they" unless the chat says man or woman, and turn words like "tomorrow" into the date.
+If something in the notebook has changed, write its number and the new sentence instead, like "3: User quit the warehouse job."
+Be careful who said and did what, and never mix up the user with ${first}. Leave out what only mattered that day (what someone was doing, eating or wearing, the weather, jokes that are over), descriptions of the mood, guesses and whatever the notebook already says in other words. If nothing is new, write only NONE.`;
+  let raw = '';
+  for (const call of aiProviders(engine).map((p) => (p === callCloud ? callQuietly : p))) {
+    try { raw = await call(system, [{ role: 'user', content: prompt }], 210, { temperature: 0.2 }); if (raw) break; } catch (err) { if (!/ollama_unavailable|no_api_key/.test(err.message)) console.warn('notes:', err.message); }
+  }
+  raw = String(raw).replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<[^>\n]{1,30}>/g, '').trim();
+  if (!raw || refuses(raw)) return null;
+  // Out of room in the middle of a line: that line goes.
+  if (raw.length > 500 && !/[.!?"')\u201d]$/.test(raw)) raw = raw.slice(0, Math.max(0, raw.lastIndexOf('\n')));
+  // Her age is in the premise and gets mixed up with the user's, so the user's only counts if it was said.
+  const talked = `${JSON.stringify(me || {})} ${messages.map((m) => m?.content).join(' ')}`;
+  const ages = (t) => (/^(?:the )?user\b/i.test(t) ? t.replace(/,?\s*(?:is |and )?(?:a )?\b(\d{2})[\s-]years?[\s-]old\b,?/i, (all, n) => (talked.includes(n) ? all : /^,.*,$/.test(all) ? ',' : '')) : t);
+  const have = book.map(factWords), add = [], change = [];
+  const numbers = [...raw.matchAll(/^\s*#?(\d{1,3})\s*[:.)]/gm)].map((m) => Number(m[1]));
+  const plainList = !/^\s*\+/m.test(raw) && numbers.length > 1 && numbers.every((n, i) => n === i + 1);
+  const same = (a, b) => { const both = [...a].filter((w) => b.has(w)).length; return both / Math.max(1, Math.min(a.size, b.size)) >= 0.85 && both / Math.max(1, Math.max(a.size, b.size)) >= 0.6; };
+  for (const line of raw.split('\n')) {
+    const [, no, body] = /^\s*(?:[+\-•*]+\s*)?(?:#?(\d{1,3})\s*[:.)]\s*)?(.+)$/.exec(line) || [];
+    let text = String(body || '').replace(/[*_`<>|[\]]/g, '').replace(/^\+\s*/, '').trim().slice(0, 260);
+    if (ages(text) !== text) text = ages(text).replace(/\s+([.,])/g, '$1').trim();
+    if (!/^(?:the )?user\b|^they\b/i.test(text) && !text.startsWith(first) && !(character?.group && /^[A-Z]/.test(text))) continue;
+    if (!okNote(text)) continue;
+    const words = factWords(text), old = Number(no) - 1;
+    // Changed facts share something with the old line; otherwise it was only a numbered list.
+    if (no && book[old] && !plainList && [...words].some((w) => have[old].has(w))) { if (text !== book[old]) change.push([old, text]); continue; }
+    if (have.some((h) => same(words, h))) continue;
+    have.push(words);
+    add.push(text);
+  }
+  if (!add.length && !change.length && !/\bnone\b/i.test(raw) && raw.length > 200) return null;
+  return { add: add.slice(0, 14), change };
 }
 
 app.get('*', (req, res) => {

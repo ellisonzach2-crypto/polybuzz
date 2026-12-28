@@ -166,6 +166,7 @@ function unite(data, { sync = false, older = false } = {}) {
       state.customCharacters = state.customCharacters.filter(c => !isGone(`char:${c.id}`));
       state.past = state.past.filter(p => !isGone(`past:${p.id}`));
       state.favorites = state.favorites.filter(f => !isGone(`fav:${f}`));
+      for (const key of Object.keys(state.memories)) keptNotes(key);
     }
   }
   const back = key => { if (state.gone[key] > 0) state.gone[key] = -Date.now(); };
@@ -177,6 +178,9 @@ function unite(data, { sync = false, older = false } = {}) {
     if (!theirs.length || (theirs.length <= 1 && mine.length)) continue;
     const same = talked(mine) && chatKey(id, mine) === chatKey(id, theirs);
     if (isGone(chatKey(id, theirs), sync ? lastTs(theirs) : 0)) { if (sync) continue; theirs = asNewChat(theirs); }
+    // Both notebooks become one below, so the one that has read further counts.
+    const read = Math.min(Number(plain(data.noted)[id]) || 0, theirs.length);
+    if (same && read > (state.noted[id] || 0)) { state.noted[id] = read; changed = true; }
     if (same && older) continue;
     const all = joinChats(mine, theirs);
     if (same) {
@@ -191,11 +195,17 @@ function unite(data, { sync = false, older = false } = {}) {
     if (!all) continue;
     if (mine.length) cancelReply(id);
     state.chats[id] = all;
-    const memory = plain(data.memories)[id];
-    if (typeof memory === 'string' && memory && memory !== state.memories[id]) state.memories[id] = (all === theirs ? memory : [memory, state.memories[id]].filter(Boolean).join('\n')).slice(0, 4000);
-    state.memoryMsgCount[id] = all === theirs ? Number(plain(data.memoryMsgCount)[id]) || all.length : all.length;
+    if (!same) state.noted[id] = all === theirs ? read : 0;
     if (talked(all)) chats++;
     changed = true;
+  }
+
+  for (const [key, text] of Object.entries(plain(data.memories))) {
+    // Notes from before version 37 were often wrong: those chats are read again instead.
+    if (typeof text !== 'string' || !okId(key.replace(/^group:/, '')) || (!data.noted && talked(plain(data.chats)[key]))) continue;
+    const lines = text.split('\n');
+    if (!sync) for (const l of lines) back(noteKey(key, l.replace(/^[\s\-•*+]+/, '').trim()));
+    if (joinNotes(key, lines, { sync: true })) changed = true;
   }
 
   const have = new Set(state.customCharacters.map(c => c.id));
@@ -211,6 +221,7 @@ function unite(data, { sync = false, older = false } = {}) {
   for (const [id, g] of Object.entries(plain(data.groupChats))) {
     if (!g || !okId(id) || !Array.isArray(g.messages) || !Array.isArray(g.characters) || lastTs(g.messages) <= lastTs(state.groupChats[id]?.messages) || (sync && isGone(`group:${id}`, lastTs(g.messages)))) continue;
     if (state.groupChats[id]) cancelReply(groupKey(id));
+    state.noted[groupKey(id)] = Math.min(Number(plain(data.noted)[groupKey(id)]) || 0, g.messages.length);
     state.groupChats[id] = { ...g, title: String(g.title || ''), messages: okMessages(g.messages), characters: g.characters.filter(c => c && typeof c.name === 'string' && okId(c.id || '')).map(okCharacter) };
     back(`group:${id}`);
     chats++;
@@ -241,11 +252,14 @@ function setAside(charId, why) {
   const list = state.chats[charId] || [];
   const char = why === 'character' ? state.customCharacters.find(c => c.id === charId) : undefined;
   cancelReply(charId);
-  if (talked(list) || char) state.past.unshift({ id: newJobId().slice(0, 14), key: charId, name: nameOf(charId), at: Date.now(), why, list: talked(list) ? list : [], memory: state.memories[charId], char });
+  if (talked(list) || char) state.past.unshift({ id: newJobId().slice(0, 14), key: charId, name: nameOf(charId), at: Date.now(), why, list: talked(list) ? list : [], memory: state.memories[charId], noted: state.noted[charId], char });
   else photoStore.remove(list);
   if (talked(list)) state.gone[chatKey(charId, list)] = Math.max(Date.now(), lastTs(list));
   delete state.chats[charId];
   delete state.unread[charId];
+  delete state.noted[charId];
+  // In a new chat she still knows you. After deleting the chat she doesn't.
+  if (why !== 'new') for (const line of notesOf(charId)) dropNote(charId, line);
 }
 
 async function bringBack(pastId) {
@@ -261,8 +275,11 @@ async function bringBack(pastId) {
     // The chat that is there now takes its place under "Earlier chats".
     setAside(item.key, 'new');
     state.chats[item.key] = asNewChat(item.list);
-    if (item.memory) state.memories[item.key] = item.memory;
-    state.memoryMsgCount[item.key] = item.list.length;
+    const lines = String(item.memory || '').split('\n').map(l => l.replace(/^[\s\-•*+]+/, '').trim()).filter(Boolean);
+    for (const l of lines) if (state.gone[noteKey(item.key, l)]) state.gone[noteKey(item.key, l)] = -Date.now();
+    // Without a count the notes are from before version 37: the chat is read again.
+    if (item.noted) joinNotes(item.key, lines);
+    state.noted[item.key] = item.noted || 0;
   }
   state.past = state.past.filter(p => p !== item);
   state.gone[`past:${item.id}`] = Date.now();

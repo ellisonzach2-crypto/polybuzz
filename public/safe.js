@@ -90,7 +90,9 @@ const safe = {
     return {
       app: 'polybuzz-safe', version: 1,
       chats: Object.fromEntries(Object.entries(state.chats).filter(([, list]) => talked(list))),
-      groupChats: state.groupChats, memories: state.memories, memoryMsgCount: state.memoryMsgCount, favorites: [...state.favorites].sort(), me: state.me || {},
+      groupChats: state.groupChats, noted: state.noted,
+      memories: Object.fromEntries(Object.keys(state.memories).map(k => [k, notesOf(k).sort().join('\n')]).filter(([, text]) => text)),
+      favorites: [...state.favorites].sort(), me: state.me || {},
       customCharacters: state.customCharacters.map(c => (small && /^data:/.test(c.image || '') ? { ...c, image: '' } : c)).sort(byId),
       past: small ? [] : [...state.past].sort(byId), gone: state.gone,
     };

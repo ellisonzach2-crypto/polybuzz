@@ -1121,7 +1121,7 @@ let state = {
   pending: {}, // replies still being written, see replies.js
   unread: {},
   memories: {},
-  memoryMsgCount: {},
+  noted: {}, // how much of each chat is in her notebook, see memory.js
   groupChats: {},
   currentGroupChat: null
 };
@@ -1197,7 +1197,7 @@ function loadState() {
       state.chatMode = parsed.chatMode || state.chatMode;
       state.favorites = parsed.favorites || [];
       state.memories = parsed.memories || {};
-      state.memoryMsgCount = parsed.memoryMsgCount || {};
+      state.noted = parsed.noted || {};
       state.groupChats = parsed.groupChats || {};
       state.savedAt = parsed.savedAt || 0;
       state.me = parsed.me || {};
@@ -1207,6 +1207,8 @@ function loadState() {
       state.gone = parsed.gone && typeof parsed.gone === 'object' ? parsed.gone : {};
       state.past = (Array.isArray(parsed.past) ? parsed.past : []).filter(p => p?.id && p.key && Array.isArray(p.list)).map(p => ({ ...p, list: tidyMessages(p.list) }));
       for (const key of Object.keys(state.chats)) state.chats[key] = tidyMessages(state.chats[key]);
+      // Notes from before version 37 were often wrong. Those chats are read again from the start.
+      if (!parsed.noted) for (const key of Object.keys(state.memories)) if (talked(state.chats[key])) delete state.memories[key];
       for (const [key, gc] of Object.entries(state.groupChats)) {
         if (!gc || !Array.isArray(gc.characters)) { delete state.groupChats[key]; continue; }
         gc.messages = tidyMessages(gc.messages);
@@ -1235,7 +1237,7 @@ function saveState() {
     settings: state.settings,
     favorites: state.favorites,
     memories: state.memories,
-    memoryMsgCount: state.memoryMsgCount,
+    noted: state.noted,
     groupChats: state.groupChats,
     pending: state.pending,
     unread: state.unread,
@@ -1730,14 +1732,14 @@ async function saveEdit(i, value) {
   if (!text || takingPhoto || messages[i]?.role !== 'user') return;
   cancelReply(charId);
   // Going far back would throw away a lot of the story, so the way it was is kept under "Earlier chats".
-  if (messages.slice(i + 1).filter(m => m.role === 'user').length > 1) state.past.unshift({ id: newJobId().slice(0, 14), key: charId, name: nameOf(charId), at: Date.now(), why: 'edit', list: [...messages], memory: state.memories[charId] });
+  if (messages.slice(i + 1).filter(m => m.role === 'user').length > 1) state.past.unshift({ id: newJobId().slice(0, 14), key: charId, name: nameOf(charId), at: Date.now(), why: 'edit', list: [...messages], memory: state.memories[charId], noted: state.noted[charId] });
   else photoStore.remove(messages.slice(i + 1));
   const before = chatKey(charId, messages);
   messages.splice(i + 1);
   messages[i] = { role: 'user', content: text, ts: Date.now() };
   if (chatKey(charId, messages) !== before) state.gone[before] = Date.now();
-  // Memories are collected every few messages, counted from here again.
-  state.memoryMsgCount[charId] = Math.min(state.memoryMsgCount[charId] || 0, messages.length);
+  // The notebook goes on from here.
+  state.noted[charId] = Math.min(state.noted[charId] || 0, i);
   saveState();
   renderMessages();
   scrollToBottom();
@@ -2116,50 +2118,6 @@ function generateCharacterReply(charId, redoOf = null) {
   askForReply(charId, redoOf ? { redoOf, first: redoOf.first, call: redoOf.call } : {});
 }
 
-async function triggerMemoryExtraction(charId) {
-  const msgs = state.chats[charId] || [];
-  const lastCount = state.memoryMsgCount[charId] || 0;
-  if (msgs.length - lastCount < 8) return;
-
-  state.memoryMsgCount[charId] = msgs.length;
-  saveState();
-
-  try {
-    const char = getAllCharacters().find(c => c.id === charId);
-    const res = await fetch('/api/extract-memories', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        characterId: charId,
-        messages: msgs.slice(-20).map(({ role, content }) => ({ role, content })),
-        character: char && forServer(char),
-        existingMemories: state.memories[charId] || '',
-        engine: aiEngine()
-      })
-    });
-    const data = await res.json();
-    if (data.memories) {
-      state.memories[charId] = data.memories;
-      saveState();
-      updateMemoryIndicator();
-    }
-  } catch {}
-}
-
-function updateMemoryIndicator() {
-  const indicator = document.getElementById('memory-indicator');
-  if (!indicator || !state.currentCharacter) return;
-  const mem = state.memories[state.currentCharacter.id];
-  if (mem) {
-    const bulletCount = (mem.match(/^[-•*]/gm) || []).length;
-    indicator.textContent = `${bulletCount} memories`;
-    indicator.title = mem;
-    indicator.style.display = 'inline-flex';
-  } else {
-    indicator.style.display = 'none';
-  }
-}
-
 function updateBadge() {
   const badge = document.getElementById('msg-badge');
   const count = Object.keys(state.chats).filter(k => state.chats[k]?.length > 0).length;
@@ -2424,7 +2382,7 @@ function bindEvents() {
   document.getElementById('chat-new-btn').addEventListener('click', () => {
     if (!state.currentCharacter) return;
     const charId = state.currentCharacter.id, keeps = talked(state.chats[charId]);
-    if (keeps && !confirm(`Start a new chat with ${state.currentCharacter.name}?\n\nThis one is kept: you can bring it back under Messages.`)) return;
+    if (keeps && !confirm(`Start a new chat with ${state.currentCharacter.name}?\n\nThis one is kept: you can bring it back under Messages. ${state.currentCharacter.name.split(' ')[0]} still knows everything about you.`)) return;
     setAside(charId, 'new');
     state.chats[charId] = [];
     const opener = openingLine(state.currentCharacter);
@@ -2747,7 +2705,7 @@ async function makeBackup() {
   }
   return {
     app: 'polybuzz-backup', version: 1, savedAt: Date.now(), me: state.me,
-    chats: state.chats, groupChats: state.groupChats, memories: state.memories, memoryMsgCount: state.memoryMsgCount,
+    chats: state.chats, groupChats: state.groupChats, memories: state.memories, noted: state.noted,
     favorites: state.favorites, customCharacters: state.customCharacters, past: state.past, photos
   };
 }
