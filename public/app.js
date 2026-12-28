@@ -1143,6 +1143,7 @@ async function init() {
   await oldPcChats().catch(() => {});
   tidyPast();
   await safe.start();
+  pcLink.start().catch(() => {});
 }
 
 // The first versions of the PC app kept chats in a file next to the app. They come over once.
@@ -1544,7 +1545,7 @@ function navigateTo(page) {
   document.body.dataset.page = page;
   setDrawer(false);
   state.currentPage = page;
-  if (page === 'settings') herTexts.sync();
+  if (page === 'settings') { herTexts.sync(); pcLink.show(); }
   place.remember(page);
 }
 
@@ -1630,7 +1631,7 @@ function openChat(characterId) {
   place.putDraft(document.getElementById('chat-input'), characterId);
   // Phones: a box that is focused by the app instead of your finger doesn't open the keyboard, not even when you tap it.
   if (!char.readOnly && !matchMedia('(pointer: coarse)').matches) document.getElementById('chat-input').focus();
-  checkServerAI().then(() => postJSON('/api/warm', { engine: aiEngine() })).catch(() => {});
+  checkServerAI().then(async () => postJSON('/api/warm', { engine: aiEngine(), pc: await pcLink.line() || undefined })).catch(() => {});
   // A character without a written opener (most custom ones) starts the chat herself.
   if (!state.chats[characterId].length && !isWaiting(characterId)) generateCharacterReply(characterId);
 }
@@ -1844,7 +1845,7 @@ function typewriterEffect(container, text, charImg, charName, callback) {
   let html = '';
   let partIdx = 0;
   const esc = ch => ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
-  const perTick = Math.max(1, Math.ceil(plainParts.length / 120));
+  const perTick = Math.max(1, Math.ceil(plainParts.length / 30));
 
   function typeNext() {
     if (partIdx >= plainParts.length) {
@@ -1867,7 +1868,7 @@ function typewriterEffect(container, text, charImg, charName, callback) {
     setTimeout(typeNext, 14);
   }
 
-  setTimeout(typeNext, 300);
+  typeNext();
   return bubbleDiv;
 }
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PolyBuzz | AI Character Chat</title>
 <script>try { if (localStorage.getItem('polybuzz-lock')) document.documentElement.classList.add('locked'); } catch {}</script>
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=38">
 <link rel="manifest" href="/api/safe-code/manifest.json" crossorigin="use-credentials">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
@@ -405,13 +405,18 @@
             <button class="mode-btn engine-btn" data-engine="device">On-device (unfiltered)</button>
           </div>
           <div class="engine-help">
-            <p><b>PC AI</b>: appears when you run the PolyBuzz PC app. A 12B uncensored roleplay model runs on your own graphics card: the most human-like option, unlimited and private.</p>
-            <p><b>Cloud</b>: free, uncensored and fast (usually a few seconds), on any device with nothing to download. It runs a large open model on a community network of volunteer GPUs.</p>
+            <p><b>PC AI</b>: appears when you run the PolyBuzz PC app. An uncensored roleplay model runs on your own graphics card: the fastest option (about a second), unlimited and private.</p>
+            <p><b>Cloud</b>: free and uncensored (usually about ten seconds), on any device with nothing to download. It runs a large open model on a community network of volunteer GPUs.</p>
             <p id="help-device"><b>On-device</b>: runs the uncensored Hermes 3 model inside your browser. Free and unlimited with no filters, and your chats stay private. She only answers while the app is open. Needs Chrome or Edge on a PC with a good graphics card; the model downloads once.</p>
           </div>
           <div id="device-options" class="device-options">
             <label for="device-model" class="settings-desc">On-device model</label>
             <select id="device-model" class="device-model"></select>
+          </div>
+          <div class="pc-link" id="pc-link">
+            <h4>Fast replies from your PC</h4>
+            <label class="safe-row" id="pc-link-row" hidden><input type="checkbox" id="pc-link-toggle" /> <span>This PC answers my phone too</span></label>
+            <p class="settings-desc" id="pc-link-status" role="status">Checking…</p>
           </div>
           <div class="ai-status-card">
             <div class="ai-status-dot"></div>
@@ -558,16 +563,17 @@
   <button type="button" class="lock-link" id="lock-forgot">Forgot your code?</button>
 </div>
 
-<script src="saves.js?v=37"></script>
-<script src="app.js?v=37"></script>
-<script src="memory.js?v=37"></script>
-<script src="replies.js?v=37"></script>
-<script src="voice.js?v=37"></script>
-<script src="about.js?v=37"></script>
-<script src="texts.js?v=37"></script>
-<script src="call.js?v=37"></script>
-<script src="lock.js?v=37"></script>
-<script src="safe.js?v=37"></script>
+<script src="saves.js?v=38"></script>
+<script src="app.js?v=38"></script>
+<script src="memory.js?v=38"></script>
+<script src="replies.js?v=38"></script>
+<script src="voice.js?v=38"></script>
+<script src="about.js?v=38"></script>
+<script src="texts.js?v=38"></script>
+<script src="call.js?v=38"></script>
+<script src="lock.js?v=38"></script>
+<script src="safe.js?v=38"></script>
+<script src="pc.js?v=38"></script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>

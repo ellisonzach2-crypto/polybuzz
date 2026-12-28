@@ -102,7 +102,7 @@ function groupRequest(gcId) {
 const requestFor = (key, p) => (key.startsWith('group:') ? groupRequest(key.slice(6)) : chatRequest(key, p));
 
 async function sendJob(key, id, body, signal, again) {
-  const json = JSON.stringify({ ...body, id, key, engine: aiEngine() === 'local' ? 'local' : 'cloud', push: notifications.subscription || undefined, hideName: hideNames() || undefined });
+  const json = JSON.stringify({ ...body, id, key, pc: await pcLink.line() || undefined, engine: aiEngine() === 'local' ? 'local' : 'cloud', push: notifications.subscription || undefined, hideName: hideNames() || undefined });
   // keepalive lets the message out even if the app is closed this very second (browsers allow that up to 64 KB).
   // Some phone browsers can't always do that, so a second try is sent the normal way.
   const res = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: !again && new Blob([json]).size < 60000, signal });

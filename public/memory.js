@@ -140,9 +140,10 @@ const notebook = {
     const small = ({ role, charName, content }) => ({ role, charName, content: String(content).slice(0, 700) });
     const words = piece.map(m => m.content).join(' ');
     const known = notesFor(key, words, 6000).split('\n').filter(Boolean);
+    const pc = await pcLink.line() || undefined;
     const res = await fetch('/api/notes', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(130000),
-      body: JSON.stringify({ messages: piece.map(small), before: list.slice(Math.max(0, from - 4), from).map(small), character: char, known, me: aboutMe(), clock: { tz: new Date().getTimezoneOffset(), at: piece.at(-1).ts }, engine: aiEngine() === 'local' ? 'local' : 'cloud' }),
+      body: JSON.stringify({ pc, messages: piece.map(small), before: list.slice(Math.max(0, from - 4), from).map(small), character: char, known, me: aboutMe(), clock: { tz: new Date().getTimezoneOffset(), at: piece.at(-1).ts }, engine: aiEngine() === 'local' ? 'local' : 'cloud' }),
     });
     const out = res.ok ? await res.json() : { retry: true };
     // The chat was changed or cleared in the meantime: it is read again from where it is now.

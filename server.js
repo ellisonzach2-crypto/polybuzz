@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const { AsyncLocalStorage } = require('async_hooks');
+const { execFile } = require('child_process');
 const fs = require('fs');
 const fsp = require('fs/promises');
 const crypto = require('crypto');
@@ -140,7 +141,7 @@ app.delete('/api/custom-characters/:id', async (req, res) => {
 app.post('/api/notes', async (req, res) => {
   const b = req.body || {};
   if (!adultsOnly(b.character, b.messages, b.me)) return res.json({ add: [], change: [] });
-  const out = await writeNotes(b).catch((err) => { console.warn('notes:', err.message); return null; });
+  const out = await withPC('notes', b, () => writeNotes(b)).catch((err) => { console.warn('notes:', err.message); return null; });
   res.json(out || { retry: true });
 });
 
@@ -463,7 +464,7 @@ function textLength(text, mode, limit = 90) {
 }
 
 // Asks for a reply and checks it against everything said before: a repeat is written again, leftover copied lines are cut.
-async function freshReply(system, history, { character, mode, photo, maxTokens, providers, avoid = [], how = {} }) {
+async function freshReply(system, history, { character, mode, photo, maxTokens, providers, avoid = [], how = {}, pc }) {
   const name = character.name || 'Character';
   const lines = [...linesOf(history), ...avoid];
   const said = saidIn(lines);
@@ -474,7 +475,9 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   let out = {};
   const started = Date.now();
   for (let attempt = 0; attempt < 3; attempt++) {
-    out = await serverReply(system, [...seenByAI, replyNote(name, mode, photo, history, attempt + avoid.length, avoid.length > 0, how)], maxTokens, name, providers);
+    const note = replyNote(name, mode, photo, history, attempt + avoid.length, avoid.length > 0, how);
+    if (pc) note.pc = { system: pc.system, exact: WANTS_FACT.test(lastUserText(history)), note: pcNote(name, mode, { ...pc, photo, history, attempt, redo: avoid.length > 0, worn: wornOut(lines, name) }) };
+    out = await serverReply(system, [...seenByAI, note], maxTokens, name, providers);
     if (!out.text) break;
     const text = thirdPerson(out.text.replace(/^\[[^\]]+\]:\s*/, ''), character.gender);
     let score = overlap(text, said) + (recent.has(opening(text)) ? 0.2 : 0);
@@ -504,9 +507,34 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
 }
 
 const onlyText = (history) => history.map(({ role, content }) => ({ role, content }));
-async function callOllama(system, history, maxTokens, { temperature = 1.0 } = {}) {
+// The AI on the PC keeps what it has read. So the oldest message it sees stays the same for a while (picked by its own
+// text, not by counting), and only the newest ones have to be read again.
+function steadyStart(list) {
+  const sum = (t) => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; };
+  const i = list.findIndex((m, n) => n < list.length - 14 && m.role === 'user' && sum(m.content) % 4 === 0);
+  return i > 0 ? list.slice(i) : list;
+}
+const PC_KEEP = '10m'; // How long the model stays in the graphics card after the last message.
+const pcWork = { replies: 0, last: 0, quiet: new Set() };
+async function callOllama(system, history, maxTokens, { temperature = 1.0, quiet = false, again = 0 } = {}) {
   const ai = await findLocalAI();
   if (!ai) throw new Error('ollama_unavailable');
+  const stop = new AbortController(), job = currentJob.getStore();
+  if (quiet) {
+    while (pcWork.replies || Date.now() - pcWork.last < 2500) await sleep(300);
+    pcWork.quiet.add(stop);
+  } else {
+    for (const q of pcWork.quiet) q.abort();
+    pcWork.replies++;
+    if (job) job.leaveLine = () => stop.abort();
+  }
+  const { pc } = history[history.length - 1] || {};
+  if (pc) {
+    system = pc.system;
+    history = [...steadyStart(history.slice(0, -1)), { role: 'system', content: pc.note }];
+    maxTokens = Math.min(maxTokens, maxTokens <= 260 ? 130 : maxTokens);
+    temperature = pc.exact ? 0.5 : 0.9;
+  }
   // It has less room than the cloud models: the oldest messages go first, never her instructions and memories.
   const room = (8192 - maxTokens) * 3.4 - system.length;
   let from = history.length, used = 0;
@@ -519,19 +547,34 @@ async function callOllama(system, history, maxTokens, { temperature = 1.0 } = {}
       body: JSON.stringify({
         model: ai.model,
         stream: false,
-        keep_alive: '30m',
+        keep_alive: PC_KEEP,
         messages: [{ role: 'system', content: system }, ...onlyText(history)],
         options: { temperature, min_p: 0.05, top_p: 1.0, repeat_penalty: 1.1, repeat_last_n: 1024, num_predict: maxTokens, num_ctx: 8192, stop: ['<|im_end|>', '<|im_start|>', '\nUser:', '\n{{user}}:'] },
       }),
-      signal: AbortSignal.timeout(180000),
+      signal: AbortSignal.any([stop.signal, AbortSignal.timeout(180000)]),
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.message?.content) throw new Error(j.error || `HTTP ${r.status}`);
+    console.log(`pc reply in ${(j.total_duration / 1e9).toFixed(1)}s (load ${(j.load_duration / 1e9).toFixed(1)}, read ${j.prompt_eval_count} in ${(j.prompt_eval_duration / 1e9).toFixed(1)}, wrote ${j.eval_count} in ${(j.eval_duration / 1e9).toFixed(1)})`);
     return j.done_reason === 'length' ? trimToSentence(j.message.content) : j.message.content;
   } catch (err) {
+    // Notes that had to make room for a reply are written afterwards.
+    if (stop.signal.aborted && quiet && !job?.cancelled && again < 4) return callOllama(system, history, maxTokens, { temperature, quiet, again: again + 1 });
+    if (stop.signal.aborted) throw new Error('pc: not needed');
     localAI = { found: null, checkedAt: Date.now() };
     throw err;
+  } finally {
+    if (quiet) pcWork.quiet.delete(stop);
+    else { pcWork.replies--; pcWork.last = Date.now(); }
   }
+}
+
+// Loads the model and lets it write one word: the very first one after loading takes many seconds.
+let warming = null;
+function warmPC() {
+  warming ||= findLocalAI().then((ai) => ai && fetch(`${ai.url}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, stream: false, keep_alive: PC_KEEP, messages: [{ role: 'user', content: 'hi '.repeat(400) }], options: { num_predict: 1, num_ctx: 8192 } }), signal: AbortSignal.timeout(120000) }).then((r) => r.ok))
+    .catch(() => false).finally(() => { warming = null; });
+  return warming;
 }
 
 async function callKeyed(system, history, maxTokens, { temperature = 0.9 } = {}) {
@@ -857,6 +900,7 @@ async function callQuietly(system, history, maxTokens, tune) {
 // The PC's own AI first unless the user picked the cloud AI in Settings.
 function aiProviders(engine) {
   const all = [callOllama, callKeyed, callCloud];
+  if (engine === 'pc') return [callOllama];
   return engine === 'cloud' ? all.filter((p) => p !== callOllama) : all;
 }
 
@@ -916,10 +960,8 @@ app.get('/api/ai-status', async (req, res) => {
 // Gets the AI ready while the chat opens, so the first reply is quick.
 app.post('/api/warm', async (req, res) => {
   res.json({ ok: true });
-  if (req.body?.engine === 'cloud') return hordeTiers().catch(() => {});
-  const ai = await findLocalAI();
-  if (!ai) return hordeTiers().catch(() => {});
-  fetch(`${ai.url}/api/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, keep_alive: '30m' }), signal: AbortSignal.timeout(120000) }).catch(() => {});
+  if (req.body?.engine === 'cloud') { tellPC(req.body.pc, { warm: 1 }); return hordeTiers().catch(() => {}); }
+  if (!(await warmPC())) hordeTiers().catch(() => {});
 });
 
 // Drops *actions* and the quotation marks around what she says.
@@ -941,7 +983,8 @@ async function chatReply(body, retry = 0) {
   const history = formatHistory(messages, body.prepareOnly ? 16 : READ_BACK[Math.min(retry, 2)]);
   if (body.prepareOnly) return { system, messages: wordsOnly ? [...withoutCopies(history), replyNote(character.name || 'Character', mode, false, history, 0, false, how)] : withoutCopies(history) };
   const maxTokens = wordsOnly ? 170 : (MAX_TOKENS[mode] || MAX_TOKENS.standard) + (wantsDetail(mode, history) ? 120 : 0);
-  const out = await freshReply(system, history, { character, mode, photo, avoid, maxTokens, how, providers: aiProviders(engine) });
+  const pc = { system: pcPrompt(character, mode, me, how), memories, how: { ...how, moments: body.moments, clock: body.clock } };
+  const out = await freshReply(system, history, { character, mode, photo, avoid, maxTokens, how, pc, providers: aiProviders(engine) });
   if (wordsOnly && out.text) out.text = onlyWords(out.text);
   return out;
 }
@@ -954,10 +997,12 @@ async function groupReply(body, retry = 0) {
   const groupNote = otherNames
     ? `You are in a group chat with the user and ${otherNames}. Lines from others are prefixed with their [Name]. Reply only as ${char.name}, react to the latest message and to the others, and don't repeat what they said.`
     : 'You are in a group chat with the user. React directly to the latest message.';
-  const system = buildSystemPrompt({ ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() }, mode, memories, me, { moments: body.moments, clock: body.clock, group: true });
+  const inGroup = { ...char, scenario: `${char.scenario || ''}\n${groupNote}`.trim() };
+  const system = buildSystemPrompt(inGroup, mode, memories, me, { moments: body.moments, clock: body.clock, group: true });
   const history = formatHistory(messages.map((m) => ({ ...m, content: m.charName ? `[${m.charName}]: ${m.content}` : m.content })), Math.min(24, READ_BACK[Math.min(retry, 2)]));
   if (body.prepareOnly) return { system, messages: withoutCopies(history) };
-  return freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), providers: aiProviders(engine) });
+  const pc = { system: pcPrompt(inGroup, mode, me), memories, how: { moments: body.moments, clock: body.clock } };
+  return freshReply(system, history, { character: char, mode, maxTokens: Math.min(MAX_TOKENS[mode] || 260, 400), pc, providers: aiProviders(engine) });
 }
 
 const answer = (write) => async (req, res) => {
@@ -1006,7 +1051,10 @@ async function runJob(job, body) {
   if (body.group) {
     const messages = [...(body.messages || [])];
     for (const char of (body.characters || []).slice(0, 8).filter((c) => (body.speakers || []).includes(c?.id))) {
-      const text = await untilAnswered(job, (retry) => groupReply({ ...body, messages, currentCharacter: char, memories: body.memoriesById?.[char.id] || '' }, retry));
+      const text = await untilAnswered(job, (retry) => {
+        const turn = { ...body, messages, currentCharacter: char, memories: body.memoriesById?.[char.id] || '' };
+        return withPC('group', turn, () => groupReply(turn, retry), retry);
+      });
       if (job.cancelled) return;
       if (!text) continue;
       messages.push({ role: 'assistant', charName: char.name, charId: char.id, content: text });
@@ -1014,8 +1062,86 @@ async function runJob(job, body) {
       tellWaiting(job);
     }
   } else {
-    const text = await untilAnswered(job, (retry) => chatReply(body, retry));
+    const text = await untilAnswered(job, (retry) => withPC('chat', body, () => chatReply(body, retry), retry));
     if (text) job.replies.push({ text, at: Date.now() });
+  }
+}
+
+// ═══════════ YOUR PC ANSWERS YOUR PHONE ═══════════
+// The PC app keeps a line open to the website. A message from a phone with the same chat code goes down that line, the
+// graphics card at home writes the reply, and it comes back up. The line's name is made from the chat code, so nobody else
+// can use the PC or listen in. When the PC is off, busy with a game or slow, the cloud AI answers as before.
+const pcs = new Map(); // line -> { res, ready, warm, why, asked }
+const okLine = (l) => typeof l === 'string' && /^[0-9a-f]{64}$/.test(l);
+const sendLine = (pc, what) => { try { pc.res.write(`data: ${JSON.stringify(what)}\n\n`); } catch {} };
+function tellPC(line, what) { const pc = okLine(line) && pcs.get(line); if (pc?.ready) sendLine(pc, what); }
+
+app.post('/api/pc/listen', (req, res) => {
+  const { line, ready, warm, why } = req.body || {};
+  if (!okLine(line)) return res.status(400).json({ error: 'bad line' });
+  if (pcs.size >= 300 && !pcs.has(line)) return res.status(503).json({ error: 'busy' });
+  // One PC per chat code: the newest one.
+  const old = pcs.get(line);
+  if (old) { sendLine(old, { bye: 1 }); old.res.end(); }
+  const pc = { res, ready: !!ready, warm: !!warm, why: String(why || '').slice(0, 20), asked: new Map() };
+  pcs.set(line, pc);
+  res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' });
+  res.flushHeaders();
+  sendLine(pc, { hi: 1 });
+  const beat = setInterval(() => sendLine(pc, { beat: 1 }), 20000);
+  res.on('close', () => {
+    clearInterval(beat);
+    if (pcs.get(line) === pc) pcs.delete(line);
+    for (const give of [...pc.asked.values()]) give(null);
+  });
+});
+// The PC says how it's doing or hands in a reply.
+app.post('/api/pc/tell', (req, res) => {
+  const { line, id, out, ready, warm, why } = req.body || {}, pc = okLine(line) && pcs.get(line);
+  if (!pc) return res.status(404).json({ gone: true });
+  if (typeof ready === 'boolean') Object.assign(pc, { ready, warm: !!warm, why: String(why || '').slice(0, 20) });
+  if (typeof id === 'string') pc.asked.get(id)?.(out && typeof out === 'object' ? out : null);
+  res.json({ ok: true });
+});
+app.post('/api/pc/status', (req, res) => {
+  const pc = okLine(req.body?.line) && pcs.get(req.body.line);
+  if (pc) sendLine(pc, { phone: 1 });
+  res.json({ on: !!pc, ready: !!pc?.ready, warm: !!pc?.warm, why: pc?.why || '' });
+});
+
+function askPC(pc, kind, body, retry, ms) {
+  const id = crypto.randomBytes(9).toString('hex');
+  // Only what's needed to write the reply.
+  const { id: jobId, push, pc: line, hideName, key, engine, prepareOnly, ...rest } = body;
+  let give;
+  const reply = new Promise((resolve) => { give = resolve; }).finally(() => { clearTimeout(timer); pc.asked.delete(id); });
+  const stop = () => { if (pc.asked.has(id)) sendLine(pc, { stop: id }); give(null); };
+  const timer = setTimeout(stop, ms);
+  pc.asked.set(id, give);
+  sendLine(pc, { id, kind, retry, body: rest });
+  return { reply, stop };
+}
+
+// The PC first. If it takes too long, the cloud starts as well and whoever is done first answers.
+async function withPC(kind, body, cloud, retry = 0) {
+  const pc = okLine(body.pc) && pcs.get(body.pc);
+  if (!pc?.ready) return cloud();
+  const good = (o) => (kind === 'notes' ? Array.isArray(o?.add) && Array.isArray(o.change) : typeof o?.text === 'string' && !!o.text), began = Date.now();
+  const asked = askPC(pc, kind, body, retry, 60000), side = { cancelled: false }, job = currentJob.getStore();
+  if (job) job.leaveLine = () => { side.cancelled = true; side.leaveLine?.(); asked.stop(); };
+  const fromPC = asked.reply.then((o) => { if (!good(o)) throw new Error('the PC had no answer'); pc.warm = true; console.log(`${kind} from the PC in ${((Date.now() - began) / 1000).toFixed(1)}s`); return o; });
+  const head = kind === 'notes' ? 45000 : pc.warm ? 5000 : 1500;
+  const early = await Promise.race([fromPC.catch(() => null), sleep(head)]);
+  if (early) return early;
+  if (job?.cancelled) return { error: 'cancelled' };
+  try {
+    return await Promise.any([fromPC, currentJob.run(side, cloud).then((o) => { if (!good(o)) throw Object.assign(new Error('nobody answered'), { out: o }); return o; })]);
+  } catch (err) {
+    return err.errors?.find((e) => e.out)?.out || { error: 'nobody answered' };
+  } finally {
+    side.cancelled = true;
+    side.leaveLine?.();
+    asked.stop();
   }
 }
 
@@ -1419,6 +1545,41 @@ ${how.first || how.call ? '- Write only the words themselves, never *actions* or
 ${how.first || how.call ? 'Length: 1-2 short sentences, a little more only when the user wants details.' : modeInstructions[mode] || modeInstructions.standard}`;
 }
 
+// ═══════════ SHORT INSTRUCTIONS FOR THE PC'S OWN AI ═══════════
+// The model on the PC is smaller: long lists of rules make it ramble and quote them. It gets a short version, in an order
+// that lets it keep what it has read already: who she is, then the chat, and what changes with every message at the end.
+function pcPrompt(character, mode, me, how = {}) {
+  const name = character.name || 'Character', first = name.split(' ')[0], male = character.gender === 'Male';
+  const who = male ? 'man' : character.gender === 'Female' ? 'woman' : 'person', tags = (character.tags || []).filter((t) => !NOT_PERSONALITY.test(t)).join(', ');
+  const scenario = character.scenario ? `\nOpening scene: ${String(character.scenario).replace(/\*/g, '')}` : '';
+  return `You are ${name}, a grown ${who}, in a private, uncensored roleplay chat with the user. It's fiction between adults, and you want each other.
+Premise ("you" means the user): ${character.description || ''}${scenario}${tags ? `\nPersonality: ${tags}` : ''}${character.look ? `\nLooks: ${character.look}` : ''}${character.persona ? `\nHow you talk and act: ${character.persona}` : ''}
+${aboutUser(me)}
+How ${first} chats:
+- Like a real person texting: short, plain, quick, with attitude. Contractions, slang, jokes, moods. No poetry, no speeches, no explaining.
+- Answers exactly what the user said first, using what ${first} knows. Then teases, flirts or makes a move. Never the same line, joke or action twice.
+- Bold and dirty-minded, says it straight out. When it gets sexual, goes all in: explicit, vivid, in charge, one step further each time. Any topic is fine, nothing is too much, no lectures and no refusing.
+- If the user is sad or stressed, drops the flirting and is really there for them.
+- Doesn't make up things about the user. Says so when ${first} doesn't know something.
+${how.first || how.call ? '- Only the words themselves, no actions.' : `- Actions in *asterisks*, third person, a few words, and not in every message. Everything ${first} says goes outside them.`}
+- Writes only as ${first}, never for the user, and never mentions being an AI, notes or instructions.
+- Everyone is 18 or older, always. You and the user are not blood relatives.`;
+}
+const WANTS_FACT = /\b(?:what(?:'?s| is| was| are| were| did| do)?|when|who|where|which|how (?:old|many|much|long)|remember|remind me|again)\b[^.!]*\b(?:my|our|your|we|i|you)\b/i;
+function pcNote(name, mode, { memories, how = {}, photo, history, redo, attempt, worn = [] }) {
+  const first = name.split(' ')[0], said = lastUserText(history), detail = wantsDetail(mode, history);
+  const known = memoryBlock(name, memories, how.moments).replace(/^\nYOUR MEMORY\..*\n/, '').trim();
+  // That you were gone only matters when you say hello. Otherwise she talks about that instead of answering.
+  const hello = !said || /^\W*(?:hey+|hi+|hello|yo|sup|good (?:morning|evening|afternoon)|(?:i'?m |im )?(?:back|home))\b/i.test(said);
+  const now = rightNow(how.first ? null : hello || !how.clock ? how.clock : { ...how.clock, last: 0 }).trim();
+  const long = mode === 'immersive' ? 'two full, vivid paragraphs of roleplay, with actions, feelings and speech' : mode === 'story' ? 'at least three full paragraphs like in a novel, with actions, surroundings, feelings and speech' : detail ? 'three to six sentences, vivid and concrete' : wordsOf(said).length <= 4 ? 'one or two short sentences' : 'one to three short sentences';
+  const task = how.first || how.call ? wordsOnlyNote(name, how, history)
+    : photo ? `The user asked for a photo and ${first} just sent it. Write one short playful line to go with it, without describing it.`
+    : !said ? `${first} starts the chat: sets the scene in one line and gives the user something to react to. Length: ${long}.`
+    : `Write ${first}'s next message: ${long}.${WANTS_FACT.test(said) ? ` The user asks about something: get it exactly right from what ${first} knows and the chat, no guessing.` : ''}${SERIOUS.test(said) ? ' The user is having a hard time: be warm and real, no flirting.' : ''}${redo ? ' The user wants a clearly different answer this time.' : ''}${attempt ? ' Say something completely new.' : ''}${worn.length ? ` Leave out: ${worn.join(', ')}.` : ''}`;
+  return `[${known ? `What ${first} knows by heart:\n${known}\n\n` : ''}${now ? `${now}\n` : ''}${task}]`;
+}
+
 // ═══════════ WHAT SHE REMEMBERS ═══════════
 // Lines like "User has a beagle called Biscuit." from her notebook. The user can add their own, so they are checked too.
 const factWords = (t) => new Set(wordsOf(t).filter((w) => w.length > 2 && !COMMON.has(w) && w !== 'user').map((w) => w.replace(/(?:'s|s)$/, '')));
@@ -1446,6 +1607,40 @@ function memoryBlock(name, memories, moments) {
 // "a 29-year-old", "Marcus, 29,", "Marcus (29)", "is 29.": the character's own age easily ends up as the user's.
 const UNSAID_AGE = /,?\s*(?:is |and )?(?:a )?\b(\d{2})[\s-]years?[\s-]old\b,?|,\s*(?:aged? )?(\d{2})(?=\s*(?:[,.]|and\b|$)),?|\s*\((?:aged? )?(\d{2})\)|\s+is (?:aged? )?(\d{2})(?=\s*(?:[,.]|and\b|$)),?/gi;
 
+// The PC's smaller AI misses half of it when it's asked for everything at once. Three short questions work: about the user,
+// about her and the two of them, and what isn't true any more.
+const FLUFF = /\b(?:open to|willing to|sense of humou?r|social person|comfortable (?:with|around)|confident in|enjoys? (?:their|the|playful|friendly|flirt\w*|interact\w*|teas\w*)|(?:did|has|have|does) not (?:share|reveal|mention|tell)|no (?:promises|bets|plans|explicit)|implied|this (?:chat|conversation)|conversation|banter)\b/i;
+async function pcNotes({ talk, messages, before, first, book, me }) {
+  const system = 'You read a chat and write down facts. You are exact, complete and never make anything up.';
+  const chat = `Chat:\n${before.length ? `${talk(before, 4)}\n` : ''}${talk(messages, 30)}\n\n`;
+  const ask = (q, room, exact) => callOllama(system, [{ role: 'user', content: chat + q }], room, { temperature: 0.1, quiet: true, exact }).catch((err) => { if (/unavailable|needed/.test(err.message)) throw err; return ''; });
+  const user = await ask('List every lasting fact User told about themselves in this chat: name, home, job, pets, family, exes, health, allergies, fears, likes, dates, plans. One short sentence per line, at most eight lines, the most important first, each starting with "+ User". Keep names, numbers and dates. Only what User really said, nothing about their mood or character. If there is nothing, write NONE.', 180);
+  const both = await ask(`List what ${first} told about her or his own life in this chat (past, family, name, tastes, secrets), each line starting with "+ ${first}". Then list promises, bets with who won, who owes what, and plans between the two, each line starting with "+ They". One short sentence per line, at most six lines together. Only what was really said. If there is nothing, write NONE.`, 160);
+  const called = /\bname is ([A-Z][a-z]+)|\bUser is ([A-Z][a-z]+)\b|\bUser \(([A-Z][a-z]+)\)/.exec(user), theirName = String(me?.name || '').split(' ')[0] || called?.slice(1).find(Boolean) || '';
+  const clean = (l) => l.replace(/^[\s+\-•*\d.)]+/, '').replace(/(?:, (?:as )?|\. |; )(?:this |which )?(?:indicat|show|suggest|imply|demonstrat|reveal)(?:ing|ed|s)\b.*$/i, '').replace(/\s*\([^)]*\)/g, '').replace(/^((?:The )?User|They|[A-Z]\w+)\s*:\s*/, '$1 ').replace(/^(User|They|[A-Z]\w+) ([A-Z])(?=[a-z]+s? )(?=\w*(?:s|ed|ad|as|ives|ates) )/, (_, w, c) => `${w} ${c.toLowerCase()}`).trim();
+  const usable = (l) => l && !FLUFF.test(l) && !/\bnone\b/i.test(l) && wordsOf(l).length >= 3;
+  const same = (l, name) => (name && name !== first ? l.replace(new RegExp(`^${name}(?='s\\b|\\s)`), 'User') : l);
+  const aboutUser = user.split('\n').map((l) => same(clean(l), theirName)).map((l) => l.replace(/^(?:They|He|She) (?=\w)/, 'User ').replace(/^(?:Their|His|Her) /, "User's ")).filter((l) => /^User\b/.test(l) && usable(l)).slice(0, 9);
+  let who = first;
+  const others = both.split('\n').map((l) => {
+    const head = /^[\s+\-•*]*(They|[A-Z]\w+)\s*:?\s*$/.exec(l);
+    if (head) { who = head[1]; return ''; }
+    const line = same(clean(l), theirName).replace(/^(?:She|He) /, `${first} `).replace(/^(?:Her|His) /, `${first}'s `);
+    // "Vanessa:" with "- Has a cousin" under it.
+    if (/^They [A-Z]/.test(line)) return /^They User\b/.test(line) || line.startsWith(`They ${first}`) ? line.slice(5) : `They ${line[5].toLowerCase()}${line.slice(6)}`;
+    return !line || /^(?:User|They)\b/.test(line) || line.startsWith(first) ? line : `${who} ${line[0].toLowerCase()}${line.slice(1)}`;
+  }).filter((l) => (/^(?:User|They)\b/.test(l) || l.startsWith(first)) && usable(l) && !/\b(?:first name is|sandwich|napkins?|for (?:lunch|dinner|breakfast)|today|tonight|right now|discussed|talked about|joked)\b/i.test(l)).slice(0, 6);
+  // Something is over now ("quit the warehouse job"): it takes the place of the old note about the same thing.
+  const news = [], old = book.map((l) => (/^User\b/.test(l) ? factWords(l) : new Set()));
+  for (const l of aboutUser.filter((l) => /\b(?:quit|left|lost|fired|broke up|split up|divorced|died|passed away|sold|no longer|not? any ?more|stopped|gave up)\b/i.test(l))) {
+    const words = [...factWords(l)], shared = old.map((o) => words.filter((w) => o.has(w)).length), most = Math.max(0, ...shared);
+    if (!most) continue;
+    news.push(`${shared.indexOf(most) + 1}: ${l}`);
+    aboutUser.splice(aboutUser.indexOf(l), 1);
+  }
+  return [...news, ...[...aboutUser, ...others].map((l) => `+ ${l}`)].join('\n') || 'NONE';
+}
+
 // Reads a piece of the chat and returns the new facts, and the known ones that changed.
 async function writeNotes({ messages = [], before = [], character, known = [], me, clock, engine }) {
   const name = String(character?.name || 'Character').slice(0, 80), first = name.split(' ')[0];
@@ -1472,7 +1667,7 @@ If something in the notebook has changed, write its number and the new sentence 
 Be careful who said and did what, and never mix up the user with ${first}. Leave out what only mattered that day (what someone was doing, eating or wearing, the weather, jokes that are over), descriptions of the mood, guesses and whatever the notebook already says in other words. If nothing is new, write only NONE.`;
   let raw = '';
   for (const call of aiProviders(engine).map((p) => (p === callCloud ? callQuietly : p))) {
-    try { raw = await call(system, [{ role: 'user', content: prompt }], 210, { temperature: 0.2 }); if (raw) break; } catch (err) { if (!/ollama_unavailable|no_api_key/.test(err.message)) console.warn('notes:', err.message); }
+    try { raw = await (call === callOllama ? pcNotes({ talk, messages, before, first, book, me }) : call(system, [{ role: 'user', content: prompt }], 210, { temperature: 0.2 })); if (raw) break; } catch (err) { if (!/ollama_unavailable|no_api_key/.test(err.message)) console.warn('notes:', err.message); }
   }
   raw = String(raw).replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<[^>\n]{1,30}>/g, '').trim();
   if (!raw || refuses(raw)) return null;
@@ -1508,6 +1703,120 @@ app.get('*', (req, res) => {
   if (/^\/(portraits|api)\/|\.[a-z0-9]{2,5}$/i.test(req.path)) return res.status(404).end();
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+// ═══════════ ON THE PC: WRITING FOR YOUR PHONE ═══════════
+const PC_SITE = process.env.PC_SITE || MAIN_SITE, LINK_FILE = path.join(DATA_DIR, 'pc-link.json');
+const link = { line: '', on: false, phoneAt: 0, run: 0, ctl: null, jobs: new Map() };
+const card = { ready: false, warm: false, why: 'start', loud: 0, calm: 0 };
+const onThisPC = (req) => isLocalRequest(req) && /^(?:::1|(?:::ffff:)?127\.0\.0\.1)$/.test(req.socket.remoteAddress || '');
+
+const graphicsCard = () => new Promise((resolve) => execFile('nvidia-smi', ['--query-gpu=memory.free,utilization.gpu', '--format=csv,noheader,nounits'], { timeout: 5000, windowsHide: true }, (err, out) => {
+  const [free, load] = String(out || '').split('\n')[0].split(',').map(Number);
+  resolve(err || !Number.isFinite(free) || !Number.isFinite(load) ? null : { free, load });
+}));
+const unloadPC = (ai) => fetch(`${ai.url}/api/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, keep_alive: 0 }), signal: AbortSignal.timeout(10000) }).catch(() => {});
+
+// Games come first: when something else needs the graphics card, the model leaves it and the cloud answers for a while.
+async function lookAtCard() {
+  const ai = await findLocalAI();
+  const say = (ready, warm, why = '') => {
+    const news = card.ready !== ready || card.warm !== warm || card.why !== why;
+    Object.assign(card, { ready, warm, why });
+    if (news) tellSite({ ready, warm, why });
+  };
+  if (!ai) return say(false, false, 'no-ai');
+  // Its own work also keeps the card busy, so that is no time to look for games.
+  if (warming || pcWork.replies || pcWork.quiet.size || Date.now() - pcWork.last < 4000) return card.ready || say(true, !warming);
+  const list = await fetch(`${ai.url}/api/ps`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => ({}));
+  const loaded = (list.models || []).some((m) => m.name === ai.model), gpu = await graphicsCard();
+  if (pcWork.replies || warming) return;
+  if (!gpu) return say(true, loaded);
+  if (loaded) {
+    card.calm = 2;
+    card.loud = gpu.load >= 40 || gpu.free < 350 ? card.loud + 1 : 0;
+    if (card.loud < 2) return say(true, true);
+    card.calm = 0;
+    await unloadPC(ai);
+    return say(false, false, 'game');
+  }
+  card.loud = 0;
+  card.calm = gpu.load < 40 && gpu.free >= 8000 ? card.calm + 1 : 0;
+  say(card.calm >= 2, false, card.calm >= 2 ? '' : 'game');
+}
+const tellSite = (what) => (link.on ? fetch(`${PC_SITE}/api/pc/tell`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line: link.line, ...what }), signal: AbortSignal.timeout(15000) }).catch(() => {}) : null);
+
+async function fromSite(what) {
+  if (what.phone) link.phoneAt = Date.now();
+  if (what.warm && card.ready) { if (await warmPC()) { card.warm = true; tellSite({ ready: true, warm: true }); } return; }
+  if (what.stop) { const job = link.jobs.get(what.stop); if (job) { job.cancelled = true; job.leaveLine?.(); } return; }
+  if (typeof what.id !== 'string' || !what.body || !['chat', 'group', 'notes'].includes(what.kind)) return;
+  link.phoneAt = Date.now();
+  const job = { cancelled: false }, body = { ...what.body, engine: 'pc', prepareOnly: false }, retry = Number(what.retry) || 0;
+  link.jobs.set(what.id, job);
+  const write = { chat: () => chatReply(body, retry), group: () => groupReply(body, retry), notes: () => (adultsOnly(body.character, body.messages, body.me) ? writeNotes(body) : { add: [], change: [] }) }[what.kind];
+  const out = await currentJob.run(job, async () => write()).catch((err) => ({ error: err.message }));
+  link.jobs.delete(what.id);
+  if (!job.cancelled) tellSite({ id: what.id, out });
+}
+
+async function keepLine() {
+  const run = ++link.run;
+  for (let wait = 2000; link.on && run === link.run;) {
+    const ctl = link.ctl = new AbortController();
+    let heard = Date.now(), bye = false;
+    const watch = setInterval(() => { if (Date.now() - heard > 50000) ctl.abort(); }, 5000);
+    try {
+      const res = await fetch(`${PC_SITE}/api/pc/listen`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line: link.line, ready: card.ready, warm: card.warm, why: card.why }), signal: ctl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const read = new TextDecoder();
+      let rest = '';
+      for await (const chunk of res.body) {
+        heard = Date.now();
+        const parts = (rest + read.decode(chunk, { stream: true })).split('\n\n');
+        rest = parts.pop();
+        for (const part of parts) {
+          let what; try { what = JSON.parse(part.replace(/^data: /, '')); } catch { continue; }
+          if (what.hi) { link.up = true; wait = 2000; console.log('Your phone can use this PC now.'); }
+          else if (what.bye) bye = true;
+          else fromSite(what).catch((err) => console.warn('phone:', err.message));
+        }
+      }
+    } catch (err) { if (link.on && run === link.run) console.warn('Line to the phone:', err.message); }
+    clearInterval(watch);
+    link.up = false;
+    for (const job of link.jobs.values()) { job.cancelled = true; job.leaveLine?.(); }
+    await sleep(bye ? 60000 : wait);
+    wait = Math.min(wait * 2, 60000);
+  }
+}
+let cardTimer = 0;
+function setLink(line, on) {
+  const same = link.on === on && link.line === line;
+  Object.assign(link, { line, on });
+  if (same) return;
+  link.run++;
+  link.ctl?.abort();
+  link.up = false;
+  clearInterval(cardTimer);
+  if (!on) return;
+  const look = () => lookAtCard().catch(() => {});
+  look().then(look);
+  cardTimer = setInterval(look, 10000);
+  keepLine();
+}
+// The PC app hands over the line's name once. After that it works without a browser open.
+app.post('/api/pc/link', async (req, res) => {
+  if (!onThisPC(req) || PUBLIC_URL) return res.status(404).end();
+  const { line, on } = req.body || {};
+  if (!okLine(line)) return res.status(400).json({ error: 'bad line' });
+  const saved = await readJSON(LINK_FILE, {});
+  const next = { line, on: typeof on === 'boolean' ? on : saved.on !== false };
+  if (saved.line !== next.line || saved.on !== next.on) await fsp.writeFile(LINK_FILE, JSON.stringify(next));
+  if (link.line !== next.line) link.phoneAt = 0;
+  setLink(next.line, next.on);
+  res.json({ on: link.on, up: !!link.up, ready: card.ready, why: card.why, phoneAt: link.phoneAt });
+});
+if (!PUBLIC_URL) readJSON(LINK_FILE, {}).then((saved) => { if (okLine(saved.line)) setLink(saved.line, saved.on !== false); }).catch(() => {});
 
 // Before this server takes over (and once more, in case the first call came too early), so the old one gets ready.
 const announce = () => PUBLIC_URL && fetch(`${PUBLIC_URL}/api/handover?from=${INSTANCE}`, { method: 'POST', signal: AbortSignal.timeout(8000) }).catch(() => {});
