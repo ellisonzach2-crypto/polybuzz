@@ -1334,8 +1334,13 @@ app.get('/api/safe-code/manifest.json', async (req, res) => {
 // who answers there, and hands everything over as soon as it's the new one. The stop signal is only the second chance.
 const PUBLIC_URL = process.env.RENDER_EXTERNAL_URL;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-const handover = { got: 0, how: '', at: 0, called: 0, watching: false };
-app.get('/api/handover', (req, res) => res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), got: handover.got, how: handover.how, after: handover.at, have: copies.size, called: handover.called }));
+// Render stops the old one within a second or two after the switch, so it asks and hands over without long pauses.
+const handover = { got: 0, how: '', at: 0, called: 0, watching: false, first: 0, last: 0 };
+app.get('/api/handover', (req, res) => {
+  // The old one is asking: how long does it get after the switch?
+  if (req.query.from && req.query.from !== INSTANCE) { handover.last = Date.now(); handover.first ||= handover.last; }
+  res.set('Cache-Control', 'no-store').json({ instance: INSTANCE, up: Math.round(process.uptime()), got: handover.got, how: handover.how, after: handover.at, have: copies.size, called: handover.called, time: handover.last - handover.first });
+});
 app.post('/api/handover', (req, res) => {
   res.json({ instance: INSTANCE });
   if (!PUBLIC_URL || req.query.from === INSTANCE) return;
@@ -1345,9 +1350,9 @@ app.post('/api/handover', (req, res) => {
 async function watchForSwitch() {
   if (handover.watching) return;
   handover.watching = true;
-  for (const stop = Date.now() + 5 * 60 * 1000; Date.now() < stop; await pause(1000)) {
-    const there = await fetch(`${PUBLIC_URL}/api/handover`, { signal: AbortSignal.timeout(5000) }).then((r) => r.json()).catch(() => ({}));
-    if (there.instance && there.instance !== INSTANCE) { await handOver('switch', Date.now() + 60000); break; }
+  for (const stop = Date.now() + 5 * 60 * 1000; Date.now() < stop; await pause(120)) {
+    const there = await fetch(`${PUBLIC_URL}/api/handover?from=${INSTANCE}`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => ({}));
+    if (there.instance && there.instance !== INSTANCE) await handOver('switch', Date.now() + 60000); // and on: a phone may still reach the old one
   }
   handover.watching = false;
 }
@@ -1359,11 +1364,11 @@ async function handOver(how, stop) {
       while (Date.now() < stop && copies.get(id) === c) {
         const taker = await fetch(`${PUBLIC_URL}/api/safe/${id}?handed=${c.rev}&how=${how}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: c.box, signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => ({}));
         if (taker.instance && taker.instance !== INSTANCE) { if (copies.get(id) === c) dropCopy(id); break; }
-        await pause(1000);
+        await pause(100);
       }
     }
   };
-  if (left.length) { console.log(`Handing over ${left.length} safe copies (${how})`); await Promise.all([hand(), hand(), hand(), hand()]); }
+  if (left.length) { console.log(`Handing over ${left.length} safe copies (${how})`); await Promise.all(Array.from({ length: 8 }, hand)); }
 }
 process.on('SIGTERM', async () => {
   if (PUBLIC_URL) await handOver('signal', Date.now() + 25000);
