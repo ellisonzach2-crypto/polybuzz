@@ -175,7 +175,14 @@ function cleanReply(text, name) {
   if (/<\|message\|>\s*\S/.test(out)) out = out.slice(out.lastIndexOf('<|message|>') + 11);
   out = out.replace(/<\|[a-z_]{2,30}\|>/gi, '').replace(/<\/?[a-z][a-z_-]{1,20}\s*\/?>/gi, '').trim();
   if (name) out = out.replace(new RegExp(`^\\s*\\**${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\**\\s*:\\s*`, 'i'), '');
-  return humanize(cutRunOn(balanceStars(out.replace(/^(assistant|character)\s*:\s*/i, ''))));
+  return humanize(cutRunOn(dropMachineTalk(balanceStars(out.replace(/^(assistant|character)\s*:\s*/i, '')))));
+}
+
+// "*scrolls through her memory bank, recalling past chats*": she is a person, so an action like that is left out.
+const MACHINE_TALK = /\bmemory banks?\b|\b(?:past|previous|earlier) (?:chats|conversations|messages)\b|\b(?:chat|conversation) (?:history|logs?)\b|\bthreads? of (?:the )?conversation\b|\b(?:knows?|remembers?|recalls?)\b[^*]*\b(?:from|in) the (?:chat|conversation)\b|\bthe user\b|\bher (?:notes|notebook) (?:on|about) (?:you|him|them)\b|\brole-?play/i;
+function dropMachineTalk(text) {
+  const out = text.replace(/\*([^*\n]+)\*[ \t]*/g, (all, action) => (MACHINE_TALK.test(action) ? '' : all)).replace(/\n{3,}/g, '\n\n').trim();
+  return /\w/.test(out) ? out : text;
 }
 
 // A forgotten or extra * swaps her actions and her words for the rest of the line, so an odd one is taken out.
@@ -1433,8 +1440,11 @@ function memoryBlock(name, memories, moments) {
     return text && (left -= text.length) > 0 ? text : '';
   }).filter(Boolean);
   if (!known && !older.length) return '';
-  return `\nYOUR MEMORY. All of this really happened and you know it by heart:\n${known}${older.length ? `Older parts of this chat that have to do with what the user just said:\n${older.join('\n')}\n` : ''}`;
+  return `\nYOUR MEMORY. All of this really happened and you know it by heart. Just know it, like people do: never describe how you remember it or look it up.\n${known}${older.length ? `Older parts of this chat that have to do with what the user just said:\n${older.join('\n')}\n` : ''}`;
 }
+
+// "a 29-year-old", "Marcus, 29,", "Marcus (29)", "is 29.": the character's own age easily ends up as the user's.
+const UNSAID_AGE = /,?\s*(?:is |and )?(?:a )?\b(\d{2})[\s-]years?[\s-]old\b,?|,\s*(?:aged? )?(\d{2})(?=\s*(?:[,.]|and\b|$)),?|\s*\((?:aged? )?(\d{2})\)|\s+is (?:aged? )?(\d{2})(?=\s*(?:[,.]|and\b|$)),?/gi;
 
 // Reads a piece of the chat and returns the new facts, and the known ones that changed.
 async function writeNotes({ messages = [], before = [], character, known = [], me, clock, engine }) {
@@ -1469,8 +1479,8 @@ Be careful who said and did what, and never mix up the user with ${first}. Leave
   // Out of room in the middle of a line: that line goes.
   if (raw.length > 500 && !/[.!?"')\u201d]$/.test(raw)) raw = raw.slice(0, Math.max(0, raw.lastIndexOf('\n')));
   // Her age is in the premise and gets mixed up with the user's, so the user's only counts if it was said.
-  const talked = `${JSON.stringify(me || {})} ${messages.map((m) => m?.content).join(' ')}`;
-  const ages = (t) => (/^(?:the )?user\b/i.test(t) ? t.replace(/,?\s*(?:is |and )?(?:a )?\b(\d{2})[\s-]years?[\s-]old\b,?/i, (all, n) => (talked.includes(n) ? all : /^,.*,$/.test(all) ? ',' : '')) : t);
+  const talked = `${JSON.stringify(me || {})} ${[...(Array.isArray(before) ? before : []), ...messages].map((m) => m?.content).join(' ')} ${book.join(' ')}`;
+  const ages = (t) => (/^(?:the )?user\b/i.test(t) ? t.replace(UNSAID_AGE, (all, ...n) => (new RegExp(`\\b${n.slice(0, 4).find(Boolean)}\\b`).test(talked) ? all : /^,.*,$/.test(all) ? ',' : '')) : t);
   const have = book.map(factWords), add = [], change = [];
   const numbers = [...raw.matchAll(/^\s*#?(\d{1,3})\s*[:.)]/gm)].map((m) => Number(m[1]));
   const plainList = !/^\s*\+/m.test(raw) && numbers.length > 1 && numbers.every((n, i) => n === i + 1);
@@ -1478,7 +1488,8 @@ Be careful who said and did what, and never mix up the user with ${first}. Leave
   for (const line of raw.split('\n')) {
     const [, no, body] = /^\s*(?:[+\-•*]+\s*)?(?:#?(\d{1,3})\s*[:.)]\s*)?(.+)$/.exec(line) || [];
     let text = String(body || '').replace(/[*_`<>|[\]]/g, '').replace(/^\+\s*/, '').trim().slice(0, 260);
-    if (ages(text) !== text) text = ages(text).replace(/\s+([.,])/g, '$1').trim();
+    if (ages(text) !== text) text = ages(text).replace(/\s+([.,])/g, '$1').replace(/^((?:the )?user),? and /i, '$1 ').trim();
+    if (/^(?:the )?user\W*$/i.test(text)) continue;
     if (!/^(?:the )?user\b|^they\b/i.test(text) && !text.startsWith(first) && !(character?.group && /^[A-Z]/.test(text))) continue;
     if (!okNote(text)) continue;
     const words = factWords(text), old = Number(no) - 1;
