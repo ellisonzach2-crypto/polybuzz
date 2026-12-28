@@ -695,6 +695,15 @@ function hordePrompt(fmt, system, turns) {
 // head start and a second try with another computer, the good ones join if it's slow, the weak ones only at the end.
 const currentJob = new AsyncLocalStorage();
 async function callHorde(system, history, maxTokens) {
+  // Most of the wait is the volunteers' computers reading. In normal chats they get the short instructions, the last
+  // messages and her notes: that is all she needs, and it's read in a fraction of the time.
+  const last = history[history.length - 1] || {}, tune = {};
+  if (last.pc && maxTokens <= 260) {
+    system = last.pc.system;
+    history = [...history.slice(-17, -1), { role: 'system', content: last.pc.note, think: last.think }];
+    maxTokens = 110;
+    tune.temperature = last.pc.exact ? 0.5 : 0.75;
+  }
   const tiers = await hordeTiers();
   if (!tiers.length) throw new Error('horde_unavailable');
   const stop = new AbortController();
@@ -705,10 +714,10 @@ async function callHorde(system, history, maxTokens) {
   const good = tiers.filter((t) => !t.weak && !(t.tame && hot)), weak = tiers.filter((t) => t.weak);
   const slowNow = good.length > 0 && paceOf(good[0].id) > QUICK_MS;
   const plan = [
-    ...good.map((tier, i) => ({ tier, after: slowNow ? i * 900 : tier.tame ? 1200 : i ? 2000 + i * 600 : 0 })),
-    ...good.slice(0, 2).map((tier, i) => ({ tier, after: 7000 + i * 3000 })),
-    ...good.map((tier, i) => ({ tier, slower: true, after: 11000 + i * 700 })),
-    ...weak.map((tier, i) => ({ tier, after: !good.length ? i * 800 : (slowNow ? 14000 : 17000) + i * 1500 })),
+    ...good.map((tier, i) => ({ tier, after: i * 650 })),
+    ...good.slice(0, 2).map((tier, i) => ({ tier, after: 3200 + i * 1000 })),
+    ...good.map((tier, i) => ({ tier, slower: true, after: 7500 + i * 700 })),
+    ...weak.map((tier, i) => ({ tier, after: !good.length ? i * 800 : (slowNow ? 10000 : 12000) + i * 1500 })),
   ].sort((a, b) => a.after - b.after);
   const tries = plan.map(async ({ tier, slower, after }, i) => {
     // A failed model hands over to the next one right away.
@@ -716,10 +725,10 @@ async function callHorde(system, history, maxTokens) {
     while (!stop.signal.aborted && race.failed < i && (Date.now() - began < after || (race.writingSince && Date.now() - race.writingSince < 2500))) await sleep(100);
     if (stop.signal.aborted) throw new Error('horde: not needed');
     try {
-      const text = await hordeJob(tier, system, history, maxTokens, stop.signal, race, slower);
+      const text = await hordeJob(tier, system, history, maxTokens, stop.signal, race, slower, tune);
       if (tier.tame && refuses(text)) throw new Error('horde: stepped out of character');
       // A better one is almost done: its answer is worth a few more seconds.
-      if (tier.weak || tier.simple) for (const end = Date.now() + (tier.weak ? 5000 : 3000); race.good > 0 && Date.now() < end && !stop.signal.aborted;) await sleep(100);
+      if (tier.weak || tier.simple) for (const end = Date.now() + (tier.weak ? 4000 : 1000); race.good > 0 && Date.now() < end && !stop.signal.aborted;) await sleep(100);
       return text;
     } catch (err) { race.failed++; throw err; }
   });
@@ -785,7 +794,7 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower, 
   let finished = false, writing = false;
   try {
     while (Date.now() - started < (writing ? Math.max(within, 45000) : within) && !signal.aborted) {
-      await sleep(Date.now() - started < 10000 ? 500 : 1300);
+      await sleep(Date.now() - started < 9000 ? 350 : 1300);
       const s = await fetch(`${HORDE}/generate/text/status/${job.id}`, { headers: HORDE_HEADERS, signal: AbortSignal.timeout(10000) }).then((r) => r.json()).catch(() => ({}));
       if (/per 1 minute/.test(s.message)) await sleep(4000);
       if (s.processing > 0 && !race.writingSince) race.writingSince = Date.now();
