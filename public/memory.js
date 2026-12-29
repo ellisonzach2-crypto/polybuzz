@@ -94,6 +94,8 @@ function momentsFor(list, max = 5) {
   return out.length ? out.sort((a, b) => (a.at || 0) - (b.at || 0)) : undefined;
 }
 
+// Where the two are and what they are doing, noted together with the facts. Only while that part of the chat is still there.
+const sceneFor = (key, list) => { const s = state.scenes[key]; return s && list.slice(-60).some(m => m.ts === s.at) ? s.text : undefined; };
 const clockFor = list => ({ tz: new Date().getTimezoneOffset(), last: list.at(-1)?.role === 'user' ? list.at(-2)?.ts : list.at(-1)?.ts });
 
 // ---- writing the notebook, one piece of one chat at a time, never while a reply is on its way
@@ -143,7 +145,7 @@ const notebook = {
     const pc = await pcLink.line() || undefined;
     const res = await fetch('/api/notes', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(130000),
-      body: JSON.stringify({ pc, messages: piece.map(small), before: list.slice(Math.max(0, from - 4), from).map(small), character: char, known, me: aboutMe(), clock: { tz: new Date().getTimezoneOffset(), at: piece.at(-1).ts }, engine: aiEngine() === 'local' ? 'local' : 'cloud' }),
+      body: JSON.stringify({ pc, messages: piece.map(small), before: list.slice(Math.max(0, from - 4), from).map(small), character: char, known, scene: sceneFor(key, list), me: aboutMe(), clock: { tz: new Date().getTimezoneOffset(), at: piece.at(-1).ts }, engine: aiEngine() === 'local' ? 'local' : 'cloud' }),
     });
     const out = res.ok ? await res.json() : { retry: true };
     // The chat was changed or cleared in the meantime: it is read again from where it is now.
@@ -158,6 +160,7 @@ const notebook = {
     delete this.failed[key];
     for (const [i, text] of out.change || []) if (known[i] && typeof text === 'string') { dropNote(key, known[i]); joinNotes(key, [text]); }
     joinNotes(key, out.add || []);
+    if (typeof out.scene === 'string') state.scenes[key] = { text: out.scene.slice(0, 260), at: piece.at(-1).ts };
     state.noted[key] = from + piece.length;
     saveState();
     updateMemoryIndicator();
@@ -191,14 +194,26 @@ const memorySheet = {
       const mine = lines.filter(l => group(l) === g).reverse();
       return mine.length ? `<h4>${escapeHtml(title)}</h4>${mine.map(l => `<div class="memory-line"><span>${escapeHtml(shown(l))}</span><button type="button" data-line="${escapeHtml(l)}" aria-label="Forget this">&times;</button></div>`).join('')}` : '';
     }).join('') || '<p class="settings-desc">Nothing noted yet. It fills up by itself while you two chat.</p>';
+    this.who();
     this.el('memory-note').textContent = open >= NOTE_EVERY ? `Still reading back: ${open} messages to go.` : '';
     this.el('memory-clear').hidden = !lines.length;
+  },
+  // What you decided about the two of you ("you're my wife", "call me Danny"). It's read from the chat itself.
+  async who() {
+    const key = this.key, chat = !key.startsWith('group:') && notebook.chat(key);
+    if (!chat) return;
+    const messages = chat.list.filter(m => m.role === 'user').map(({ role, content }) => ({ role, content }));
+    const res = await fetch('/api/who', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, character: chat.char }) }).then(r => r.json()).catch(() => null);
+    if (this.key !== key || !res?.lines?.length || this.el('memory-list').querySelector('.memory-who')) return;
+    const mine = l => l.replace(/^The user said: /, 'You said: ').replace(/\bThe user's\b/g, 'Your').replace(/\bthe user's\b/g, 'your').replace(/^The user is\b/, 'You are').replace(/^The user and (.+?) are\b/, 'You and $1 are').replace(/^The user\b/, 'You').replace(/^They live\b/, 'You two live');
+    this.el('memory-list').querySelector(':scope > p')?.remove();
+    this.el('memory-list').insertAdjacentHTML('afterbegin', `<div class="memory-who"><h4>Always true, because you said so</h4>${res.lines.map(l => `<div class="memory-line"><span>${escapeHtml(mine(l))}</span></div>`).join('')}</div>`);
   },
   add(text) {
     let line = text.replace(/\s+/g, ' ').trim();
     if (!line) return;
     // "I have a cat" / "my cat is called Tom" become facts about the user.
-    line = line.replace(/^i(?:'|\u2019)?m\b/i, 'User is').replace(/^i am\b/i, 'User is').replace(/^i have\b/i, 'User has').replace(/^i(?:'|\u2019)ve\b/i, 'User has').replace(/^my\b/i, "User's").replace(/^i\b/i, 'User:').replace(/^you\b/i, `${this.name.split(' ')[0]}:`);
+    line = line.replace(/^i(?:'|\u2019)?m\b/i, 'User is').replace(/^i am\b/i, 'User is').replace(/^i have\b/i, 'User has').replace(/^i(?:'|\u2019)ve\b/i, 'User has').replace(/^my\b/i, "User's").replace(/^i\b/i, 'User:').replace(/^(?:you(?:'|\u2019)?re|you are|ur)\b/i, `${this.name.split(' ')[0]} is`).replace(/^you\b/i, `${this.name.split(' ')[0]}:`).replace(/( is|:)( .*)?\bmy\b/, (all) => all.replace(/\bmy\b/, "User's"));
     line = line[0].toUpperCase() + line.slice(1);
     delete state.gone[noteKey(this.key, line)];
     joinNotes(this.key, [line]);

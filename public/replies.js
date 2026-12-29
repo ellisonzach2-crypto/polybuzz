@@ -57,6 +57,7 @@ function chatRequest(charId, p) {
       mode: state.chatMode,
       memories: notesFor(charId, about, p.first ? 2500 : 7000),
       moments: p.first ? undefined : momentsFor(real),
+      scene: p.first ? undefined : sceneFor(charId, history),
       clock: clockFor(real),
       me: aboutMe(),
       first: p.first ? { lastAt: history.at(-1)?.ts, tz: new Date().getTimezoneOffset() } : undefined,
@@ -94,6 +95,7 @@ function groupRequest(gcId) {
       memories: knows(speakers[0]),
       memoriesById: Object.fromEntries(speakers.map(c => [c.id, knows(c)])),
       moments: momentsFor(gc.messages),
+      scene: sceneFor(groupKey(gcId), gc.messages),
       clock: clockFor(gc.messages),
     },
   };

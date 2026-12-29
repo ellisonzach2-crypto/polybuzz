@@ -1121,6 +1121,7 @@ let state = {
   pending: {}, // replies still being written, see replies.js
   unread: {},
   memories: {},
+  scenes: {}, // where each chat is right now, see memory.js
   noted: {}, // how much of each chat is in her notebook, see memory.js
   groupChats: {},
   currentGroupChat: null
@@ -1199,6 +1200,7 @@ function loadState() {
       state.favorites = parsed.favorites || [];
       state.memories = parsed.memories || {};
       state.noted = parsed.noted || {};
+      state.scenes = parsed.scenes || {};
       state.groupChats = parsed.groupChats || {};
       state.savedAt = parsed.savedAt || 0;
       state.me = parsed.me || {};
@@ -1239,6 +1241,7 @@ function saveState() {
     favorites: state.favorites,
     memories: state.memories,
     noted: state.noted,
+    scenes: state.scenes,
     groupChats: state.groupChats,
     pending: state.pending,
     unread: state.unread,
