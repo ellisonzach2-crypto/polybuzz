@@ -164,7 +164,7 @@ function formatHistory(messages, limit = 16, chars = 20000) {
 function cleanReply(text, name) {
   if (!text) return '';
   // Thinking and markup some models leak: the real reply is whatever follows the last closing think tag.
-  let out = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '');
+  let out = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/```[a-z]*/gi, ' ');
   if (/<\/think>\s*\S/i.test(out)) out = out.slice(out.toLowerCase().lastIndexOf('</think>') + 8);
   // Gemma's version: "<|channel>thought ... <channel|>text".
   out = out.split(/<\|turn>|<turn\|>/).find((part) => part.trim()) || '';
@@ -772,6 +772,8 @@ function afterNotice(notice, system, history) {
   throw new Error('horde: filtered by that computer');
 }
 
+// Some computers send back only "```" or a few dots. That is no answer, so the others go on.
+const hasWords = (t) => /[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(t);
 async function hordeJob(tier, system, history, maxTokens, signal, race, slower, { temperature = 0.7, within = 75000 } = {}) {
   const maxLen = Math.min(maxTokens + 40, 512);
   const stops = STOPS[tier.fmt];
@@ -825,8 +827,8 @@ async function hordeJob(tier, system, history, maxTokens, signal, race, slower, 
       if (!slower) notePace(tier.id, Date.now() - started, true);
       let out = String(s.generations?.[0]?.text || '');
       for (const stop of stops) out = out.split(stop)[0];
-      out = out.split(/\n(?:User|You)\s*:/)[0].trim();
-      if (!out) throw new Error('horde: empty reply');
+      out = out.replace(/```[a-z]*/gi, ' ').split(/\n(?:User|You)\s*:/)[0].trim();
+      if (!hasWords(out)) throw new Error('horde: empty reply');
       if (NOTICE.test(out)) return afterNotice(out, system, history);
       console.log(`horde reply: ${s.generations[0].model} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
       return out.length > maxLen * 3 ? trimToSentence(out) : out;
@@ -940,7 +942,8 @@ async function serverReply(system, history, maxTokens, name, providers = [callOl
     if (currentJob.getStore()?.cancelled) return { error: 'cancelled' };
     try {
       const text = finishSentence(cleanReply(await call(system, history, maxTokens), name));
-      if (text) return { text };
+      if (hasWords(text)) return { text };
+      last = { error: 'empty reply' };
     } catch (err) {
       if (currentJob.getStore()?.cancelled) return { error: 'cancelled' };
       if (/ollama_unavailable|no_api_key|horde_unavailable/.test(err.message)) continue;
