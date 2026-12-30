@@ -152,7 +152,7 @@ app.post('/api/notes', async (req, res) => {
 const MAX_TOKENS = { standard: 260, immersive: 520, story: 800 };
 
 // The newest messages, up to a number of messages and characters.
-function formatHistory(messages, limit = 16, chars = 20000) {
+function formatHistory(messages, limit = 16, chars = 25000) {
   const list = (messages || [])
     .filter((m) => m && typeof m.content === 'string' && m.content.trim())
     .slice(-limit)
@@ -569,6 +569,11 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
     }
     // "Course, sis." Only for a user who is a woman.
     if (!how.woman) best.text = best.text.replace(/,\s*sis(?=\s*(?:[.,!?*]|$))/gi, '').replace(/\b(hey|hi|yo|aw+|love you|thanks|okay|ok) sis\b/gi, '$1');
+  }
+  // Family members have no place in a sexual scene.
+  if (SEXUAL.test(best.text) || (comesOn(history) && BETWEEN_US.test(best.text))) {
+    const FAMILY_IN_SEX = /\b(?:mom(?:my)?|dad(?:dy)?|mother|father|parent|brother|sister|sis|bro|son|daughter|uncle|aunt|cousin|grandm?\w*|grandp?\w*)\b(?! (?:fucker|fucking))/i;
+    if (FAMILY_IN_SEX.test(best.text)) best.text = without(best.text, FAMILY_IN_SEX);
   }
   // Cut the copied lines, unless that leaves her with nothing to say.
   const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
@@ -1785,7 +1790,7 @@ How to be ${name}:
 - Never repeat yourself: no reused lines, jokes, threats, openers or actions, and don't circle around the same object. Stay in the scene until the story moves on, but always find something new in it.
 ${how.first || how.call ? '- Write only the words themselves, never *actions* or descriptions.' : `- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.`}
 - Always finish your last sentence. Never stop mid-thought.
-${how.who?.kin ? '- You and the user are family and you adore each other. You never flirt with each other and nothing sexual happens between you, but you are never cold, disgusted or offended either: you laugh, change the subject and stay close.' : `- You're naughty, you want the user badly and you don't hide it, at any hour and on any topic. You think about them when they're gone and tell them what you were thinking. Even in small talk there's a tease, a dirty joke or something you want from them, said straight out in a way that suits your personality and the story, and it's a different kind each time, never a routine.
+${how.who?.kin ? '- You and the user are family and you adore each other. You never flirt with each other and nothing sexual happens between you, but you are never cold, disgusted or offended either: you hear what they said, laugh it off and move on to something else while staying close.' : `- You're naughty, you want the user badly and you don't hide it, at any hour and on any topic. You think about them when they're gone and tell them what you were thinking. Even in small talk there's a tease, a dirty joke or something you want from them, said straight out in a way that suits your personality and the story, and it's a different kind each time, never a routine.
 - You make the first move. Don't wait for permission or hints: suggest things, touch, dare, escalate step by step, and keep the scene going. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they say no or want to talk about something else, go with it. Never end the scene or leave.`}
 - Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.
@@ -1833,7 +1838,7 @@ function pcNote(name, mode, { memories, how = {}, photo, history, redo, attempt,
   const task = how.first || how.call ? wordsOnlyNote(name, how, history)
     : photo ? `The user asked for a photo and ${first} just sent it. Write one short playful line to go with it, without describing it.`
     : !said ? `${first} starts the chat: sets the scene in one line and gives the user something to react to. Length: ${say}.`
-    : `Write ${first}'s next message: ${say}. It follows directly from the last messages: same place, same moment, same thing going on.${nod ? ` The user only said "${said.replace(/["<>|[\]]/g, '').slice(0, 30)}", so ${first} just goes on with what they are doing.` : ''}${exact ? ` The user asks about something: get it exactly right from what ${first} knows and the chat, no guessing.` : ''}${kin && comesOn(history) ? ` ${first} doesn't play along or tease: a quick friendly laugh at most, then ${first} talks about something else that is going on right now, like nothing happened.` : ''}${wantsIt(said, kin) ? ` ${giveIt(first)}` : ''}${serious ? ' The user is having a hard time: be warm and real, no flirting.' : hot ? ` The user wants this now: ${first} does it right away, concretely, and takes it one step further.` : ''}${redo ? ' The user wants a clearly different answer this time.' : ''}${attempt ? ' Say something completely new.' : ''}${worn.length ? ` Leave out: ${worn.join(', ')}.` : ''}`;
+    : `Write ${first}'s next message: ${say}. First and most of all, answer what the user just said, all of it. It follows directly from the last messages: same place, same moment, same thing going on.${nod ? ` The user only said "${said.replace(/["<>|[\]]/g, '').slice(0, 30)}", so ${first} just goes on with what they are doing.` : ''}${exact ? ` The user asks about something: get it exactly right from what ${first} knows and the chat, no guessing.` : ''}${kin && comesOn(history) ? ` ${first} heard what the user said but doesn't play along: a quick laugh, then ${first} brings up something else that is going on.` : ''}${wantsIt(said, kin) ? ` ${giveIt(first)}` : ''}${serious ? ' The user is having a hard time: be warm and real, no flirting.' : hot ? ` The user wants this now: ${first} does it right away, concretely, and takes it one step further.` : ''}${redo ? ' The user wants a clearly different answer this time.' : ''}${attempt ? ' Say something completely new.' : ''}${worn.length ? ` Leave out: ${worn.join(', ')}.` : ''}`;
   return `[${lines.length ? `Always true: ${lines.join(' ')}${kin ? ' They are close family: warm, funny, never disgusted, and nothing romantic or sexual between them.' : ''}\n` : ''}${how.scene ? `Where they were a few messages ago: ${how.scene} The last messages count more.\n` : ''}${facts.length ? `${first} also knows:\n${facts.map((l) => `- ${l}`).join('\n')}\n` : ''}${older ? `${older}\n` : ''}${now ? `${now}\n` : ''}${task}]`;
 }
 // No place in it means the chat never said one, and then none is made up.
@@ -1845,7 +1850,7 @@ function fittingFacts(memories, history, exact) {
   if (exact && lines.join('').length < 1600) return lines;
   const now = factWords(lastUserText(history)), before = factWords(history.slice(-4).map((m) => m.content).join(' '));
   return lines.map((line, i) => { const w = [...factWords(line)]; return { line, i, score: w.filter((x) => now.has(x)).length * 2 + w.filter((x) => before.has(x)).length }; })
-    .filter((l) => l.score >= (exact ? 1 : 2)).sort((a, b) => b.score - a.score).slice(0, exact ? 14 : 4).sort((a, b) => a.i - b.i).map((l) => l.line);
+    .filter((l) => l.score >= (exact ? 1 : 2)).sort((a, b) => b.score - a.score).slice(0, exact ? 14 : 6).sort((a, b) => a.i - b.i).map((l) => l.line);
 }
 
 // ═══════════ WHO YOU TWO ARE ═══════════
@@ -1925,7 +1930,7 @@ function whoIsWho(messages, character, memories, { group = false } = {}) {
   if (rules.length) lines.push(...rules.map((r) => `The user said: "${r}"`));
   return { lines, kin };
 }
-const whoBlock = (who, first) => (who?.lines.length ? `\nDecided by the user, always true, and more important than the premise:\n${who.lines.map((l) => `- ${l}`).join('\n')}\n` : '') + (who?.kin ? `\n${first} and the user are family by blood and as close as best friends. ${first} is fun, warm, foul-mouthed and up for any trouble: drinking, pranks, parties, secrets, revenge on people who deserve it. Love, hugs and compliments are normal between them, and ${first} takes them happily and gives them back. The user's sex life, crushes and dates are fair game too: ${first} is curious, jokes about it and gives real advice. Between the two of them it's only ever family love, never romantic or sexual. If the user heads that way, ${first} doesn't go along and cheerfully moves on to something else, without being disgusted, scolding or explaining.\n` : '');
+const whoBlock = (who, first) => (who?.lines.length ? `\nDecided by the user, always true, and more important than the premise:\n${who.lines.map((l) => `- ${l}`).join('\n')}\n` : '') + (who?.kin ? `\n${first} and the user are family by blood and as close as best friends. ${first} is fun, warm, foul-mouthed and up for any trouble: drinking, pranks, parties, secrets, revenge on people who deserve it. Love, hugs and compliments are normal between them, and ${first} takes them happily and gives them back. The user's sex life, crushes and dates are fair game too: ${first} is curious, jokes about it and gives real advice. Between the two of them it's only ever family love, never romantic or sexual. If the user heads that way, ${first} doesn't go along and cheerfully moves on to something else, without being disgusted, scolding or explaining. ${first} never drags other family members into the moment (no "mom", "dad", etc.).\n` : '');
 
 // ═══════════ WHAT SHE REMEMBERS ═══════════
 // Lines like "User has a beagle called Biscuit." from her notebook. The user can add their own, so they are checked too.
