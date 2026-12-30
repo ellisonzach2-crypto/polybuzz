@@ -4,6 +4,8 @@ Usage: python tools/photos/gen-zimage.py tools/photos/manifest.json public/portr
 To redo a photo, delete its file in public/portraits and run again.
 Skips files that already exist. Prompts are encoded first (text encoder on the GPU), then the
 text encoder is dropped and the 6B transformer runs with fp8 weight storage so it fits in VRAM.
+The first run saves those fp8 weights (6 GB instead of 25), so every later start is much quicker.
+GAMES_FIRST=1: stops with code 75 when something else needs the graphics card (see run-photos.js).
 """
 import gc
 import json
@@ -17,6 +19,7 @@ os.environ.setdefault("HF_HOME", os.path.join(os.path.dirname(os.path.abspath(__
 import glob
 import re
 import struct
+import subprocess
 
 import torch
 from accelerate import init_empty_weights
@@ -77,7 +80,7 @@ for name, mod in tr.named_modules():
         fp8_names.update(f"{name}.{pn}" for pn, _ in mod.named_parameters(recurse=False))
 def read_safetensors(path):
     """Yield tensors one at a time with plain reads (memory-mapping 10 GB files fails when RAM is short)."""
-    kinds = {"F32": torch.float32, "BF16": torch.bfloat16, "F16": torch.float16}
+    kinds = {"F32": torch.float32, "BF16": torch.bfloat16, "F16": torch.float16, "F8_E4M3": torch.float8_e4m3fn}
     with open(path, "rb") as fh:
         n = struct.unpack("<Q", fh.read(8))[0]
         header = json.loads(fh.read(n))
@@ -89,21 +92,61 @@ def read_safetensors(path):
             yield k, torch.frombuffer(bytearray(fh.read(b - a)), dtype=kinds[v["dtype"]]).reshape(v["shape"])
 
 
-for f in sorted(glob.glob(os.path.join(root, "transformer", "*.safetensors"))):
+def save_small(path, tensors):
+    names = {torch.float32: "F32", torch.bfloat16: "BF16", torch.float8_e4m3fn: "F8_E4M3"}
+    header, at = {}, 0
+    for k, t in tensors.items():
+        size = t.numel() * t.element_size()
+        header[k] = {"dtype": names[t.dtype], "shape": list(t.shape), "data_offsets": [at, at + size]}
+        at += size
+    head = json.dumps(header).encode()
+    head += b" " * (-len(head) % 8)
+    with open(path + ".part", "wb") as fh:
+        fh.write(struct.pack("<Q", len(head)) + head)
+        for t in tensors.values():
+            fh.write(t.contiguous().reshape(-1).view(torch.uint8).cpu().numpy().tobytes())
+    os.replace(path + ".part", path)
+
+
+small = os.path.join(os.environ["HF_HOME"], "z-image-turbo-fp8.safetensors")
+have_small = os.path.exists(small)
+for f in [small] if have_small else sorted(glob.glob(os.path.join(root, "transformer", "*.safetensors"))):
     for k, t in read_safetensors(f):
-        dt = torch.float8_e4m3fn if k in fp8_names else torch.float32 if any(p in k for p in fp32) else torch.bfloat16
+        dt = t.dtype if have_small else torch.float8_e4m3fn if k in fp8_names else torch.float32 if any(p in k for p in fp32) else torch.bfloat16
         set_module_tensor_to_device(tr, k, "cuda", value=t, dtype=dt)
 left = [n for n, p in tr.named_parameters() if p.device.type == "meta"]
 assert not left, f"weights missing: {left[:5]}"
+if not have_small:
+    try:
+        save_small(small, tr.state_dict())
+    except OSError as err:  # a full disk only means the next start is slow again
+        print("could not save the small copy:", err, flush=True)
 tr.to("cuda")
 tr.enable_layerwise_casting(storage_dtype=torch.float8_e4m3fn, compute_dtype=torch.bfloat16)
 tr.eval()
 vae = AutoencoderKL.from_pretrained(root, subfolder="vae", torch_dtype=torch.bfloat16).to("cuda")
 pipe.register_modules(transformer=tr, vae=vae)
-print(f"VRAM after load: {torch.cuda.memory_allocated() / 1e9:.1f} GB", flush=True)
+print(f"VRAM after load: {torch.cuda.memory_allocated() / 1e9:.1f} GB after {time.time() - t0:.0f}s", flush=True)
+
+
+def someone_else_needs_it():
+    """Our own work is paused here, so whatever load is left belongs to a game."""
+    torch.cuda.synchronize()
+    loads = []
+    for _ in range(2):
+        time.sleep(1.2)
+        out = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"], capture_output=True, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+        loads.append(int(out.split()[0]) if out.split() else 0)
+    return min(loads) >= 40
+
+
+games_first = os.environ.get("GAMES_FIRST") == "1"
 
 t0 = time.time()
 for i, (m, e) in enumerate(zip(todo, embeds), 1):
+    if games_first and i % 5 == 0 and someone_else_needs_it():
+        print("PAUSED: something else needs the graphics card", flush=True)
+        sys.exit(75)
     gen = torch.Generator("cuda").manual_seed(m["seed"] % (2**32))
     with torch.inference_mode():
         img = pipe(

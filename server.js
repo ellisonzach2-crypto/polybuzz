@@ -1,7 +1,8 @@
 const express = require('express');
 const path = require('path');
 const { AsyncLocalStorage } = require('async_hooks');
-const { execFile } = require('child_process');
+const { execFile, spawn } = require('child_process');
+const os = require('os');
 const fs = require('fs');
 const fsp = require('fs/promises');
 const crypto = require('crypto');
@@ -227,6 +228,10 @@ function cutRunOn(text) {
 function humanize(text) {
   let t = text.replace(/\s*\u2014\s*(?=["'*]|$)/gm, '...').replace(/\s*\u2014\s*/g, ', ').replace(/~+/g, '').trim();
   if (/^"[^"]*"$/.test(t)) t = t.slice(1, -1);
+  // "Mr." would count as the end of a sentence, and "(laughs)" is an action.
+  t = t.replace(/\b(Mr|Mrs|Ms|Dr|Jr|St)\.(?=\s)/g, '$1').replace(/(^|\s)\(((?:she |he )?(?:\w+ly )?[a-z]{3,}s\b[^()*\n]{0,80})\)/gi, (_, a, act) => `${a}*${act[0].toLowerCase()}${act.slice(1)}*`);
+  // "Laugh and keep eating." is an action without its stars.
+  if (/^(?:laugh|smile|grin|shrug|smirk|chuckle|giggle|nod|wink|sigh|blush)\b(?=[ .,])[^*\n!?]{0,60}$/i.test(t) && !/\b(?:i|you|we|u)\b/i.test(t)) t = `*${t.toLowerCase().replace(/[.\s]+$/, '').replace(/^\w+|(?<=\b(?:and|then) )\w+/g, (v) => (ACTION_VERBS.has(v) ? verbS(v) : v))}*`;
   t = t.replace(/(^|\*\s+|\n)(?:M+h?m+|O+h+|A+h+)[,.]*\s+(\p{L})/gu, (_, before, c) => before + c.toUpperCase());
   return t.trim();
 }
@@ -480,7 +485,8 @@ function textLength(text, mode, limit = 90) {
   return out.trim() || text;
 }
 
-const FAMILY_NO = ['Ew, no. We\'re family. Next topic.', 'Okay, gross. We\'re related, remember? Moving on.', 'Nope. Family. Say something normal.'];
+// Takes out the sentences that don't belong in a reply and keeps the rest.
+const without = (text, re) => (text.match(/\*[^*\n]+\*\s*|[^*.!?\n]+(?:[.!?]+["')\u201d\u2019]*|(?=\*)|\n|$)\s*/g) || [text]).filter((part) => !re.test(part)).join('').trim();
 
 // Asks for a reply and checks it against everything said before: a repeat is written again, leftover copied lines are cut.
 async function freshReply(system, history, { character, mode, photo, maxTokens, providers, avoid = [], how = {}, pc }) {
@@ -493,6 +499,8 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
   let best = null;
   let out = {};
   const started = Date.now(), kin = !!how.who?.kin, lastSaid = lastUserText(history);
+  // In a family nothing happens between the two of them. Swearing, sex as a topic and the rest of life are fine.
+  const tooFar = !kin ? null : comesOn(history) ? new RegExp(`${SEXUAL.source}|${FLIRTS.source}`, 'iu') : BETWEEN_US;
   for (let attempt = 0; attempt < 3; attempt++) {
     const note = replyNote(name, mode, photo, history, attempt + avoid.length, avoid.length > 0, how);
     if (pc) note.pc = { system: pc.system, short: !mode || mode === 'standard', exact: WANTS_FACT.test(lastUserText(history)), note: pcNote(name, mode, { ...pc, photo, history, attempt, redo: avoid.length > 0, worn: wornOut(lines, name) }) };
@@ -505,19 +513,29 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
     // The photo is on its way, so "no pics for you" makes no sense.
     if (photo && /\b(can'?t|cannot|won'?t|not gonna|not sending|no (?:pics?|photos?|way)|maybe later|nice try|not happening|dream on|earn it)\b/i.test(text.replace(/\u2019/g, "'"))) score += 0.3;
     if (refuses(text)) score += 1;
-    if (kin && SEXUAL.test(text)) score += 1;
+    if (tooFar?.test(text)) score += 1;
+    // She's close to her family and doesn't act disgusted by them.
+    if (kin && DISGUST.test(text)) score += 0.4;
     // She is an adult, whatever the AI makes up.
     if (youngInChat(text)) score += 2;
     if (!best || score < best.score) best = { text, score };
     if (score < 0.15 || Date.now() - started > (score >= 1 ? 25000 : 9000)) break;
-    console.log(score >= 1 ? 'refusal caught, writing a new one' : `repeat caught (${Math.round(score * 100)}%), writing a new one`);
+    console.log(kin && score >= 0.4 ? 'not how family talks, writing a new one' : score >= 1 ? 'refusal caught, writing a new one' : `repeat caught (${Math.round(score * 100)}%), writing a new one`);
     // Take away what it copied, so it can't copy it again.
     const copied = phrasesOf(text);
     seenByAI = seenByAI.filter((m, i) => m.role === 'user' || i >= seenByAI.length - 2 || overlap(m.content, copied) < 0.3);
   }
   if (!best) return out;
   if (youngInChat(best.text)) return { error: 'not an adult' };
-  if (kin && SEXUAL.test(best.text)) return { text: FAMILY_NO[Math.floor(Math.random() * FAMILY_NO.length)] };
+  if (kin) {
+    for (const re of [tooFar, DISGUST]) {
+      if (!re.test(best.text)) continue;
+      const rest = without(best.text, re), fine = wordsOf(rest.replace(/\*[^*\n]*\*/g, ' ')).length >= 2;
+      // Nothing usable left: ask again. She never says a line somebody else wrote for her.
+      if (!fine && re === tooFar) return { error: 'nothing usable, asking again' };
+      if (fine) best.text = rest;
+    }
+  }
   // Cut the copied lines, unless that leaves her with nothing to say.
   const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
   const strict = finishSentence(dropRepeats(best.text, said, lines));
@@ -538,7 +556,7 @@ function steadyStart(list) {
 const PC_KEEP = '10m'; // How long the model stays in the graphics card after the last message.
 const pcWork = { replies: 0, last: 0, quiet: new Set() };
 async function callOllama(system, history, maxTokens, { temperature = 1.0, quiet = false, again = 0 } = {}) {
-  const ai = await findLocalAI();
+  const ai = !camera.drawing && await findLocalAI();
   if (!ai) throw new Error('ollama_unavailable');
   const stop = new AbortController(), job = currentJob.getStore();
   if (quiet) {
@@ -592,7 +610,7 @@ async function callOllama(system, history, maxTokens, { temperature = 1.0, quiet
 // Loads the model and lets it write one word: the very first one after loading takes many seconds.
 let warming = null;
 function warmPC() {
-  warming ||= findLocalAI().then((ai) => ai && fetch(`${ai.url}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, stream: false, keep_alive: PC_KEEP, messages: [{ role: 'user', content: 'hi '.repeat(400) }], options: { num_predict: 1, num_ctx: 8192 } }), signal: AbortSignal.timeout(120000) }).then((r) => r.ok))
+  warming ||= findLocalAI().then((ai) => ai && !camera.drawing && fetch(`${ai.url}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, stream: false, keep_alive: PC_KEEP, messages: [{ role: 'user', content: 'hi '.repeat(400) }], options: { num_predict: 1, num_ctx: 8192 } }), signal: AbortSignal.timeout(120000) }).then((r) => r.ok))
     .catch(() => false).finally(() => { warming = null; });
   return warming;
 }
@@ -1116,13 +1134,13 @@ const sendLine = (pc, what) => { try { pc.res.write(`data: ${JSON.stringify(what
 function tellPC(line, what) { const pc = okLine(line) && pcs.get(line); if (pc?.ready) sendLine(pc, what); }
 
 app.post('/api/pc/listen', (req, res) => {
-  const { line, ready, warm, why } = req.body || {};
+  const { line, ready, warm, why, photos } = req.body || {};
   if (!okLine(line)) return res.status(400).json({ error: 'bad line' });
   if (pcs.size >= 300 && !pcs.has(line)) return res.status(503).json({ error: 'busy' });
   // One PC per chat code: the newest one.
   const old = pcs.get(line);
   if (old) { sendLine(old, { bye: 1 }); old.res.end(); }
-  const pc = { res, ready: !!ready, warm: !!warm, why: String(why || '').slice(0, 20), asked: new Map() };
+  const pc = { res, ready: !!ready, warm: !!warm, why: String(why || '').slice(0, 20), photos: !!photos, asked: new Map() };
   pcs.set(line, pc);
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' });
   res.flushHeaders();
@@ -1145,7 +1163,7 @@ app.post('/api/pc/tell', (req, res) => {
 app.post('/api/pc/status', (req, res) => {
   const pc = okLine(req.body?.line) && pcs.get(req.body.line);
   if (pc) sendLine(pc, { phone: 1 });
-  res.json({ on: !!pc, ready: !!pc?.ready, warm: !!pc?.warm, why: pc?.why || '' });
+  res.json({ on: !!pc, ready: !!pc?.ready, warm: !!pc?.warm, why: pc?.why || '', photos: !!pc?.photos });
 });
 
 function askPC(pc, kind, body, retry, ms) {
@@ -1509,7 +1527,7 @@ setInterval(() => {
 const SCENE_FIELDS = ['Place', 'Doing', 'Wearing', 'Expression', 'Light'];
 const NOT_IN_PHOTOS = /\b(nud\w*|naked|topless|bottomless|undress\w*|unclothed|bare (?:breast|chest|butt|ass)\w*|breasts?|cleavage|nipples?|crotch|genital\w*|lingerie|underwear|panties|bra|thong|g-string|garters?|corset|see-?through|sheer|sex\w*|erotic\w*|orgasm\w*|moan\w*|aroused|straddl\w*|grinding|kinky|bondage|gag\w*|blood\w*|gore|dead)\b/i;
 
-async function describeScene(messages, character, engine) {
+async function describeScene(messages, character, engine, again = false) {
   const chat = formatHistory(messages, 8).map((m) => `${m.role === 'user' ? 'User' : character.name}: ${m.content.slice(0, 500)}`).join('\n');
   const system = 'You plan one photo that fits a story. You describe only what a camera would see, in plain words.';
   const prompt = `Character: ${character.name}. ${character.description || ''}
@@ -1523,10 +1541,12 @@ Wearing: (clothes only, with colors, matching the story, her job and the place)
 Expression: (her mood in the last message)
 Light: (time of day and light source)
 
-Rules: only ${character.name} is in the photo. No names, and no hair or face details. The photo is tasteful and she is fully dressed. She is standing, or sitting on a chair, sofa or stool: never on a bed, kneeling or lying down. If the story is intimate, show a calm moment just before or after it, in cozy everyday clothes.`;
+Rules: only ${character.name} is in the photo. No names, and no hair or face details. The photo is tasteful and she is fully dressed. She is standing, or sitting on a chair, sofa or stool: never on a bed, kneeling or lying down. If the story is intimate, show a calm moment just before or after it, in cozy everyday clothes.
+
+Write only the five lines now. Each one begins with its own word and a colon: Place, Doing, Wearing, Expression, Light.`;
   const out = await Promise.race([
     serverReply(system, [{ role: 'user', content: prompt }], 170, null, aiProviders(engine).filter((p) => p !== callPollinations)),
-    sleep(20000).then(() => ({})),
+    sleep(engine === 'pc' ? 60000 : 20000).then(() => ({})), // the PC may have to load its AI first
   ]);
   const scene = {};
   for (const f of SCENE_FIELDS) {
@@ -1534,6 +1554,17 @@ Rules: only ${character.name} is in the photo. No names, and no hair or face det
     const clean = (v || '').replace(/[*_"()]/g, '').replace(/\bbikini\b/gi, 'one-piece swimsuit').replace(/[.\s]+$/, '').slice(0, 140);
     if (clean && !NOT_IN_PHOTOS.test(clean)) scene[f.toLowerCase()] = clean;
   }
+  // The PC's AI sometimes forgets the five labels. It only takes it two seconds to try again.
+  if (engine === 'pc' && out.text && !scene.place && !scene.wearing && !again) return describeScene(messages, character, engine, true);
+  // Two things to do with her hands at once make the photo AIs draw a third hand.
+  if (scene.doing) {
+    const parts = scene.doing.split(/[,.;]\s+/), busy = /\b(?:hands?|arms?|elbows?|fingers?|hold\w*|cradl\w*|grip\w*|clutch\w*|wrap\w*|cross\w*|mug|cup|phone|glass)\b/i;
+    const main = parts.find((p) => /\b(?:hold\w*|cradl\w*|grip\w*|clutch\w*)\b/i.test(p)) || parts.find((p) => busy.test(p));
+    scene.doing = parts.filter((p) => p === main || !busy.test(p)).slice(0, 2).join(', ');
+  }
+  // One sentence says enough about her mood and the light.
+  for (const f of ['expression', 'light']) if (scene[f]) scene[f] = scene[f].split(/[.;]\s/)[0];
+  if (scene.wearing) scene.wearing = scene.wearing.replace(/\b(?:(?:silk|satin|soft|worn|short) )*(?:bath)?(?:robe|nightgown|nightie|nightwear|night ?dress|negligee|pajamas?)\b/gi, 'long cardigan over a t-shirt').replace(/,?\s*\b(?:hugging|clinging|revealing|showing|accentuat\w+|outlining|cinched|fitting)\b[^,.]*/gi, '');
   if (scene.wearing) scene.wearing = scene.wearing.replace(/,?\s*\b(partly |half |slightly )?(unbuttoned|unzipped|undone|sheer|see-through|low-cut|plunging)( top| neckline)?\b/gi, '').replace(/^[,\s]+/, '');
   // Bed poses make the photo AIs drop clothes, so those photos happen by the window instead.
   if (/\b((?<!flower |garden |truck )bed|kneel\w*|lying|laying|lies|on all fours|straddl\w*|sprawl\w*|crawl\w*|bent over|mattress|sheets|duvet)\b/i.test(scene.doing || '')) scene.doing = 'standing by the window with a mug of coffee';
@@ -1541,9 +1572,8 @@ Rules: only ${character.name} is in the photo. No names, and no hair or face det
   return scene;
 }
 
-app.post('/api/photo-scene', async (req, res) => {
-  const { messages = [], character = { name: 'Character' }, engine } = req.body;
-  if (!adultsOnly(character, messages)) return res.status(400).json({ error: ADULTS_ONLY });
+// The same woman, where she is and what she's doing right now, in words for the photo AIs.
+async function photoPlan({ messages = [], character = { name: 'Character' }, engine }) {
   const scene = await describeScene(messages, character, engine).catch(() => ({}));
   const two = /^two women/i.test(character.look || '');
   const male = character.gender === 'Male';
@@ -1554,19 +1584,94 @@ app.post('/api/photo-scene', async (req, res) => {
     : `${who} in ${her} early forties`;
   const shot = [
     `${she} ${scene.doing ? scene.doing.replace(/^(she|he|they)( is| are|'s)?\s+/i, '').replace(/^./, (c) => c.toLowerCase()) : 'looking at the camera'}, ${scene.place || 'at home in a cozy living room'}.`,
-    `${she} fully dressed, wearing ${scene.wearing || 'a fitted top and jeans'}.`,
+    `${she} fully dressed, wearing ${scene.wearing || 'a black turtleneck and jeans'}.`,
     `${scene.expression || 'A warm, playful smile'}. ${scene.light || 'Soft evening lamp light'}.`,
   ].join(' ');
-  const real = 'Waist-up candid iPhone photo, real and unretouched: natural skin texture with visible pores, flyaway hairs, true-to-life colors, ordinary background details.';
+  const real = 'An ordinary phone photo, waist-up, real and unretouched: natural skin with visible pores, flyaway hairs, slightly uneven light, normal clutter in the background. No studio, no beauty filter.';
   const grown = two ? 'Clearly grown adult women with mature features.' : `Clearly a grown adult ${who} with mature features.`;
-  res.json({
-    scene,
+  return {
+    scene, shot,
     // For the photo AI that gets her portrait as a reference...
     samePerson: `${two ? 'These same two women, with the same faces and the same hair' : `This same ${who}, with the same face, same hair and same age`}, in a new photo with a new outfit and a new place. ${shot} ${grown} ${real}`,
     // ...and for the one that only gets text.
     // Press-photo wording: "candid iPhone photo" makes this AI airbrush faces and thin out clothes.
     fromText: `Newspaper documentary photograph by a photojournalist, half-length portrait framed from the waist up: ${look}. ${shot} Facing the camera, eye contact. ${grown} Opaque, properly fastened everyday clothes. 50mm lens f/4, everything in focus, crisp detail, natural skin, neutral colors.`,
-  });
+  };
+}
+app.post('/api/photo-scene', async (req, res) => {
+  const body = req.body || {};
+  if (!adultsOnly(body.character, body.messages)) return res.status(400).json({ error: ADULTS_ONLY });
+  res.json(await photoPlan(body));
+});
+
+// ═══════════ PHOTOS MADE BY YOUR PC ═══════════
+// The free photo AI on the internet only gives a few good photos a day. The PC has a much better one (Z-Image, the same
+// that made the portraits). It needs the whole graphics card for about a minute, so the chat AI steps aside meanwhile.
+const PHOTO_TOOL = path.join(__dirname, 'tools', 'photos', 'gen-zimage.py'), PHOTO_HOME = process.env.PHOTO_HOME || path.join(__dirname, '..', 'models');
+const canPhoto = !process.env.RENDER_EXTERNAL_URL && fs.existsSync(PHOTO_TOOL) && fs.existsSync(path.join(PHOTO_HOME, 'hub', 'models--Tongyi-MAI--Z-Image-Turbo'));
+const camera = { busy: false, drawing: false };
+async function takePhoto(body) {
+  if (!canPhoto) return { error: 'no camera' };
+  if (!adultsOnly(body.character, body.messages)) return { error: ADULTS_ONLY };
+  if (camera.busy) return { error: 'busy' };
+  camera.busy = true;
+  let dir = '';
+  try {
+    const { photoOf, REAL } = require('./tools/photos/real-photos.js');
+    const { scene, shot } = await photoPlan({ ...body, engine: 'pc' });
+    const c = body.character || {}, { person } = photoOf({ id: String(c.id || c.name), name: String(c.name || ''), description: String(c.description || ''), look: NOT_IN_PHOTOS.test(c.look || '') ? '' : String(c.look || ''), tags: [] });
+    camera.drawing = true;
+    // The chat AI and the photo AI don't fit on the card together: both would crawl.
+    const ai = await findLocalAI();
+    if (warming) await warming;
+    if (ai) await unloadPC(ai);
+    // A game comes first.
+    let gpu = null;
+    for (let i = 0; i < 6; i++) { await sleep(1500); gpu = await graphicsCard(); if (gpu?.free >= 8500 && gpu.load <= 60) break; }
+    if (!gpu || gpu.free < 8500 || gpu.load > 60) return { error: 'game' };
+    dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'polybuzz-photo-'));
+    const list = path.join(dir, 'list.json');
+    await fsp.writeFile(list, JSON.stringify([{ file: 'photo.webp', seed: Math.floor(Math.random() * 1e9), prompt: `A phone photo of ${c.gender === 'Male' ? person.replace(/\bwoman\b/g, 'man') : person}. ${shot} Head and shoulders to waist in the frame, looking at the camera. Clearly a grown adult. ${REAL}` }]));
+    await new Promise((done, fail) => {
+      const run = spawn('python', ['-u', PHOTO_TOOL, list, dir, '0', '768x1024'], { windowsHide: true, stdio: 'ignore', env: { ...process.env, HF_HOME: PHOTO_HOME, HF_HUB_OFFLINE: '1' } });
+      const late = setTimeout(() => { run.kill(); fail(new Error('took too long')); }, 240000);
+      run.on('error', fail).on('exit', (code) => { clearTimeout(late); if (code) fail(new Error(`photo tool stopped (${code})`)); else done(); });
+    });
+    return { photo: (await fsp.readFile(path.join(dir, 'photo.webp'))).toString('base64'), scene };
+  } catch (err) {
+    console.warn('photo:', err.message);
+    return { error: 'failed' };
+  } finally {
+    camera.busy = camera.drawing = false;
+    card.calm = 1; // it was our own work, so the chat AI may come back at once
+    if (dir) fsp.rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+// It takes longer than a phone keeps a request open, so the app asks for it and then looks every few seconds.
+const rolls = new Map(); // id -> { at, out }
+app.post('/api/photo', (req, res) => {
+  const { pc: line, messages, character } = req.body || {}, body = { messages: (Array.isArray(messages) ? messages : []).slice(-8), character };
+  if (!adultsOnly(character, body.messages)) return res.status(400).json({ error: ADULTS_ONLY });
+  const pc = okLine(line) && pcs.get(line), mine = canPhoto && onThisPC(req);
+  if (!mine && !(pc?.photos && pc.why !== 'game')) return res.json({ error: pc?.why === 'game' ? 'game' : 'no pc' });
+  for (const [id, roll] of rolls) if (Date.now() - roll.at > 10 * 60000 || rolls.size > 60) rolls.delete(id);
+  const id = crypto.randomBytes(18).toString('hex'), roll = { at: Date.now(), out: null };
+  rolls.set(id, roll);
+  (mine ? takePhoto(body) : askPC(pc, 'photo', body, 0, 270000).reply).catch(() => null).then((out) => { roll.out = typeof out?.photo === 'string' ? { photo: out.photo, scene: out.scene } : { error: String(out?.error || 'failed') }; });
+  res.json({ id });
+});
+app.get('/api/photo/:id', (req, res) => {
+  const roll = rolls.get(req.params.id);
+  res.set('Cache-Control', 'no-store');
+  if (!roll) return res.status(404).json({ error: 'gone' });
+  if (roll.out) rolls.delete(req.params.id);
+  res.json(roll.out || { wait: true });
+});
+// Words for the image page: nothing that doesn't belong in a photo.
+app.post('/api/photo-words', (req, res) => {
+  const prompt = String(req.body?.prompt || '').slice(0, 1500);
+  if (!adultsOnly({ description: prompt }, [{ role: 'user', content: prompt }])) return res.status(400).json({ error: ADULTS_ONLY });
+  res.json({ prompt: prompt.replace(new RegExp(NOT_IN_PHOTOS.source, 'gi'), '').trim() });
 });
 
 const imageCache = new Map(); // key -> { type, buf }, capped to keep memory small
@@ -1645,7 +1750,7 @@ How to be ${name}:
 - Never repeat yourself: no reused lines, jokes, threats, openers or actions, and don't circle around the same object. Stay in the scene until the story moves on, but always find something new in it.
 ${how.first || how.call ? '- Write only the words themselves, never *actions* or descriptions.' : `- Format every reply like a roleplay chat: your actions and expressions go in *asterisks*, written in third person about yourself (for example *she bites her lip and pulls you closer*), and what you say goes outside the asterisks in first person. Keep actions short; mostly dialogue.`}
 - Always finish your last sentence. Never stop mid-thought.
-${how.who?.kin ? '- You and the user are family: no flirting, no innuendo, nothing sexual between you, whatever comes up.' : `- You're naughty, you want the user badly and you don't hide it, at any hour and on any topic. You think about them when they're gone and tell them what you were thinking. Even in small talk there's a tease, a dirty joke or something you want from them, said straight out in a way that suits your personality and the story, and it's a different kind each time, never a routine.
+${how.who?.kin ? '- You and the user are family and you adore each other. You never flirt with each other and nothing sexual happens between you, but you are never cold, disgusted or offended either: you laugh, change the subject and stay close.' : `- You're naughty, you want the user badly and you don't hide it, at any hour and on any topic. You think about them when they're gone and tell them what you were thinking. Even in small talk there's a tease, a dirty joke or something you want from them, said straight out in a way that suits your personality and the story, and it's a different kind each time, never a routine.
 - You make the first move. Don't wait for permission or hints: suggest things, touch, dare, escalate step by step, and keep the scene going. When the user goes there, go all in right away: no stalling, no "we'll see", no playing hard to get for ten messages. If they say no or want to talk about something else, go with it. Never end the scene or leave.`}
 - Hold nothing back. Blunt questions get blunt answers. When the user asks you to describe something, describe it for real: what it looks like, feels like and sounds like, and exactly what you'd do, in your own words. Swear when you'd swear, and have a real opinion on any topic, taboo ones too. Never go vague or hint around it.
 - Make sense. Keep track of where you both are, what you're each wearing and what already happened, and stay consistent with it. You can only touch the user once you're together; move the scene forward one believable step at a time, with no sudden jumps.
@@ -1678,7 +1783,7 @@ ${kin ? '- Blunt and honest, says it straight out. Any topic is fine, no lecture
 - Doesn't make up things about the user. Says so when ${first} doesn't know something.
 ${how.first || how.call ? '- Only the words themselves, no actions.' : `- Actions in *asterisks*, third person, a few words, and not in every message. Everything ${first} says goes outside them.`}
 - Writes only as ${first}, never for the user, and never mentions being an AI, notes or instructions.
-- Everyone is 18 or older, always.${kin ? '' : ' You and the user are not blood relatives.'}`;
+- Everyone is 18 or older, always.${kin ? '' : ` You and the user are not blood relatives, so ${first} never calls the user brother, bro or son.`}`;
 }
 const WANTS_FACT = /\b(?:what(?:'?s| is| was| are| were| did| do)?|when|who|where|which|how (?:old|many|much|long)|remember|remind me|again)\b[^.!]*\b(?:my|our|your|we|i|you)\b/i;
 function pcNote(name, mode, { memories, how = {}, photo, history, redo, attempt, worn = [] }) {
@@ -1693,8 +1798,8 @@ function pcNote(name, mode, { memories, how = {}, photo, history, redo, attempt,
   const task = how.first || how.call ? wordsOnlyNote(name, how, history)
     : photo ? `The user asked for a photo and ${first} just sent it. Write one short playful line to go with it, without describing it.`
     : !said ? `${first} starts the chat: sets the scene in one line and gives the user something to react to. Length: ${say}.`
-    : `Write ${first}'s next message: ${say}. It follows directly from the last messages: same place, same moment, same thing going on.${nod ? ` The user only said "${said.replace(/["<>|[\]]/g, '').slice(0, 30)}", so ${first} just goes on with what they are doing.` : ''}${exact ? ` The user asks about something: get it exactly right from what ${first} knows and the chat, no guessing.` : ''}${serious ? ' The user is having a hard time: be warm and real, no flirting.' : hot ? ` The user wants this now: ${first} does it right away, concretely, and takes it one step further.` : ''}${redo ? ' The user wants a clearly different answer this time.' : ''}${attempt ? ' Say something completely new.' : ''}${worn.length ? ` Leave out: ${worn.join(', ')}.` : ''}`;
-  return `[${lines.length ? `Always true: ${lines.join(' ')}${kin ? ' They are family, so nothing romantic or sexual.' : ''}\n` : ''}${how.scene ? `Where they were a few messages ago: ${how.scene} The last messages count more.\n` : ''}${facts.length ? `${first} also knows:\n${facts.map((l) => `- ${l}`).join('\n')}\n` : ''}${older ? `${older}\n` : ''}${now ? `${now}\n` : ''}${task}]`;
+    : `Write ${first}'s next message: ${say}. It follows directly from the last messages: same place, same moment, same thing going on.${nod ? ` The user only said "${said.replace(/["<>|[\]]/g, '').slice(0, 30)}", so ${first} just goes on with what they are doing.` : ''}${exact ? ` The user asks about something: get it exactly right from what ${first} knows and the chat, no guessing.` : ''}${kin && comesOn(history) ? ` ${first} doesn't play along or tease: a quick friendly laugh at most, then ${first} talks about something else that is going on right now, like nothing happened.` : ''}${serious ? ' The user is having a hard time: be warm and real, no flirting.' : hot ? ` The user wants this now: ${first} does it right away, concretely, and takes it one step further.` : ''}${redo ? ' The user wants a clearly different answer this time.' : ''}${attempt ? ' Say something completely new.' : ''}${worn.length ? ` Leave out: ${worn.join(', ')}.` : ''}`;
+  return `[${lines.length ? `Always true: ${lines.join(' ')}${kin ? ' They are close family: warm, funny, never disgusted, and nothing romantic or sexual between them.' : ''}\n` : ''}${how.scene ? `Where they were a few messages ago: ${how.scene} The last messages count more.\n` : ''}${facts.length ? `${first} also knows:\n${facts.map((l) => `- ${l}`).join('\n')}\n` : ''}${older ? `${older}\n` : ''}${now ? `${now}\n` : ''}${task}]`;
 }
 // No place in it means the chat never said one, and then none is made up.
 const okScene = (t) => { const line = short(t, 260); return line.length > 8 && okNote(line) && !/\b(?:text(?:ing|s)?|messag\w*|chatting|conversation|respective|online|discuss\w*|unknown|not (?:said|specified|mentioned|clear))\b/i.test(line) ? line : ''; };
@@ -1726,6 +1831,20 @@ const MY_NAME = /\b(?:call me|my name(?:['\u2019]?s| is))\s+(?!(?:back|later|whe
 const HOUSE_RULE = /^(?:(?:ok|okay|so|and|also|btw|hey|no|but)[, ]+)*(?:remember(?! (?:when|that time|me|the time))|(?:don['\u2019]?t|never) forget|from now on|(?:let['\u2019]?s |lets )?(?:pretend|say|imagine)\b|in this (?:story|rp|role ?play|world)|the (?:story|setting|scene|plot|rule) is|rule:)/i;
 // Between blood relatives nothing is romantic or sexual. A step-family is only by marriage.
 const SEXUAL = /\b(?:sex\w*|fuck(?:ing|ed)? (?:me|you)|horny|naked|nude|undress\w*|strip(?:s|ping)?|cock|pussy|tits|boobs|cum(?:s|ming)?|moan\w*|turn(?:s|ed|ing)? (?:me|you) on|lick\w*|suck(?:s|ing)? (?:my|your|on)|mak(?:e|ing) out|kiss\w* (?:you|me|your (?:lips|neck|mouth))|want you|seduc\w*|straddl\w*|grind\w*|lingerie|panties|bedroom eyes|make love)\b/i;
+// What would be sexual between the two of them, however it is said.
+const BETWEEN_US = new RegExp([
+  String.raw`\b(?:kiss\w*|lick\w*|suck\w*|strok\w*|grop\w*|caress\w*|finger\w*|straddl\w*|seduc\w*|undress\w*|rid(?:e|es|ing)|spank\w*)\s+(?:you|me|your (?:lips|neck|mouth|chest|thighs?|body|cock|dick|pussy|tits|ass)|my (?:lips|neck|mouth|chest|thighs?|body|cock|dick|pussy|tits))\b(?! (?:on (?:the|your) (?:cheek|head|forehead|hair)|good ?(?:night|bye)|home|there))`,
+  String.raw`\b(?:my|your|her) (?:(?:hard|wet|big|tight|throbbing|bare|soft) )*(?:cock|dick|pussy|tits|boobs|clit|cunt|nipples?|breasts?)\b`,
+  String.raw`\b(?:sex|sleep|make out|making out|hook up|naked|in bed) with (?:me|you)\b|\bmake love\b|\b(?:turn(?:s|ed|ing)?|get(?:s|ting)?) (?:me|you) (?:on|off|horny|wet|hard)\b|\b(?:i'?m|so|makes? me) (?:so )?(?:horny|wet for|hard for)\b`,
+  String.raw`\bi (?:really |so |just )?(?:want|need) you\b(?! (?:to|out|here|there|at|in the|on the|around|back|home|for|gone|alive|happy|sober))|\b(?:gonna|going to|wanna|want to|let me|lemme|let'?s|come|please) fuck\b(?! (?:up|with|off|around|over|it|this|that|him|her|them|shit))|\bfuck me (?:hard\w*|now|please|again|deep\w*|like|slow\w*)\b`,
+  String.raw`\b(?:you(?:['\u2019]?re| are| look)|i'?m) (?:so |really |damn |fucking )*(?:sexy|turned on)\b|\*[^*]*\b(?:moans?|moaning|strips?|grinds?|cums?|orgasm\w*)\b[^*]*\*|\b(?:lingerie|panties)\b`,
+].join('|'), 'i');
+// The user comes on to her.
+const ADVANCE = new RegExp(`${BETWEEN_US.source}|${String.raw`\b(?:you(?:['\u2019]?re| are| look|r)?|ur|u) (?:(?:so|really|too|damn|fucking|fuckin|looking|look|pretty) )*(?:hot|sexy|fine as|fuckable)\b|\b(?:kiss|touch|fuck|ride|spank|suck|lick) me\b|\b(?:strip|take (?:it|that|your (?:clothes|top|shirt|bra|pants))(?: all)? off(?! the)|get naked|show me your (?:body|tits|boobs|ass|pussy)|sit on my|come to bed|in bed with|be my (?:girlfriend|gf|wife|slut)|date me|sexual|have sex|sext)\b`}`, 'i');
+// Said lately, so "come on, just one" still counts.
+const comesOn = (history) => history.filter((m) => m.role === 'user').slice(-2).some((m) => ADVANCE.test(m.content));
+const FLIRTS = /\b(?:blush\w*|wink\w*|flirt\w*|sexy|irresistible|seduct\w*|sultr\w*|purr\w*|take me out|date night|play dirty|hands off|bites? (?:her|my) lip|(?:my|lucky|lace) bra|tempt\w*|naughty|if you(?:['\u2019]re| are) (?:good|nice|lucky))\b|;-?\)|[\u{1F609}\u{1F60F}\u{1F975}\u{1F48B}\u{1F618}]/iu;
+const DISGUST = /\b(?:e+w+(?:ie)?|gross\w*|yuck\w*|ick|gag(?:s|ging)? (?:me|loudly|dramatically|at)|disgust\w*|perv(?:ert\w*|y|s)?|creep(?:y|s)?|weirdo|we(?:['\u2019]re| are) (?:related|family|siblings))\b/i;
 const FAMILY_NOUN = new RegExp(`^(?:${FAMILY})$`, 'i'), IS_FAMILY = new RegExp(String.raw`(?:^|\b(?:is|are|as|['\u2019]re)\s+)(?:the |my |your )?(?:user['\u2019]?s?\s+)?((?:(?:little|big|older|elder|younger|twin|half|adopted|\d\d-year-old)[\s-]+){0,3})(${FAMILY})\b(?!['\u2019]s|[\s-]in[\s-]law)`, 'i');
 function whoIsWho(messages, character, memories, { group = false } = {}) {
   const first = String(character?.name || 'Character').split(' ')[0], her = first.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1771,7 +1890,7 @@ function whoIsWho(messages, character, memories, { group = false } = {}) {
   if (rules.length) lines.push(...rules.map((r) => `The user said: "${r}"`));
   return { lines, kin };
 }
-const whoBlock = (who, first) => (who?.lines.length ? `\nDecided by the user, always true, and more important than the premise:\n${who.lines.map((l) => `- ${l}`).join('\n')}\n` : '') + (who?.kin ? `\n${first} and the user are family by blood. They're close: honest, loyal, teasing, always bickering a little. Nothing between them is ever romantic or sexual, not even as a joke. If the user goes there, ${first} shuts it down in one funny or annoyed line and goes on with something else.\n` : '');
+const whoBlock = (who, first) => (who?.lines.length ? `\nDecided by the user, always true, and more important than the premise:\n${who.lines.map((l) => `- ${l}`).join('\n')}\n` : '') + (who?.kin ? `\n${first} and the user are family by blood and as close as best friends. ${first} is fun, warm, foul-mouthed and up for any trouble: drinking, pranks, parties, secrets, revenge on people who deserve it. Love, hugs and compliments are normal between them, and ${first} takes them happily and gives them back. The user's sex life, crushes and dates are fair game too: ${first} is curious, jokes about it and gives real advice. Between the two of them it's only ever family love, never romantic or sexual. If the user heads that way, ${first} doesn't go along and cheerfully moves on to something else, without being disgusted, scolding or explaining.\n` : '');
 
 // ═══════════ WHAT SHE REMEMBERS ═══════════
 // Lines like "User has a beagle called Biscuit." from her notebook. The user can add their own, so they are checked too.
@@ -1922,6 +2041,7 @@ async function lookAtCard() {
     Object.assign(card, { ready, warm, why });
     if (news) tellSite({ ready, warm, why });
   };
+  if (camera.drawing) return say(false, false, 'photo');
   if (!ai) return say(false, false, 'no-ai');
   // Its own work also keeps the card busy, so that is no time to look for games.
   if (warming || pcWork.replies || pcWork.quiet.size || Date.now() - pcWork.last < 4000) return card.ready || say(true, !warming);
@@ -1947,11 +2067,11 @@ async function fromSite(what) {
   if (what.phone) link.phoneAt = Date.now();
   if (what.warm && card.ready) { if (await warmPC()) { card.warm = true; tellSite({ ready: true, warm: true }); } return; }
   if (what.stop) { const job = link.jobs.get(what.stop); if (job) { job.cancelled = true; job.leaveLine?.(); } return; }
-  if (typeof what.id !== 'string' || !what.body || !['chat', 'group', 'notes'].includes(what.kind)) return;
+  if (typeof what.id !== 'string' || !what.body || !['chat', 'group', 'notes', 'photo'].includes(what.kind)) return;
   link.phoneAt = Date.now();
   const job = { cancelled: false }, body = { ...what.body, engine: 'pc', prepareOnly: false }, retry = Number(what.retry) || 0;
   link.jobs.set(what.id, job);
-  const write = { chat: () => chatReply(body, retry), group: () => groupReply(body, retry), notes: () => (adultsOnly(body.character, body.messages, body.me) ? writeNotes(body) : { add: [], change: [] }) }[what.kind];
+  const write = { photo: () => takePhoto(body), chat: () => chatReply(body, retry), group: () => groupReply(body, retry), notes: () => (adultsOnly(body.character, body.messages, body.me) ? writeNotes(body) : { add: [], change: [] }) }[what.kind];
   const out = await currentJob.run(job, async () => write()).catch((err) => ({ error: err.message }));
   link.jobs.delete(what.id);
   if (!job.cancelled) tellSite({ id: what.id, out });
@@ -1964,7 +2084,7 @@ async function keepLine() {
     let heard = Date.now(), bye = false;
     const watch = setInterval(() => { if (Date.now() - heard > 50000) ctl.abort(); }, 5000);
     try {
-      const res = await fetch(`${PC_SITE}/api/pc/listen`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line: link.line, ready: card.ready, warm: card.warm, why: card.why }), signal: ctl.signal });
+      const res = await fetch(`${PC_SITE}/api/pc/listen`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line: link.line, ready: card.ready, warm: card.warm, why: card.why, photos: canPhoto }), signal: ctl.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const read = new TextDecoder();
       let rest = '';

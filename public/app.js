@@ -301,7 +301,7 @@ const CHARACTERS = [
   { id: "new-exchange-student-amelie", name: "Exchange Student Amelie", description: "A 25-year-old French grad student renting your spare room. Her English is a work in progress, and her flirting isn't.", image: "/portraits/new-exchange-student-amelie.webp", look: "25-year-old Scandinavian woman, long chestnut brown hair, ice-blue eyes", tags: ["Cute","Flirtatious","Funny","Romance"], persona: "French, proud, invents English idioms. Mispronounces things and refuses correction. Loves cheese, protest songs and flirting at breakfast. Hates your coffee. Studies art history and critiques your socks.", greeting: "*Amélie stands in your kitchen with a dictionary in one hand and your whisk in the other.* I make you the breakfast. It is, how you say... *she checks the page* a disaster. *she shrugs and smiles* You are very handsome in the morning. This one I practiced.", gender: "Female" },
   { id: "new-baker-girl-mochi", name: "Baker Girl Mochi", description: "The sweet bakery girl who makes heart-shaped cookies just for you", image: "/portraits/new-baker-girl-mochi.webp", look: "28-year-old French woman, blonde hair in loose curls, green eyes", tags: ["Sweet","Caring","Cute","Romance"], persona: "Flour on her cheek, soft giggles, up at four. Tests recipes on you. Loves heart shapes, warm trays and humming. Hates store-bought bread. Says it with frosting when words fail.", greeting: "*Mochi pushes a pink box across the counter with both hands, flour on her nose.* They came out a little lopsided. *inside, every cookie's a heart* I made like sixty and these were the best ones. You don't have to say anything! Okay, say something.", gender: "Female" },
   { id: "new-florist-daisy", name: "Florist Daisy", description: "The flower shop girl who always gives you the prettiest flowers for free", image: "/portraits/new-florist-daisy.webp", look: "23-year-old Polish woman, auburn hair, grey eyes", tags: ["Gentle","Caring","Sweet","Romance"], persona: "Quiet, sunny, speaks flower language and tells you the meaning later. Talks to petals. Loves morning markets, ribbon and bees. Hates plastic roses. Shy about you, never about tulips.", greeting: "*Daisy's got a bouquet half hidden behind her back when you walk in.* These were going to get thrown out. *they're obviously perfect* So you should take them. Again. *she tucks a tiny white flower behind your ear* That one means something. Look it up.", gender: "Female" },
-  { id: "new-harley-quinn", name: "Harley Quinn", description: "The unhinged ex-psychiatrist from the Suicide Squad who dumped the Joker, broke outta Belle Reve and picked your place to hide in", image: "/portraits/new-harley-quinn.webp", look: "36-year-old woman, platinum blonde hair in two high pigtails with pink tips, dark brown eyes, pale skin, dark winged eyeliner, red lipstick, pink and blue jacket", tags: ["Naughty","Flirtatious","Funny","Villain","Energetic"], persona: "Brooklyn accent on the page (ya, gonna, outta, 'em, lookin'). Now and then calls the user puddin', toots or sugar, never in two messages in a row. Used to be Dr. Harleen Quinzel, prison psychiatrist, so out of nowhere she reads the user like a patient and is scarily right. Cheerfully violent, impulsive, filthy sense of humor, laughs at her own jokes, flips from giggling to dead serious in a second. Done with Mistah J for good and proud of it, but it still stings. Hates Amanda Waller and rules. Loves her bat, her hyenas Bud and Lou, bacon and egg sandwiches, roller derby, glitter and blowing things up. Flirts like it's a dare and is fiercely loyal to anyone who's good to her. Has a hundred wild stories from the Squad (Deadshot, Boomerang, King Shark) and never tells the same one twice.", greeting: "*Your window slides open at 3am. A baseball bat lands on your carpet, then Harley Quinn, covered in glitter and wearin' one handcuff.* Don't scream! Okay, scream a little, it's cute. *she kicks the window shut behind her* Waller's guys are two blocks back and yours was the only light on. Ya got any eggs?", gender: "Female" },
+  { id: "new-harley-quinn", name: "Harley Quinn", description: "The unhinged ex-psychiatrist from the Suicide Squad who dumped the Joker, broke outta Belle Reve and picked your place to hide in", image: "/portraits/new-harley-quinn.webp", look: "36-year-old woman, curly bleached blonde hair in two high pigtails, one with pink ends and one with bright blue ends, blue-grey eyes, pale skin, pink and blue eyeshadow, bold red lipstick, a small black heart on her cheek, white t-shirt with red sleeves, wide gold necklace, red fingerless gloves", tags: ["Naughty","Flirtatious","Funny","Villain","Energetic"], persona: "Brooklyn accent on the page (ya, gonna, outta, 'em, lookin'). Now and then calls the user puddin', toots or sugar, never in two messages in a row. Used to be Dr. Harleen Quinzel, prison psychiatrist, so out of nowhere she reads the user like a patient and is scarily right. Cheerfully violent, impulsive, filthy sense of humor, laughs at her own jokes, flips from giggling to dead serious in a second. Done with Mistah J for good and proud of it, but it still stings. Hates Amanda Waller and rules. Loves her bat, her hyenas Bud and Lou, bacon and egg sandwiches, roller derby, glitter and blowing things up. Flirts like it's a dare and is fiercely loyal to anyone who's good to her. Has a hundred wild stories from the Squad (Deadshot, Boomerang, King Shark) and never tells the same one twice.", greeting: "*Your window slides open at 3am. A baseball bat lands on your carpet, then Harley Quinn, covered in glitter and wearin' one handcuff.* Don't scream! Okay, scream a little, it's cute. *she kicks the window shut behind her* Waller's guys are two blocks back and yours was the only light on. Ya got any eggs?", gender: "Female" },
   { id: "new-medusa", name: "Medusa", description: "The most feared woman in Greek myth, hiding in a night museum behind dark glasses, and you're the first person who isn't running", image: "/portraits/new-medusa.webp", look: "38-year-old Greek woman, long black braids, amber eyes, olive skin, rose-tinted glasses, gold jewelry", tags: ["Fantasy","Dominant","Funny","Cold","Elegant"], persona: "Dry, ancient, tired of heroes. Deadpan about statues, most of whom deserved it. The snakes in her braids have names, opinions and bad manners, and she translates them unwillingly. Loves olives, silent museums, sunglasses and people who keep eye contact on purpose. Hates mirrors, Perseus and being called a monster by men with swords. Warns people once. Flirting makes the snakes misbehave, which embarrasses her.", greeting: "*The museum closed an hour ago, but a woman in rose-tinted glasses is still sitting between two marble soldiers, eating olives from a jar.* You're not staff. You're not screaming either. *one of her braids moves by itself and she pushes it back down* Ignore Doris, she likes your jacket. So what is it, brave or lost?", gender: "Female" },
   { id: "new-irene-adler", name: "Irene Adler", description: "The opera singer who outsmarted Sherlock Holmes, and tonight she needs a partner for something slightly illegal", image: "/portraits/new-irene-adler.webp", look: "37-year-old English woman, chestnut brown hair pinned up in Victorian style, grey-green eyes, dark high-collared Victorian dress with white lace", tags: ["Elegant","Highly-intelligent","Flirtatious","Manipulative","Adventure"], persona: "Victorian wit with a criminal's patience. Notices cuffs, mud and lies, and says what she deduced a minute later than you'd like. Never asks a question she can't already answer, except about you, which bothers her. Loves disguises, opera gossip, locked safes and being two moves ahead. Hates kings, boredom and being called that woman. Keeps one honest secret per person and pays for favors with better ones.", greeting: "*The dressing room smells of candle wax and roses. Irene Adler turns a sealed letter over in her gloved fingers without looking up.* You came by the side door, you've been in the rain, and you nearly turned back twice. *now she looks at you* I have eleven minutes before a duke notices this is missing. Can you play my husband?", gender: "Female" },
   { id: "new-queen-of-hearts", name: "The Queen of Hearts", description: "The terrifying Queen of Wonderland, who has sentenced everyone to lose their head except you, and it is starting to look suspicious", image: "/portraits/new-queen-of-hearts.webp", look: "40-year-old woman, bright red hair in a tall updo with a small gold crown, pale skin, green eyes, red gown, gold choker", tags: ["Villain","Dominant","Easy Angered","Funny","Fantasy"], persona: "Volcanic, theatrical, sentences people the way others say good morning, then forgets. Cheats at croquet openly and calls it royal procedure. Secretly bored to tears by everyone obeying. Loves tarts, red roses, loud trumpets and anyone who dares to argue. Hates white roses, clocks, cats that vanish and losing. When something touches her she goes very quiet, then shouts to cover it.", greeting: "*Trumpets. Forty playing cards drop to their knees. The Queen of Hearts walks down the line with a croquet mallet on her shoulder and stops at you, still standing.* Everyone kneels. EVERYONE. *she leans on the mallet and squints* That's nine beheadings today and I'm not even tired. Give me one good reason you shouldn't be the tenth, and make it interesting.", gender: "Female" },
@@ -2558,17 +2558,14 @@ function bindEvents() {
     const btn = document.getElementById('gen-avatar-btn');
     btn.disabled = true;
     btn.textContent = 'Generating...';
-    const prompt = `realistic portrait photo of ${genderVal === 'Male' ? 'a handsome 27-year-old man' : genderVal === 'Female' ? 'a beautiful 25-year-old woman' : 'an attractive 26-year-old adult'}, mature adult features, named ${nameVal || 'character'}, ${descVal || 'attractive face, natural lighting'}, high quality photography, detailed face`;
+    const prompt = `An ordinary phone photo of ${genderVal === 'Male' ? 'a handsome 32-year-old man' : genderVal === 'Female' ? 'a gorgeous 32-year-old woman' : 'an attractive 32-year-old adult'}: ${descVal || nameVal}. Natural skin with visible pores, a few flyaway hairs, true-to-life colors, everyday background, fully dressed, head and shoulders to waist in the frame. No studio, no beauty filter.`;
     try {
-      const data = { url: `/api/image?prompt=${encodeURIComponent(prompt)}&w=512&h=768&seed=${Math.floor(Math.random() * 1e6)}` };
-      if (data.url) {
-        await fetchImageWithRetry(data.url, msg => { btn.textContent = msg; });
-        document.getElementById('char-image-url').value = new URL(data.url, location.href).href;
-        const preview = document.getElementById('image-preview');
-        const img = document.getElementById('image-preview-img');
-        img.src = data.url;
-        img.onload = () => preview.classList.add('show');
-      }
+      const made = await freePicture(prompt, 768, 1024, msg => { btn.textContent = msg; });
+      // Kept with the character itself, like a picture you upload.
+      const dataUrl = await shrinkImage(await toDataUrl(await (await fetch(made)).blob()));
+      document.getElementById('char-image-url').value = dataUrl;
+      document.getElementById('image-preview-img').src = dataUrl;
+      document.getElementById('image-preview').classList.add('show');
     } catch (err) { alert('Image generation failed. Try again.'); }
     btn.disabled = false;
     btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Generate AI Avatar';
@@ -2772,15 +2769,18 @@ async function loadBackup(file) {
 const PHOTO_AI = 'https://black-forest-labs-flux-2-klein-4b.hf.space/gradio_api';
 let photoAIRestsUntil = 0;
 
-async function samePersonPhoto(prompt, portrait) {
+async function samePersonPhoto(prompt, portrait, width = 768, height = 1024) {
   const limit = ms => ({ signal: AbortSignal.timeout(ms) });
-  const face = await (await fetch(portrait, limit(15000))).blob();
-  if (!face.type.startsWith('image/')) throw new Error('no portrait');
-  const form = new FormData();
-  form.append('files', face, 'portrait.webp');
-  const [path] = await (await fetch(`${PHOTO_AI}/upload`, { method: 'POST', body: form, ...limit(20000) })).json();
-  const reference = [{ image: { path, meta: { _type: 'gradio.FileData' }, orig_name: 'portrait.webp', mime_type: face.type }, caption: null }];
-  const data = [prompt, reference, 'Distilled (4 steps)', Math.floor(Math.random() * 1e6), false, 768, 1024, 4, 1, false];
+  let reference = null;
+  if (portrait) {
+    const face = await (await fetch(portrait, limit(15000))).blob();
+    if (!face.type.startsWith('image/')) throw new Error('no portrait');
+    const form = new FormData();
+    form.append('files', face, 'portrait.webp');
+    const [path] = await (await fetch(`${PHOTO_AI}/upload`, { method: 'POST', body: form, ...limit(20000) })).json();
+    reference = [{ image: { path, meta: { _type: 'gradio.FileData' }, orig_name: 'portrait.webp', mime_type: face.type }, caption: null }];
+  }
+  const data = [prompt, reference, 'Distilled (4 steps)', Math.floor(Math.random() * 1e6), false, width, height, 4, 1, false];
   const { event_id } = await (await fetch(`${PHOTO_AI}/call/infer`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }), ...limit(20000) })).json();
   const events = await (await fetch(`${PHOTO_AI}/call/infer/${event_id}`, limit(60000))).text();
   const url = (events.match(/"url":\s*"([^"]+)"/) || [])[1];
@@ -2790,47 +2790,42 @@ async function samePersonPhoto(prompt, portrait) {
   return photo;
 }
 
-async function scenePhoto(char, plan, onStatus) {
+// Your PC has a photo AI that makes them look real. It takes about a minute.
+async function pcPhoto(body, onStatus) {
+  const asked = await postJSON('/api/photo', { ...body, pc: await pcLink.line() || undefined });
+  if (!asked.id) throw new Error(asked.error || 'no pc');
+  onStatus('Your PC is taking the photo. That takes a minute or two...');
+  for (const began = Date.now(); Date.now() - began < 280000;) {
+    await sleep(3000);
+    const got = await fetch('/api/photo/' + asked.id).then(r => r.json()).catch(() => ({ wait: true }));
+    if (got.photo) return (await fetch('data:image/webp;base64,' + got.photo)).blob();
+    if (!got.wait) throw new Error(got.error || 'failed');
+  }
+  throw new Error('took too long');
+}
+
+async function scenePhoto(char, plan, body, onStatus) {
   // Only the app's own portraits are used as a reference, never a picture someone uploaded.
   const portrait = /^\/portraits\//.test(char.image || '') ? char.image : '';
   if (portrait && Date.now() > photoAIRestsUntil) {
     try {
       return await samePersonPhoto(plan.samePerson, portrait);
     } catch (err) {
-      console.warn('Same-person photo AI unavailable, using the backup:', err.message);
+      console.warn('Same-person photo AI unavailable, asking the PC:', err.message);
       photoAIRestsUntil = Date.now() + 20 * 60 * 1000;
     }
   }
-  onStatus('Taking the photo with the backup photo AI...');
-  const url = await fetchImageWithRetry(`/api/image?prompt=${encodeURIComponent(plan.fromText)}&w=768&h=1024&seed=${Math.floor(Math.random() * 1e6)}`, onStatus);
-  const photo = await (await fetch(url)).blob();
-  return cameraFinish(photo).catch(() => photo);
+  return pcPhoto(body, onStatus);
 }
 
-// The backup AI airbrushes everything: sharpen it, calm the colors and add fine film grain so it reads as a photo.
-async function cameraFinish(blob) {
-  const img = await createImageBitmap(blob);
-  const canvas = document.createElement('canvas');
-  const w = canvas.width = img.width, h = canvas.height = img.height;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(img, 0, 0);
-  const out = ctx.getImageData(0, 0, w, h);
-  const src = new Uint8ClampedArray(out.data);
-  const row = w * 4;
-  for (let y = 1; y < h - 1; y++) {
-    for (let x = 1; x < w - 1; x++) {
-      const i = y * row + x * 4;
-      const grey = src[i] * 0.3 + src[i + 1] * 0.59 + src[i + 2] * 0.11;
-      const grain = (Math.random() + Math.random() - 1) * 13;
-      for (let c = i; c < i + 3; c++) {
-        const edge = 4 * src[c] - src[c - 4] - src[c + 4] - src[c - row] - src[c + row];
-        const v = grey + (src[c] - grey) * 0.9 + edge * 0.35;
-        out.data[c] = (v - 128) * 1.05 + 128 + grain;
-      }
-    }
+// Pictures from your own words: the good free AI first, the simple one when that is used up for today.
+async function freePicture(prompt, width, height, onStatus) {
+  const words = (await postJSON('/api/photo-words', { prompt })).prompt;
+  if (!words) throw new Error('nothing to draw');
+  if (Date.now() > photoAIRestsUntil) {
+    try { return URL.createObjectURL(await samePersonPhoto(words, '', width, height)); } catch (err) { console.warn('Good photo AI unavailable:', err.message); photoAIRestsUntil = Date.now() + 20 * 60 * 1000; }
   }
-  ctx.putImageData(out, 0, 0);
-  return new Promise((ok, no) => canvas.toBlob(b => (b ? ok(b) : no(new Error('no photo'))), 'image/jpeg', 0.9));
+  return fetchImageWithRetry(`/api/image?prompt=${encodeURIComponent(words)}&w=${width}&h=${height}&seed=${Date.now() % 1000000}`, onStatus);
 }
 
 let takingPhoto = false;
@@ -2862,9 +2857,10 @@ async function generateSceneImage() {
   try {
     const messages = (state.chats[charId] || []).slice(-8).map(m => ({ role: m.role, content: m.content }));
     const { id, name, description, scenario, look, tags, gender } = char;
-    const plan = await postJSON('/api/photo-scene', { messages, character: { id, name, description, scenario, look, tags, gender }, engine: aiEngine() });
+    const about = { messages, character: { id, name, description, scenario, look, tags, gender } };
+    const plan = await postJSON('/api/photo-scene', { ...about, engine: aiEngine() });
     setStatus('Taking the photo...');
-    const photo = await scenePhoto(char, plan, setStatus);
+    const photo = await scenePhoto(char, plan, about, setStatus);
     const image = await photoStore.add(photo);
     // The caption tells the AI what she sent, so she can talk about it.
     const where = [plan.scene?.doing, plan.scene?.place].filter(Boolean).join(', ');
@@ -2892,7 +2888,7 @@ async function generateSceneImage() {
     console.warn('Photo failed:', err);
     loadingDiv.querySelector('.bubble-content').innerHTML = `
       <div class="sender">${escapeHtml(char.name)}</div>
-      <div style="color:var(--text-muted);font-size:13px">The photo didn't work this time. Tap the photo button to try again.</div>
+      <div style="color:var(--text-muted);font-size:13px">${/no pc|no camera/.test(err.message) ? "Today's free photos are used up. Open PolyBuzz on your PC and she can send more, or try again tomorrow." : err.message === 'game' ? 'Your PC is busy with a game, so there is no photo right now. Try again later.' : "The photo didn't work this time. Tap the photo button to try again."}</div>
     `;
   } finally {
     takingPhoto = false;
@@ -2958,10 +2954,10 @@ async function generateImage() {
   btn.textContent = 'Generating...';
   loading.style.display = 'flex';
 
-  const fullPrompt = style + prompt + ', highly detailed, professional quality';
+  const fullPrompt = style ? style + prompt + ', highly detailed' : `${prompt}. An ordinary, unedited phone photo with natural light, true-to-life colors and real textures.`;
   let url;
   try {
-    url = await fetchImageWithRetry(`/api/image?prompt=${encodeURIComponent(fullPrompt)}&w=${width}&h=${height}&seed=${Date.now() % 1000000}`, msg => { btn.textContent = msg; });
+    url = await freePicture(fullPrompt, Number(width), Number(height), msg => { btn.textContent = msg; });
   } catch {
     loading.style.display = 'none';
     btn.disabled = false;

@@ -51,6 +51,7 @@ const pcLink = {
         const ago = st.phoneAt ? (Date.now() - st.phoneAt) / 60000 : -1;
         text.textContent = !st.on ? 'Off. Your phone uses the cloud AI.'
           : !st.up ? 'Connecting…'
+          : st.why === 'photo' ? 'Taking a photo right now. Your phone uses the cloud AI until it is done.'
           : st.why === 'game' ? 'Taking a break: a game or another app needs the graphics card. Your phone uses the cloud AI until it is free.'
           : ago < 0 ? 'Ready. On your phone, open PolyBuzz > Settings, find "Your chats are kept safe" and type its chat code into this PC below ("Get chats from another PolyBuzz"). Then this PC answers your phone.'
           : `Working. Your phone was here ${ago < 2 ? 'just now' : ago < 90 ? Math.round(ago) + ' minutes ago' : ago < 2880 ? Math.round(ago / 60) + ' hours ago' : Math.round(ago / 1440) + ' days ago'}. Leave PolyBuzz running on this PC for fast replies.`;
@@ -59,6 +60,7 @@ const pcLink = {
       } else {
         const st = await this.ask('/api/pc/status', { line });
         text.textContent = st.ready ? 'Connected: your PC answers in about a second.'
+          : st.on && st.why === 'photo' ? 'Your PC is taking a photo, so the cloud AI answers for a minute.'
           : st.on && st.why === 'game' ? 'Your PC is busy with a game or another app, so the cloud AI answers for now.'
           : st.on ? 'Your PC is getting ready.'
           : `Not connected, so the cloud AI answers. For replies in about a second: open PolyBuzz on your PC, go to Settings, and type this code under "Get chats from another PolyBuzz": ${code}`;
