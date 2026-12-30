@@ -535,6 +535,8 @@ async function freshReply(system, history, { character, mode, photo, maxTokens, 
       if (!fine && re === tooFar) return { error: 'nothing usable, asking again' };
       if (fine) best.text = rest;
     }
+    // "Course, sis." Only for a user who is a woman.
+    if (!how.woman) best.text = best.text.replace(/,\s*sis(?=\s*(?:[.,!?*]|$))/gi, '').replace(/\b(hey|hi|yo|aw+|love you|thanks|okay|ok) sis\b/gi, '$1');
   }
   // Cut the copied lines, unless that leaves her with nothing to say.
   const spoken = (t) => wordsOf(t.replace(/\*[^*\n]*\*/g, ' ')).length;
@@ -1030,6 +1032,7 @@ async function chatReply(body, retry = 0) {
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).filter((t) => typeof t === 'string').slice(-8);
   if (!adultsOnly(character, messages, me)) return { text: ADULTS_ONLY };
   how.who = whoIsWho(messages, character, memories);
+  how.woman = /\b(?:wom[ae]n|girl|female|lady)\b/i.test(body.me?.gender || '');
   how.scene = okScene(body.scene);
   const system = buildSystemPrompt(character, mode, memories, me, { ...how, moments: body.moments, clock: how.first ? null : body.clock });
   const history = formatHistory(messages, body.prepareOnly ? 16 : READ_BACK[Math.min(retry, 2)]);

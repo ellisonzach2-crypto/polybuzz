@@ -27,6 +27,7 @@ from accelerate.utils import set_module_tensor_to_device
 from diffusers import AutoencoderKL, ZImagePipeline, ZImageTransformer2DModel
 from diffusers.hooks.layerwise_casting import _GO_LC_SUPPORTED_PYTORCH_LAYERS, DEFAULT_SKIP_MODULES_PATTERN
 from PIL import Image
+from playing import playing
 from transformers import Qwen3Model
 
 manifest_path, out_dir = sys.argv[1], sys.argv[2]
@@ -144,7 +145,7 @@ games_first = os.environ.get("GAMES_FIRST") == "1"
 
 t0 = time.time()
 for i, (m, e) in enumerate(zip(todo, embeds), 1):
-    if games_first and i % 5 == 0 and someone_else_needs_it():
+    if games_first and (playing() or (i % 5 == 0 and someone_else_needs_it())):
         print("PAUSED: something else needs the graphics card", flush=True)
         sys.exit(75)
     gen = torch.Generator("cuda").manual_seed(m["seed"] % (2**32))
