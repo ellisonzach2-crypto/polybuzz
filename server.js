@@ -1864,12 +1864,12 @@ function fittingFacts(memories, history, exact) {
 const FAMILY = 'sister|sistr|sist|sis|brother|mom|mum|mother|dad|father|daughter|son|cousin|auntie|aunt|uncle|niece|nephew|twin|sibling';
 const OTHERS = 'ex[ -]?(?:wife|husband|girlfriend|gf|boyfriend|bf)|wife|husband|girlfriend|gf|boyfriend|bf|fianc[e\u00e9]e?|ex|best ?friend|bestie|friend|room ?mate|housemate|neighbou?r|boss|co-?worker|colleague|teacher|professor|tutor|coach|trainer|nurse|doctor|therapist|maid|secretary|assistant|crush|date|partner|queen|king|princess|mistress|master|servant|slave|bodyguard|landlord|landlady|nanny|babysitter|sugar ?(?:mommy|daddy)|stalker|enemy|rival|captain';
 const SPELL = { sis: 'sister', sist: 'sister', sistr: 'sister', auntie: 'aunt', mum: 'mom', gf: 'girlfriend', bf: 'boyfriend', bestie: 'best friend', lil: 'little' };
-const ROLE = String.raw`((?:(?:best |step)?(?:friend|brother|sister|dad|mom|boss|cousin|uncle|aunt|roommate|teacher|neighbou?r|son|daughter|ex)['\u2019]?s\s+)?)((?:(?:little|lil|big|older|elder|younger|step|half|twin|adopted|foster|best|new|old|hot|sexy|rich|long[ -]lost|secret|fake|real|childhood|personal|college|favou?rite|only)[\s-]*){0,3})(${FAMILY}|${OTHERS})((?:[\s-]in[\s-]law)?)\b(?!['\u2019]s)`;
+const ROLE = String.raw`((?:(?:best |step)?(?:friend|brother|sister|dad|mom|boss|cousin|uncle|aunt|roommate|teacher|neighbou?r|son|daughter|ex)['\u2019]?s\s+)?)((?:(?:blood|biological|full[\s-]?blood|little|lil|big|older|elder|younger|step|half|twin|adopted|foster|best|new|old|hot|sexy|rich|long[ -]lost|secret|fake|real|childhood|personal|college|favou?rite|only)[\s-]*){0,3})(${FAMILY}|${OTHERS})((?:[\s-]in[\s-]law)?)\b(?!['\u2019]s)`;
 const YOU_ARE = String.raw`\b(?:you(?:['\u2019]?re| are| r)|ur|u r|u are|your)\s+(?:(?:still|actually|really|now|also|just|supposed to be|gonna be|going to be)\s+)*`;
 const SHE_IS = new RegExp(String.raw`(?:${YOU_ARE}|\b(?:be|act (?:like|as)|play|as)\s+)my\s+${ROLE}`, 'i');
 const I_AM = new RegExp(String.raw`\b(?:i['\u2019]?m|i am)\s+(?:(?:still|actually|really|now|also|just)\s+)*(?:your|ur)\s+${ROLE}`, 'i');
 const NOT_HER = new RegExp(String.raw`\b(?:not|aren['\u2019]?t|never|isn['\u2019]?t|no longer)\s+(?:really |actually |even )?(?:my|your|ur)\s+(?:real |actual )?${ROLE}|\bnot (?:related|siblings|family)\b`, 'i');
-const WE_ARE = /(?:\bwe(?:['\u2019]re| are)|(?<!\b(?:they|you|we|there|people|both|parents|who)\s)\bwere)\s+(?:both |now |still |actually |just )*(step[ -]?siblings|siblings|brother and sister|sisters|brothers|twins|cousins|related|married|engaged|dating|a couple|together|exes|best friends|friends|room ?mates|neighbou?rs|strangers|co-?workers|enemies)\b/i;
+const WE_ARE = /(?:\bwe(?:['\u2019]re| are)|(?<!\b(?:they|you|we|there|people|both|parents|who)\s)\bwere)\s+(?:both |now |still |actually |just |blood |biological |full[\s-]?blood )*(step[ -]?siblings|siblings|brother and sister|sisters|brothers|twins|cousins|related|married|engaged|dating|a couple|together|exes|best friends|friends|room ?mates|neighbou?rs|strangers|co-?workers|enemies)\b/i;
 const YEARS_AFTER = String.raw`\s+((?:(?!in\b|at\b|on\b|for\b|by\b|than\b|until\b|till\b|like\b|room\b|not\b)[\w'\u2019]+,?\s+){0,6}?)(1[89]|[2-9]\d)(?=\s*(?:$|[.,!)]|years?\b|yrs?\b|y\/?o\b|and\b|an\b|now\b|btw\b|lol\b|but\b|so\b|with\b))`;
 const HER_AGE = new RegExp(String.raw`\b(?:you(?:['\u2019]?re| are| r)|ur|u r|u are|your)` + YEARS_AFTER, 'i'), MY_AGE = new RegExp(String.raw`\b(?:i['\u2019]?m|i am)` + YEARS_AFTER, 'i');
 const MY_NAME = /\b(?:call me|my name(?:['\u2019]?s| is))\s+(?!(?:back|later|when\w*|tomorrow|tonight|if|an?|the|now|again|on|in|at|crazy|any\w*|not|your|what\w*|for|and|maybe|old|stupid|insane|soon|after|before|please|is|it)\b)([a-z][\w'\u2019-]{1,20})/i;
@@ -1903,7 +1903,8 @@ function whoIsWho(messages, character, memories, { group = false } = {}) {
     const step = /step/.test(how) || !!law || new RegExp(`step[\\s-]?${word}`, 'i').test(premise);
     const rest = how.replace(/step[\s-]*/g, '').split(/[\s-]+/).filter(Boolean).map(spell).join(' ');
     const full = `${whose ? `${whose} ` : ''}${rest ? `${rest} ` : ''}${step && FAMILY_NOUN.test(word) && !law ? 'step' : ''}${word}${law ? '-in-law' : ''}`;
-    if (FAMILY_NOUN.test(word) && !whose) { it.family = { text: says(full), blood: !step }; denied = false; } else it.role = says(full);
+    const blood = !step && /\b(?:blood|biological|full[\s-]?blood)\b/i.test(how);
+    if (FAMILY_NOUN.test(word) && !whose) { it.family = { text: says(full), blood }; denied = false; } else it.role = says(full);
   };
   for (const m of messages || []) {
     if (m?.role !== 'user' || typeof m.content !== 'string') continue;
@@ -1917,7 +1918,7 @@ function whoIsWho(messages, character, memories, { group = false } = {}) {
       if (!group && (hit = I_AM.exec(line))) relation(hit, 1, (r) => `The user is ${first}'s ${r}`);
       if ((hit = WE_ARE.exec(line))) {
         const w = hit[1].toLowerCase();
-        if (/^(?:siblings|brother and sister|sisters|brothers|twins|cousins|related)$/.test(w)) { it.family = { text: `The user and ${first} are ${w}`, blood: !/step/i.test(premise) }; denied = false; } else it.we = `The user and ${first} are ${w}`;
+        if (/^(?:siblings|brother and sister|sisters|brothers|twins|cousins|related)$/.test(w)) { it.family = { text: `The user and ${first} are ${w}`, blood: /\b(?:blood|biological|full[\s-]?blood)\b/i.test(line) }; denied = false; } else it.we = `The user and ${first} are ${w}`;
       }
       if (/\bwe (?:broke up|split up|divorced)\b/i.test(line)) it.we = `The user and ${first} broke up`;
       if ((hit = /\bwe (?:both )?live ((?:together|in|with|at|next)\b[^.,!?]{0,60})/i.exec(line))) it.live = `They live ${hit[1].replace(/\s+(?:and|an|so|but|btw)\s.*$/i, '').trim()}`;
@@ -1928,9 +1929,9 @@ function whoIsWho(messages, character, memories, { group = false } = {}) {
     }
   }
   // It may also stand in her notebook or in her own story.
-  const noted = !denied && !it.family && [...notesIn(memories).filter((l) => new RegExp(`^${her}\\b`, 'i').test(l)), String(character?.description || '')].some((l) => { const m = IS_FAMILY.exec(l); return m && /\b(?:user|my|your|you)\b/i.test(m[0]) && !/step/i.test(premise + l); });
-  const named = IS_FAMILY.exec(String(character?.name || '')), byTitle = !!named && /^(?:my|your)\b/i.test(named[0]) && !/step/i.test(premise + character.name);
-  const kin = !!it.family?.blood || noted || byTitle;
+  // Only an explicit "blood" or "biological" sibling / parent in the description counts, not plain "sister" and not the character's name.
+  const noted = !denied && !it.family && [...notesIn(memories).filter((l) => new RegExp(`^${her}\\b`, 'i').test(l)), String(character?.description || '')].some((l) => /\b(?:blood|biological|full[\s-]?blood)\s+(?:sister|brother|mom|mother|dad|father|sibling|sibling|twin|cousin|daughter|son|aunt|uncle|niece|nephew|parent)/i.test(l));
+  const kin = !!it.family?.blood || noted;
   const rules = it.rules.map((r) => r.replace(/[<>|[\]"]/g, '').slice(0, 180)).filter((r) => okNote(r) && !(kin && SEXUAL.test(r)));
   const lines = [it.family?.text, kin && /wife|husband|girl|boy|crush|date|partner/.test(it.role) ? '' : it.role, kin ? '' : it.we, it.live, it.age, it.name, it.myAge].filter(Boolean).filter(okNote).map((l) => `${l}.`);
   if (rules.length) lines.push(...rules.map((r) => `The user said: "${r}"`));
