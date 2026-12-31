@@ -981,3 +981,5 @@ html.locked #lock { position: fixed; inset: 0; z-index: 10000; display: flex; fl
   #chat-input, #gc-input { min-width: 0; min-height: 44px; box-sizing: border-box; padding: 10px 4px; line-height: 24px; }
   .chat-input-wrapper .send-btn, .chat-input-wrapper .chat-img-btn { width: 44px; height: 44px; }
 }
+
+.app-note { align-self: center; max-width: 85%; margin: 6px auto; padding: 8px 14px; border: 1px solid var(--border, rgba(255,255,255,.12)); border-radius: 12px; color: var(--text-muted); font-size: 13px; line-height: 1.45; text-align: center; }

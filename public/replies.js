@@ -33,7 +33,7 @@ const dropJob = id => fetch(`/api/reply/${id}`, { method: 'DELETE', keepalive: t
 // ---- what the server needs to write the reply
 const forServer = ({ image, ...char }) => (/^data:/.test(image || '') ? char : { ...char, image });
 // The newest messages go along in full. Of older ones only yours are sent, for the 18+ check.
-const recentMessages = list => list.filter((m, i) => m.role === 'user' || i >= list.length - READ_BACK);
+const recentMessages = list => list.filter((m, i) => !isAppNote(m) && (m.role === 'user' || i >= list.length - READ_BACK));
 
 function chatRequest(charId, p) {
   const char = getAllCharacters().find(c => c.id === charId);
@@ -250,7 +250,8 @@ function deliver(key, p, reply) {
   if (onCall) {
     voiceCall.answer(text);
     if (onChat(key)) redrawChat(key);
-  } else if (onChat(key)) {
+  } else if (onChat(key) && isAppNote(message)) redrawChat(key);
+  else if (onChat(key)) {
     showTyping();
     const typed = typewriterEffect(document.getElementById('chat-messages'), text, char.image, char.name, () => {
       if (!typed.isConnected || !onChat(key)) return;

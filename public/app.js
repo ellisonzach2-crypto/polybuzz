@@ -1184,6 +1184,9 @@ async function searchOldCharacters(query) {
 }
 
 // Saves from older versions can hold broken entries: those are skipped instead of breaking the chat.
+// Notes from the app itself: shown as such, never sent to the AI as something a character said.
+const isAppNote = m => m.role === 'assistant' && /^(?:PolyBuzz: |Every character and everyone chatting here has to be 18 or older)/.test(m.content || '');
+const appNoteHTML = (m, i) => `<div class="app-note" data-i="${i}">${escapeHtml(m.content.replace(/^PolyBuzz: /, '').replace(/^./, c => c.toUpperCase()))}</div>`;
 function tidyMessages(list) {
   return (Array.isArray(list) ? list : []).filter(m => m && typeof m === 'object' && (m.role === 'user' || m.role === 'assistant'))
     .map(m => (typeof m.content === 'string' ? m : { ...m, content: '' })).filter(m => (m.content.trim() || m.image) && !/groq/i.test(m.content));
@@ -1647,7 +1650,7 @@ function renderMessages(still = false) {
   const charName = state.currentCharacter?.name || 'Character';
   const charImg = state.currentCharacter?.image;
 
-  container.innerHTML = messages.map((m, i) => `
+  container.innerHTML = messages.map((m, i) => isAppNote(m) ? appNoteHTML(m, i) : `
     <div class="chat-bubble ${m.role === 'user' ? 'user' : 'char'}" data-i="${i}">
       ${m.role !== 'user' && charImg ? `<img class="bubble-avatar" src="${charImg}" alt="" />` : ''}
       <div class="bubble-content">
@@ -2304,6 +2307,7 @@ function renderGroupMessages() {
     if (m.role === 'user') {
       return `<div class="chat-bubble user"><div class="bubble-content"><div class="sender">You</div><div class="bubble-text">${formatMessage(m.content)}</div><div class="bubble-time">${formatTime(m.ts)}</div></div></div>`;
     }
+    if (isAppNote(m)) return appNoteHTML(m, i);
     const char = gc.characters.find(c => c.id === m.charId || c.name === m.charName);
     const avatar = char?.image ? `<img class="bubble-avatar" src="${char.image}" alt="" />` : '';
     return `<div class="chat-bubble char"><div class="bubble-content">${avatar}<div class="sender" style="color:${char?.color||'#7c3aed'}">${escapeHtml(m.charName || 'Character')}</div><div class="bubble-text">${formatMessage(m.content)}</div><div class="bubble-time">${formatTime(m.ts)}</div><div class="msg-tools"><button type="button" class="msg-tool" data-act="say" data-gi="${i}" title="Hear her say this">${characterVoice.labelFor(m.content)}</button></div></div></div>`;
